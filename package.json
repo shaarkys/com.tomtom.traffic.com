@@ -1,0 +1,13 @@
+{
+  "name": "com.tomtom.traffic.com",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "lint": "eslint --ext .js,.ts --ignore-path .gitignore ."
+  },
+  "devDependencies": {
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",
+    "eslint": "~8.57.1",
+    "eslint-config-athom": "~4.0.2"
+  }
+}

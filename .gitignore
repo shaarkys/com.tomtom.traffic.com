@@ -1,0 +1,25 @@
+/env.json
+/node_modules/
+/.homeybuild/
+.codegpt
+/.homeybuild
+/node_modules
+appdirectory.zip
+appdirectory_working.zip
+/.homeybuild
+/.homeybuild
+/tmp
+/.homeybuild
+/.homeybuild
+/.homeybuild
+AGENTS.md
+/.homeybuild
+AGENTS.md
+/.homeybuild
+AGENTS.md
+AGENTS.md
+AGENTS.md
+AGENTS.md
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
