@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="widget.css">
+  <script src="widget.js" defer></script>
+</head>
+<body class="homey-widget-full" data-layout="status">
+  <main>
+    <header><h1 id="name">Route</h1><span id="status" class="badge">Loading</span></header>
+    <p id="endpoints" class="endpoints"></p>
+    <section id="map-panel" class="map-panel" aria-label="Route map">
+      <img id="map" alt="Route map with start and end markers" hidden>
+      <p id="map-message">Waiting for route map</p>
+    </section>
+    <section class="journey" aria-label="Travel time">
+      <div><p id="duration-label" class="label">Travel time</p><strong id="duration">—</strong></div>
+      <div class="comparison"><p id="baseline">Without delay: —</p><p id="arrival">Arrival: —</p></div>
+    </section>
+    <dl class="metrics">
+      <div><dt id="distance-label">Distance</dt><dd id="distance">—</dd></div>
+      <div><dt id="delay-label" title="TomTom-reported traffic delay, not a personal historical average">Traffic delay</dt><dd id="delay">—</dd></div>
+      <div><dt id="incidents-label">Incidents</dt><dd id="incident-count">—</dd></div>
+    </dl>
+    <section id="incident-panel" class="incident-panel"><p id="incident-note"></p><ul id="incidents"></ul></section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <footer><div><p id="updated">No observation yet</p><p id="monitoring"></p></div><button id="refresh" type="button" disabled>Refresh route</button></footer>
+  </main>
+</body>
+</html>

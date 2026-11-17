@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "app.js",
   "scripts": {
+    "build:widgets": "node scripts/build-widgets.js",
     "lint": "eslint --ext .js,.ts --ignore-path .gitignore .",
     "test": "node --test test/*.test.js"
   },

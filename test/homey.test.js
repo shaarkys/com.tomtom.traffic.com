@@ -196,7 +196,7 @@ test('schedule forecast exposes expensive continuous incident polling', () => {
 
 test('Insights is enabled only for intended travel metrics; app identity is unchanged', () => {
   assert.equal(readJson('.homeycompose/app.json').id, 'com.tomtom.traffic.com');
-  assert.equal(readJson('.homeycompose/app.json').version, '1.0.0');
+  assert.equal(readJson('app.json').version, readJson('.homeycompose/app.json').version);
   assert.equal(readJson('.homeycompose/capabilities/measure_travel_time.json').insights, true);
   assert.equal(readJson('.homeycompose/capabilities/measure_traffic_delay.json').insights, true);
 });

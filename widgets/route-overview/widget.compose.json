@@ -1,0 +1,13 @@
+{
+  "name": { "en": "Route overview", "cs": "Přehled trasy" },
+  "devices": {
+    "type": "app",
+    "singular": true,
+    "filter": { "capabilities": "measure_travel_time" }
+  },
+  "api": {
+    "getRoute": { "method": "GET", "path": "/route/:id" },
+    "getMap": { "method": "GET", "path": "/route/:id/map" },
+    "refreshRoute": { "method": "POST", "path": "/route/:id/refresh" }
+  }
+}

@@ -3,3 +3,9 @@ graft/
 .graft/
 AGENTS.md
 .ignore
+
+# Widget sources and local verification tools; public bundles are included.
+widget-ui/
+scripts/
+test/
+tmp/

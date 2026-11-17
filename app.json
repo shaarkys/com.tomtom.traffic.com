@@ -2232,6 +2232,62 @@
       "id": "tomtom"
     }
   ],
+  "widgets": {
+    "route-overview": {
+      "name": {
+        "en": "Route overview",
+        "cs": "Přehled trasy"
+      },
+      "devices": {
+        "type": "app",
+        "singular": true,
+        "filter": {
+          "capabilities": "measure_travel_time"
+        }
+      },
+      "api": {
+        "getRoute": {
+          "method": "GET",
+          "path": "/route/:id"
+        },
+        "getMap": {
+          "method": "GET",
+          "path": "/route/:id/map"
+        },
+        "refreshRoute": {
+          "method": "POST",
+          "path": "/route/:id/refresh"
+        }
+      },
+      "id": "route-overview",
+      "settings": []
+    },
+    "route-status": {
+      "name": {
+        "en": "Route status",
+        "cs": "Stav trasy"
+      },
+      "devices": {
+        "type": "app",
+        "singular": true,
+        "filter": {
+          "capabilities": "measure_travel_time"
+        }
+      },
+      "api": {
+        "getRoute": {
+          "method": "GET",
+          "path": "/route/:id"
+        },
+        "refreshRoute": {
+          "method": "POST",
+          "path": "/route/:id/refresh"
+        }
+      },
+      "id": "route-status",
+      "settings": []
+    }
+  },
   "capabilities": {
     "api_usage_scope": {
       "type": "string",
