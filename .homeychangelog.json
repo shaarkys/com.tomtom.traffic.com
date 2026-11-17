@@ -1,5 +1,8 @@
 {
   "1.0.0": {
     "en": "Add route monitoring, profiles, alternatives, refresh buttons and API usage Insights; show route-map camera images that update when the path changes."
+  },
+  "1.0.1": {
+    "en": "Add route monitoring, profiles, alternatives, refresh buttons and API usage Insights; show route-map camera images that update when the path changes."
   }
 }
