@@ -1,0 +1,125 @@
+{
+  "title": {
+    "en": "Route has matching incidents"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=route"
+    },
+    {
+      "name": "category",
+      "type": "dropdown",
+      "title": {
+        "en": "category"
+      },
+      "values": [
+        {
+          "id": "all",
+          "title": {
+            "en": "all"
+          }
+        },
+        {
+          "id": "accident",
+          "title": {
+            "en": "accident"
+          }
+        },
+        {
+          "id": "congestion",
+          "title": {
+            "en": "congestion"
+          }
+        },
+        {
+          "id": "road_closure",
+          "title": {
+            "en": "road closure"
+          }
+        },
+        {
+          "id": "lane_closure",
+          "title": {
+            "en": "lane closure"
+          }
+        },
+        {
+          "id": "roadworks",
+          "title": {
+            "en": "roadworks"
+          }
+        },
+        {
+          "id": "breakdown",
+          "title": {
+            "en": "breakdown"
+          }
+        },
+        {
+          "id": "dangerous_conditions",
+          "title": {
+            "en": "dangerous conditions"
+          }
+        },
+        {
+          "id": "flooding",
+          "title": {
+            "en": "flooding"
+          }
+        },
+        {
+          "id": "weather",
+          "title": {
+            "en": "weather"
+          }
+        },
+        {
+          "id": "unknown",
+          "title": {
+            "en": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "name": "minimum_severity",
+      "type": "dropdown",
+      "title": {
+        "en": "minimum severity"
+      },
+      "values": [
+        {
+          "id": "any",
+          "title": {
+            "en": "any"
+          }
+        },
+        {
+          "id": "moderate",
+          "title": {
+            "en": "moderate"
+          }
+        },
+        {
+          "id": "major",
+          "title": {
+            "en": "major"
+          }
+        }
+      ]
+    },
+    {
+      "name": "minimum_count",
+      "type": "number",
+      "title": {
+        "en": "minimum count"
+      },
+      "min": 0
+    }
+  ],
+  "titleFormatted": {
+    "en": "At least [[minimum_count]] incidents of [[category]] with severity [[minimum_severity]]"
+  }
+}

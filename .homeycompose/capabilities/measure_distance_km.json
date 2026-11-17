@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Distance"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "km"
+  },
+  "decimals": 2,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/measure_distance_km.svg"
+}

@@ -1,0 +1,54 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Data status"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "values": [
+    {
+      "id": "initializing",
+      "title": {
+        "en": "initializing"
+      }
+    },
+    {
+      "id": "fresh",
+      "title": {
+        "en": "fresh"
+      }
+    },
+    {
+      "id": "partial",
+      "title": {
+        "en": "partial"
+      }
+    },
+    {
+      "id": "stale",
+      "title": {
+        "en": "stale"
+      }
+    },
+    {
+      "id": "paused",
+      "title": {
+        "en": "paused"
+      }
+    },
+    {
+      "id": "quota_limited",
+      "title": {
+        "en": "quota limited"
+      }
+    },
+    {
+      "id": "unavailable",
+      "title": {
+        "en": "unavailable"
+      }
+    }
+  ],
+  "icon": "/assets/capabilities/traffic_data_status.svg"
+}

@@ -1,0 +1,122 @@
+{
+  "title": {
+    "en": "Get current route incidents"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=route"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "incident_count",
+      "type": "number",
+      "title": {
+        "en": "incident count"
+      }
+    },
+    {
+      "name": "severe_incident_count",
+      "type": "number",
+      "title": {
+        "en": "severe incident count"
+      }
+    },
+    {
+      "name": "has_accident",
+      "type": "boolean",
+      "title": {
+        "en": "has accident"
+      }
+    },
+    {
+      "name": "has_road_closure",
+      "type": "boolean",
+      "title": {
+        "en": "has road closure"
+      }
+    },
+    {
+      "name": "has_traffic_jam",
+      "type": "boolean",
+      "title": {
+        "en": "has traffic jam"
+      }
+    },
+    {
+      "name": "incident_summary",
+      "type": "string",
+      "title": {
+        "en": "incident summary"
+      }
+    },
+    {
+      "name": "incidents_json",
+      "type": "string",
+      "title": {
+        "en": "incidents json"
+      }
+    },
+    {
+      "name": "incidents_truncated",
+      "type": "boolean",
+      "title": {
+        "en": "incidents truncated"
+      }
+    },
+    {
+      "name": "data_age_seconds",
+      "type": "number",
+      "title": {
+        "en": "data age seconds"
+      }
+    },
+    {
+      "name": "data_status",
+      "type": "string",
+      "title": {
+        "en": "data status"
+      }
+    },
+    {
+      "name": "unknown_severity_count",
+      "type": "number",
+      "title": {
+        "en": "unknown severity count"
+      }
+    },
+    {
+      "name": "unknown_category_count",
+      "type": "number",
+      "title": {
+        "en": "unknown category count"
+      }
+    },
+    {
+      "name": "classification_complete",
+      "type": "boolean",
+      "title": {
+        "en": "classification complete"
+      }
+    },
+    {
+      "name": "observed_at",
+      "type": "string",
+      "title": {
+        "en": "observed at"
+      }
+    },
+    {
+      "name": "details_status",
+      "type": "string",
+      "title": {
+        "en": "details status"
+      }
+    }
+  ],
+  "hint": {
+    "en": "Uses fresh route data or refreshes it once when stale. Partial optional metadata is reported in data_status and classification_complete."
+  }
+}

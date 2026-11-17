@@ -1,0 +1,55 @@
+<style>label{display:block;margin-top:12px}input,select,button{width:100%;padding:10px;box-sizing:border-box;margin-top:6px}input[type=checkbox]{width:auto}p{white-space:pre-wrap}</style>
+<p id="intro">Set your API key in app settings first. Search and confirm both locations, then test the route. Monitoring starts disabled; configure its schedule in device settings.</p>
+<label id="originLabel" for="origin">Origin</label><input id="origin" value="home" maxlength="512"><button id="findOrigin">Search origin</button><select id="originChoices" aria-label="Origin candidates"></select>
+<label id="destinationLabel" for="destination">Destination</label><input id="destination" placeholder="Address, latitude,longitude or poi:query" maxlength="512"><button id="findDestination">Search destination</button><select id="destinationChoices" aria-label="Destination candidates"></select>
+<label id="nameLabel" for="name">Route name</label><input id="name" value="Home → Work" maxlength="80">
+<label><input type="checkbox" id="saveLocations" checked><span id="saveLabel">Save confirmed locations for Flow queries</span></label>
+<button id="test">Test route</button><p id="result" role="status"></p><button id="save" disabled>Save route</button>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  let busy = false;
+  let cs = false;
+  let verified = false;
+  const invalidate = () => { verified = false; el('save').disabled = true; };
+  ['origin', 'destination', 'originChoices', 'destinationChoices'].forEach(id => el(id).addEventListener('change', invalidate));
+  async function run(task) {
+    if (busy) return;
+    busy = true;
+    document.querySelectorAll('button').forEach(button => { button.disabled = true; });
+    try { await task(); } catch (error) { el('result').textContent = `${cs ? 'Chyba' : 'Error'}: ${error.message}`; }
+    finally { busy = false; document.querySelectorAll('button').forEach(button => { button.disabled = false; }); el('save').disabled = !verified; }
+  }
+  async function search(endpoint) {
+    invalidate();
+    const options = await Homey.emit('search', { endpoint, input: el(endpoint).value });
+    const select = el(`${endpoint}Choices`);
+    select.replaceChildren();
+    options.forEach((location, index) => {
+      const option = document.createElement('option');
+      option.value = index;
+      option.textContent = `${location.label} (${location.latitude}, ${location.longitude})`;
+      select.appendChild(option);
+    });
+    el('result').textContent = cs ? 'Vyberte správné místo ze seznamu.' : 'Select the intended location from the list.';
+  }
+  el('findOrigin').onclick = () => run(() => search('origin'));
+  el('findDestination').onclick = () => run(() => search('destination'));
+  el('test').onclick = () => run(async () => {
+    const result = await Homey.emit('test', { origin: Number(el('originChoices').value), destination: Number(el('destinationChoices').value) });
+    el('result').textContent = result.traffic_summary;
+    verified = true;
+  });
+  el('save').onclick = () => run(async () => {
+    const result = await Homey.emit('save', { name: el('name').value, saveLocations: el('saveLocations').checked });
+    if (!result.repaired) await Homey.createDevice(result);
+    Homey.done();
+  });
+  Homey.emit('language').then(language => {
+    cs = language === 'cs';
+    if (!cs) return;
+    const strings = { intro: 'Nejprve uložte API klíč v nastavení aplikace. Vyhledejte a potvrďte obě místa a otestujte trasu. Sledování zapněte a naplánujte v nastavení zařízení.', originLabel: 'Výchozí místo', destinationLabel: 'Cíl', nameLabel: 'Název trasy', findOrigin: 'Vyhledat výchozí místo', findDestination: 'Vyhledat cíl', saveLabel: 'Uložit potvrzená místa pro Flow', test: 'Otestovat trasu', save: 'Uložit trasu' };
+    Object.entries(strings).forEach(([id, value]) => { el(id).textContent = value; });
+  }).catch(() => {});
+})();
+</script>

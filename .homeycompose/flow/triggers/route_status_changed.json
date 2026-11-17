@@ -1,0 +1,119 @@
+{
+  "title": {
+    "en": "Route data status changed"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=route"
+    },
+    {
+      "name": "service",
+      "type": "dropdown",
+      "title": {
+        "en": "service"
+      },
+      "values": [
+        {
+          "id": "routing",
+          "title": {
+            "en": "routing"
+          }
+        },
+        {
+          "id": "incidents",
+          "title": {
+            "en": "incidents"
+          }
+        },
+        {
+          "id": "details",
+          "title": {
+            "en": "details"
+          }
+        }
+      ]
+    },
+    {
+      "name": "transition",
+      "type": "dropdown",
+      "title": {
+        "en": "transition"
+      },
+      "values": [
+        {
+          "id": "any",
+          "title": {
+            "en": "any"
+          }
+        },
+        {
+          "id": "stale",
+          "title": {
+            "en": "stale"
+          }
+        },
+        {
+          "id": "unavailable",
+          "title": {
+            "en": "unavailable"
+          }
+        },
+        {
+          "id": "recovered",
+          "title": {
+            "en": "recovered"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "service",
+      "type": "string",
+      "title": {
+        "en": "service"
+      }
+    },
+    {
+      "name": "previous_status",
+      "type": "string",
+      "title": {
+        "en": "previous status"
+      }
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "title": {
+        "en": "status"
+      }
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "title": {
+        "en": "reason"
+      }
+    },
+    {
+      "name": "last_success_at",
+      "type": "string",
+      "title": {
+        "en": "last success at"
+      }
+    },
+    {
+      "name": "data_age_seconds",
+      "type": "number",
+      "title": {
+        "en": "data age seconds"
+      }
+    }
+  ],
+  "titleFormatted": {
+    "en": "[[service]] data became [[transition]]"
+  }
+}

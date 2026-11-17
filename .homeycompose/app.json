@@ -1,7 +1,7 @@
 {
   "id": "com.tomtom.traffic.com",
   "version": "1.0.0",
-  "compatibility": ">=12.4.0",
+  "compatibility": ">=12.9.0",
   "sdk": 3,
   "runtime": "nodejs",
   "platforms": [
@@ -11,19 +11,42 @@
     "en": "TomTom Traffic & Travel Time"
   },
   "description": {
-    "en": "Traffic-aware travel times and road incident monitoring with TomTom"
+    "en": "Smarter commutes. Smoother days."
   },
+  "source": "https://github.com/shaarkys/com.tomtom.traffic.com",
+  "bugs": {
+    "url": "https://github.com/shaarkys/com.tomtom.traffic.com/issues"
+  },
+  "support": "https://community.homey.app/t/app-pro-tomtom-traffic-travel-time-smarter-commutes-smoother-days/162380",
+  "homeyCommunityTopicId": 162380,
   "category": [
     "tools"
   ],
-  "permissions": [],
+  "permissions": [
+    "homey:manager:geolocation"
+  ],
   "images": {
-    "small": "/assets/images/small.png",
-    "large": "/assets/images/large.png",
-    "xlarge": "/assets/images/xlarge.png"
+    "small": "/assets/images/small.jpg",
+    "large": "/assets/images/large.jpg"
   },
   "author": {
     "name": "Bretislav Kubesa",
     "email": "bretislav.kubesa@gmail.com"
+  },
+  "brandColor": "#d92326",
+  "tags": {
+    "en": [
+      "tomtom commute traffic"
+    ]
+  },
+  "contributing": {
+    "donate": {
+      "githubSponsors": {
+        "username": "shaarkys"
+      },
+      "paypal": {
+        "username": "bkubesa"
+      }
+    }
   }
 }

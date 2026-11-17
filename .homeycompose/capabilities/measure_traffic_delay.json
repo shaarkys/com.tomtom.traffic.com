@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Traffic delay"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "min"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/measure_traffic_delay.svg"
+}

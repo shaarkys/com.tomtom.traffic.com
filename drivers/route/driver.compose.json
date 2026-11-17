@@ -1,0 +1,43 @@
+{
+  "name": {
+    "en": "Route"
+  },
+  "class": "sensor",
+  "connectivity": [
+    "cloud"
+  ],
+  "capabilities": [
+    "measure_travel_time",
+    "measure_traffic_delay",
+    "measure_distance_km",
+    "measure_route_incidents",
+    "traffic_summary",
+    "traffic_data_status",
+    "traffic_last_update",
+    "button.refresh"
+  ],
+  "capabilitiesOptions": {
+    "button.refresh": {
+      "title": { "en": "Refresh data" },
+      "preventInsights": true,
+      "preventTag": true
+    },
+    "measure_distance": {
+      "preventInsights": true
+    }
+  },
+  "pair": [
+    {
+      "id": "configure"
+    }
+  ],
+  "repair": [
+    {
+      "id": "configure"
+    }
+  ],
+  "images": {
+    "small": "/drivers/route/assets/small.png",
+    "large": "/drivers/route/assets/large.png"
+  }
+}

@@ -2,7 +2,7 @@
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.tomtom.traffic.com",
   "version": "1.0.0",
-  "compatibility": ">=12.4.0",
+  "compatibility": ">=12.9.0",
   "sdk": 3,
   "runtime": "nodejs",
   "platforms": [
@@ -12,19 +12,2403 @@
     "en": "TomTom Traffic & Travel Time"
   },
   "description": {
-    "en": "Traffic-aware travel times and road incident monitoring with TomTom"
+    "en": "Smarter commutes. Smoother days."
   },
+  "source": "https://github.com/shaarkys/com.tomtom.traffic.com",
+  "bugs": {
+    "url": "https://github.com/shaarkys/com.tomtom.traffic.com/issues"
+  },
+  "support": "https://community.homey.app/t/app-pro-tomtom-traffic-travel-time-smarter-commutes-smoother-days/162380",
+  "homeyCommunityTopicId": 162380,
   "category": [
     "tools"
   ],
-  "permissions": [],
+  "permissions": [
+    "homey:manager:geolocation"
+  ],
   "images": {
-    "small": "/assets/images/small.png",
-    "large": "/assets/images/large.png",
-    "xlarge": "/assets/images/xlarge.png"
+    "small": "/assets/images/small.jpg",
+    "large": "/assets/images/large.jpg"
   },
   "author": {
     "name": "Bretislav Kubesa",
     "email": "bretislav.kubesa@gmail.com"
+  },
+  "brandColor": "#d92326",
+  "tags": {
+    "en": [
+      "tomtom commute traffic"
+    ]
+  },
+  "contributing": {
+    "donate": {
+      "githubSponsors": {
+        "username": "shaarkys"
+      },
+      "paypal": {
+        "username": "bkubesa"
+      }
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "A route incident changed"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          },
+          {
+            "name": "event",
+            "type": "dropdown",
+            "title": {
+              "en": "event"
+            },
+            "values": [
+              {
+                "id": "new",
+                "title": {
+                  "en": "new"
+                }
+              },
+              {
+                "id": "became_relevant",
+                "title": {
+                  "en": "became relevant"
+                }
+              },
+              {
+                "id": "severity_increased",
+                "title": {
+                  "en": "severity increased"
+                }
+              },
+              {
+                "id": "no_longer_relevant",
+                "title": {
+                  "en": "no longer relevant"
+                }
+              },
+              {
+                "id": "no_longer_observed",
+                "title": {
+                  "en": "no longer observed"
+                }
+              }
+            ]
+          },
+          {
+            "name": "category",
+            "type": "dropdown",
+            "title": {
+              "en": "category"
+            },
+            "values": [
+              {
+                "id": "all",
+                "title": {
+                  "en": "all"
+                }
+              },
+              {
+                "id": "accident",
+                "title": {
+                  "en": "accident"
+                }
+              },
+              {
+                "id": "congestion",
+                "title": {
+                  "en": "congestion"
+                }
+              },
+              {
+                "id": "road_closure",
+                "title": {
+                  "en": "road closure"
+                }
+              },
+              {
+                "id": "lane_closure",
+                "title": {
+                  "en": "lane closure"
+                }
+              },
+              {
+                "id": "roadworks",
+                "title": {
+                  "en": "roadworks"
+                }
+              },
+              {
+                "id": "breakdown",
+                "title": {
+                  "en": "breakdown"
+                }
+              },
+              {
+                "id": "dangerous_conditions",
+                "title": {
+                  "en": "dangerous conditions"
+                }
+              },
+              {
+                "id": "flooding",
+                "title": {
+                  "en": "flooding"
+                }
+              },
+              {
+                "id": "weather",
+                "title": {
+                  "en": "weather"
+                }
+              },
+              {
+                "id": "unknown",
+                "title": {
+                  "en": "unknown"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "incident_id",
+            "type": "string",
+            "title": {
+              "en": "incident id"
+            }
+          },
+          {
+            "name": "incident_type",
+            "type": "string",
+            "title": {
+              "en": "incident type"
+            }
+          },
+          {
+            "name": "incident_severity",
+            "type": "string",
+            "title": {
+              "en": "incident severity"
+            }
+          },
+          {
+            "name": "incident_relevance",
+            "type": "string",
+            "title": {
+              "en": "incident relevance"
+            }
+          },
+          {
+            "name": "incident_event",
+            "type": "string",
+            "title": {
+              "en": "incident event"
+            }
+          },
+          {
+            "name": "incident_summary",
+            "type": "string",
+            "title": {
+              "en": "incident summary"
+            }
+          },
+          {
+            "name": "route_name",
+            "type": "string",
+            "title": {
+              "en": "route name"
+            }
+          },
+          {
+            "name": "observed_at",
+            "type": "string",
+            "title": {
+              "en": "observed at"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Incident [[event]] in category [[category]]"
+        },
+        "id": "route_incident_event"
+      },
+      {
+        "title": {
+          "en": "Route data status changed"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          },
+          {
+            "name": "service",
+            "type": "dropdown",
+            "title": {
+              "en": "service"
+            },
+            "values": [
+              {
+                "id": "routing",
+                "title": {
+                  "en": "routing"
+                }
+              },
+              {
+                "id": "incidents",
+                "title": {
+                  "en": "incidents"
+                }
+              },
+              {
+                "id": "details",
+                "title": {
+                  "en": "details"
+                }
+              }
+            ]
+          },
+          {
+            "name": "transition",
+            "type": "dropdown",
+            "title": {
+              "en": "transition"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any"
+                }
+              },
+              {
+                "id": "stale",
+                "title": {
+                  "en": "stale"
+                }
+              },
+              {
+                "id": "unavailable",
+                "title": {
+                  "en": "unavailable"
+                }
+              },
+              {
+                "id": "recovered",
+                "title": {
+                  "en": "recovered"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "service",
+            "type": "string",
+            "title": {
+              "en": "service"
+            }
+          },
+          {
+            "name": "previous_status",
+            "type": "string",
+            "title": {
+              "en": "previous status"
+            }
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "status"
+            }
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "title": {
+              "en": "reason"
+            }
+          },
+          {
+            "name": "last_success_at",
+            "type": "string",
+            "title": {
+              "en": "last success at"
+            }
+          },
+          {
+            "name": "data_age_seconds",
+            "type": "number",
+            "title": {
+              "en": "data age seconds"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "[[service]] data became [[transition]]"
+        },
+        "id": "route_status_changed"
+      },
+      {
+        "title": {
+          "en": "Route information was updated"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "origin",
+            "type": "string",
+            "title": {
+              "en": "origin"
+            }
+          },
+          {
+            "name": "destination",
+            "type": "string",
+            "title": {
+              "en": "destination"
+            }
+          },
+          {
+            "name": "resolved_origin",
+            "type": "string",
+            "title": {
+              "en": "resolved origin"
+            }
+          },
+          {
+            "name": "resolved_destination",
+            "type": "string",
+            "title": {
+              "en": "resolved destination"
+            }
+          },
+          {
+            "name": "travel_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "travel time minutes"
+            }
+          },
+          {
+            "name": "traffic_delay_minutes",
+            "type": "number",
+            "title": {
+              "en": "traffic delay minutes"
+            }
+          },
+          {
+            "name": "distance_km",
+            "type": "number",
+            "title": {
+              "en": "distance km"
+            }
+          },
+          {
+            "name": "estimated_arrival",
+            "type": "string",
+            "title": {
+              "en": "estimated arrival"
+            }
+          },
+          {
+            "name": "traffic_summary",
+            "type": "string",
+            "title": {
+              "en": "traffic summary"
+            }
+          },
+          {
+            "name": "is_cached",
+            "type": "boolean",
+            "title": {
+              "en": "is cached"
+            }
+          },
+          {
+            "name": "data_age_seconds",
+            "type": "number",
+            "title": {
+              "en": "data age seconds"
+            }
+          },
+          {
+            "name": "data_status",
+            "type": "string",
+            "title": {
+              "en": "data status"
+            }
+          },
+          {
+            "name": "alternatives_json",
+            "type": "string",
+            "title": {
+              "en": "alternatives json"
+            }
+          },
+          {
+            "name": "alternative_count",
+            "type": "number",
+            "title": {
+              "en": "alternative count"
+            }
+          },
+          {
+            "name": "has_alternatives",
+            "type": "boolean",
+            "title": {
+              "en": "has alternatives"
+            }
+          },
+          {
+            "name": "fastest_alternative_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative minutes"
+            }
+          },
+          {
+            "name": "fastest_alternative_difference_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative difference minutes"
+            }
+          }
+        ],
+        "id": "route_updated"
+      },
+      {
+        "title": {
+          "en": "Route value crossed a threshold"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          },
+          {
+            "name": "metric",
+            "type": "dropdown",
+            "title": {
+              "en": "metric"
+            },
+            "values": [
+              {
+                "id": "travel_time",
+                "title": {
+                  "en": "travel time"
+                }
+              },
+              {
+                "id": "delay",
+                "title": {
+                  "en": "delay"
+                }
+              }
+            ]
+          },
+          {
+            "name": "direction",
+            "type": "dropdown",
+            "title": {
+              "en": "direction"
+            },
+            "values": [
+              {
+                "id": "above",
+                "title": {
+                  "en": "above"
+                }
+              },
+              {
+                "id": "below",
+                "title": {
+                  "en": "below"
+                }
+              }
+            ]
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "threshold"
+            },
+            "min": 0
+          }
+        ],
+        "tokens": [
+          {
+            "name": "origin",
+            "type": "string",
+            "title": {
+              "en": "origin"
+            }
+          },
+          {
+            "name": "destination",
+            "type": "string",
+            "title": {
+              "en": "destination"
+            }
+          },
+          {
+            "name": "resolved_origin",
+            "type": "string",
+            "title": {
+              "en": "resolved origin"
+            }
+          },
+          {
+            "name": "resolved_destination",
+            "type": "string",
+            "title": {
+              "en": "resolved destination"
+            }
+          },
+          {
+            "name": "travel_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "travel time minutes"
+            }
+          },
+          {
+            "name": "traffic_delay_minutes",
+            "type": "number",
+            "title": {
+              "en": "traffic delay minutes"
+            }
+          },
+          {
+            "name": "distance_km",
+            "type": "number",
+            "title": {
+              "en": "distance km"
+            }
+          },
+          {
+            "name": "estimated_arrival",
+            "type": "string",
+            "title": {
+              "en": "estimated arrival"
+            }
+          },
+          {
+            "name": "traffic_summary",
+            "type": "string",
+            "title": {
+              "en": "traffic summary"
+            }
+          },
+          {
+            "name": "is_cached",
+            "type": "boolean",
+            "title": {
+              "en": "is cached"
+            }
+          },
+          {
+            "name": "data_age_seconds",
+            "type": "number",
+            "title": {
+              "en": "data age seconds"
+            }
+          },
+          {
+            "name": "data_status",
+            "type": "string",
+            "title": {
+              "en": "data status"
+            }
+          },
+          {
+            "name": "metric",
+            "type": "string",
+            "title": {
+              "en": "metric"
+            }
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "title": {
+              "en": "direction"
+            }
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "threshold"
+            }
+          },
+          {
+            "name": "previous_value",
+            "type": "number",
+            "title": {
+              "en": "previous value"
+            }
+          },
+          {
+            "name": "current_value",
+            "type": "number",
+            "title": {
+              "en": "current value"
+            }
+          },
+          {
+            "name": "alternatives_json",
+            "type": "string",
+            "title": {
+              "en": "alternatives json"
+            }
+          },
+          {
+            "name": "alternative_count",
+            "type": "number",
+            "title": {
+              "en": "alternative count"
+            }
+          },
+          {
+            "name": "has_alternatives",
+            "type": "boolean",
+            "title": {
+              "en": "has alternatives"
+            }
+          },
+          {
+            "name": "fastest_alternative_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative minutes"
+            }
+          },
+          {
+            "name": "fastest_alternative_difference_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative difference minutes"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "[[metric]] crossed [[direction]] [[threshold]] minutes"
+        },
+        "id": "route_value_crossed"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "Route data is fresh"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          },
+          {
+            "name": "service",
+            "type": "dropdown",
+            "title": {
+              "en": "service"
+            },
+            "values": [
+              {
+                "id": "routing",
+                "title": {
+                  "en": "routing"
+                }
+              },
+              {
+                "id": "incidents",
+                "title": {
+                  "en": "incidents"
+                }
+              },
+              {
+                "id": "details",
+                "title": {
+                  "en": "details"
+                }
+              }
+            ]
+          },
+          {
+            "name": "max_age_minutes",
+            "type": "number",
+            "title": {
+              "en": "max age minutes"
+            },
+            "min": 0
+          }
+        ],
+        "titleFormatted": {
+          "en": "[[service]] data is fresher than [[max_age_minutes]] minutes"
+        },
+        "id": "route_data_fresh"
+      },
+      {
+        "title": {
+          "en": "Route has matching incidents"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          },
+          {
+            "name": "category",
+            "type": "dropdown",
+            "title": {
+              "en": "category"
+            },
+            "values": [
+              {
+                "id": "all",
+                "title": {
+                  "en": "all"
+                }
+              },
+              {
+                "id": "accident",
+                "title": {
+                  "en": "accident"
+                }
+              },
+              {
+                "id": "congestion",
+                "title": {
+                  "en": "congestion"
+                }
+              },
+              {
+                "id": "road_closure",
+                "title": {
+                  "en": "road closure"
+                }
+              },
+              {
+                "id": "lane_closure",
+                "title": {
+                  "en": "lane closure"
+                }
+              },
+              {
+                "id": "roadworks",
+                "title": {
+                  "en": "roadworks"
+                }
+              },
+              {
+                "id": "breakdown",
+                "title": {
+                  "en": "breakdown"
+                }
+              },
+              {
+                "id": "dangerous_conditions",
+                "title": {
+                  "en": "dangerous conditions"
+                }
+              },
+              {
+                "id": "flooding",
+                "title": {
+                  "en": "flooding"
+                }
+              },
+              {
+                "id": "weather",
+                "title": {
+                  "en": "weather"
+                }
+              },
+              {
+                "id": "unknown",
+                "title": {
+                  "en": "unknown"
+                }
+              }
+            ]
+          },
+          {
+            "name": "minimum_severity",
+            "type": "dropdown",
+            "title": {
+              "en": "minimum severity"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any"
+                }
+              },
+              {
+                "id": "moderate",
+                "title": {
+                  "en": "moderate"
+                }
+              },
+              {
+                "id": "major",
+                "title": {
+                  "en": "major"
+                }
+              }
+            ]
+          },
+          {
+            "name": "minimum_count",
+            "type": "number",
+            "title": {
+              "en": "minimum count"
+            },
+            "min": 0
+          }
+        ],
+        "titleFormatted": {
+          "en": "At least [[minimum_count]] incidents of [[category]] with severity [[minimum_severity]]"
+        },
+        "id": "route_has_incident"
+      },
+      {
+        "title": {
+          "en": "Route monitoring is enabled"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          }
+        ],
+        "id": "route_monitoring_enabled"
+      },
+      {
+        "title": {
+          "en": "Route value is above/below a limit"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          },
+          {
+            "name": "metric",
+            "type": "dropdown",
+            "title": {
+              "en": "metric"
+            },
+            "values": [
+              {
+                "id": "travel_time",
+                "title": {
+                  "en": "travel time"
+                }
+              },
+              {
+                "id": "delay",
+                "title": {
+                  "en": "delay"
+                }
+              }
+            ]
+          },
+          {
+            "name": "operator",
+            "type": "dropdown",
+            "title": {
+              "en": "operator"
+            },
+            "values": [
+              {
+                "id": "greater",
+                "title": {
+                  "en": "greater"
+                }
+              },
+              {
+                "id": "less",
+                "title": {
+                  "en": "less"
+                }
+              }
+            ]
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "minutes"
+            },
+            "min": 0
+          }
+        ],
+        "titleFormatted": {
+          "en": "[[metric]] is [[operator]] [[minutes]] minutes"
+        },
+        "id": "route_value_compare"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Calculate a route between locations"
+        },
+        "args": [
+          {
+            "name": "origin",
+            "type": "text",
+            "title": {
+              "en": "origin"
+            }
+          },
+          {
+            "name": "destination",
+            "type": "text",
+            "title": {
+              "en": "destination"
+            }
+          },
+          {
+            "name": "details",
+            "type": "dropdown",
+            "title": {
+              "en": "details"
+            },
+            "values": [
+              {
+                "id": "basic",
+                "title": {
+                  "en": "basic"
+                }
+              },
+              {
+                "id": "enriched",
+                "title": {
+                  "en": "enriched"
+                }
+              }
+            ]
+          },
+          {
+            "name": "style",
+            "type": "dropdown",
+            "title": {
+              "en": "style"
+            },
+            "values": [
+              {
+                "id": "short",
+                "title": {
+                  "en": "short"
+                }
+              },
+              {
+                "id": "standard",
+                "title": {
+                  "en": "standard"
+                }
+              },
+              {
+                "id": "detailed",
+                "title": {
+                  "en": "detailed"
+                }
+              }
+            ]
+          },
+          {
+            "name": "route_type",
+            "type": "dropdown",
+            "title": {
+              "en": "Route optimization"
+            },
+            "values": [
+              {
+                "id": "fast",
+                "title": {
+                  "en": "Fastest"
+                }
+              },
+              {
+                "id": "short",
+                "title": {
+                  "en": "Shortest"
+                }
+              },
+              {
+                "id": "efficient",
+                "title": {
+                  "en": "Eco / efficient"
+                }
+              }
+            ]
+          },
+          {
+            "name": "vehicle_engine",
+            "type": "dropdown",
+            "title": {
+              "en": "Vehicle engine"
+            },
+            "values": [
+              {
+                "id": "combustion",
+                "title": {
+                  "en": "Combustion"
+                }
+              },
+              {
+                "id": "electric",
+                "title": {
+                  "en": "Electric (basic)"
+                }
+              }
+            ]
+          },
+          {
+            "name": "alternative_routes",
+            "type": "number",
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "title": {
+              "en": "Alternative routes"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "origin",
+            "type": "string",
+            "title": {
+              "en": "origin"
+            }
+          },
+          {
+            "name": "destination",
+            "type": "string",
+            "title": {
+              "en": "destination"
+            }
+          },
+          {
+            "name": "resolved_origin",
+            "type": "string",
+            "title": {
+              "en": "resolved origin"
+            }
+          },
+          {
+            "name": "resolved_destination",
+            "type": "string",
+            "title": {
+              "en": "resolved destination"
+            }
+          },
+          {
+            "name": "travel_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "travel time minutes"
+            }
+          },
+          {
+            "name": "traffic_delay_minutes",
+            "type": "number",
+            "title": {
+              "en": "traffic delay minutes"
+            }
+          },
+          {
+            "name": "distance_km",
+            "type": "number",
+            "title": {
+              "en": "distance km"
+            }
+          },
+          {
+            "name": "estimated_arrival",
+            "type": "string",
+            "title": {
+              "en": "estimated arrival"
+            }
+          },
+          {
+            "name": "traffic_summary",
+            "type": "string",
+            "title": {
+              "en": "traffic summary"
+            }
+          },
+          {
+            "name": "is_cached",
+            "type": "boolean",
+            "title": {
+              "en": "is cached"
+            }
+          },
+          {
+            "name": "data_age_seconds",
+            "type": "number",
+            "title": {
+              "en": "data age seconds"
+            }
+          },
+          {
+            "name": "data_status",
+            "type": "string",
+            "title": {
+              "en": "data status"
+            }
+          },
+          {
+            "name": "alternatives_json",
+            "type": "string",
+            "title": {
+              "en": "alternatives json"
+            }
+          },
+          {
+            "name": "alternative_count",
+            "type": "number",
+            "title": {
+              "en": "alternative count"
+            }
+          },
+          {
+            "name": "has_alternatives",
+            "type": "boolean",
+            "title": {
+              "en": "has alternatives"
+            }
+          },
+          {
+            "name": "fastest_alternative_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative minutes"
+            }
+          },
+          {
+            "name": "fastest_alternative_difference_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative difference minutes"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Calculate [[origin]] to [[destination]], [[details]], [[style]]; [[route_type]], [[vehicle_engine]], [[alternative_routes]] alternatives"
+        },
+        "id": "calculate_route"
+      },
+      {
+        "title": {
+          "en": "Calculate a route between saved locations"
+        },
+        "args": [
+          {
+            "name": "origin",
+            "type": "autocomplete",
+            "title": {
+              "en": "Origin"
+            }
+          },
+          {
+            "name": "destination",
+            "type": "autocomplete",
+            "title": {
+              "en": "Destination"
+            }
+          },
+          {
+            "name": "details",
+            "type": "dropdown",
+            "title": {
+              "en": "details"
+            },
+            "values": [
+              {
+                "id": "basic",
+                "title": {
+                  "en": "basic"
+                }
+              },
+              {
+                "id": "enriched",
+                "title": {
+                  "en": "enriched"
+                }
+              }
+            ]
+          },
+          {
+            "name": "style",
+            "type": "dropdown",
+            "title": {
+              "en": "style"
+            },
+            "values": [
+              {
+                "id": "short",
+                "title": {
+                  "en": "short"
+                }
+              },
+              {
+                "id": "standard",
+                "title": {
+                  "en": "standard"
+                }
+              },
+              {
+                "id": "detailed",
+                "title": {
+                  "en": "detailed"
+                }
+              }
+            ]
+          },
+          {
+            "name": "route_type",
+            "type": "dropdown",
+            "title": {
+              "en": "Route optimization"
+            },
+            "values": [
+              {
+                "id": "fast",
+                "title": {
+                  "en": "Fastest"
+                }
+              },
+              {
+                "id": "short",
+                "title": {
+                  "en": "Shortest"
+                }
+              },
+              {
+                "id": "efficient",
+                "title": {
+                  "en": "Eco / efficient"
+                }
+              }
+            ]
+          },
+          {
+            "name": "vehicle_engine",
+            "type": "dropdown",
+            "title": {
+              "en": "Vehicle engine"
+            },
+            "values": [
+              {
+                "id": "combustion",
+                "title": {
+                  "en": "Combustion"
+                }
+              },
+              {
+                "id": "electric",
+                "title": {
+                  "en": "Electric (basic)"
+                }
+              }
+            ]
+          },
+          {
+            "name": "alternative_routes",
+            "type": "number",
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "title": {
+              "en": "Alternative routes"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "origin",
+            "type": "string",
+            "title": {
+              "en": "origin"
+            }
+          },
+          {
+            "name": "destination",
+            "type": "string",
+            "title": {
+              "en": "destination"
+            }
+          },
+          {
+            "name": "resolved_origin",
+            "type": "string",
+            "title": {
+              "en": "resolved origin"
+            }
+          },
+          {
+            "name": "resolved_destination",
+            "type": "string",
+            "title": {
+              "en": "resolved destination"
+            }
+          },
+          {
+            "name": "travel_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "travel time minutes"
+            }
+          },
+          {
+            "name": "traffic_delay_minutes",
+            "type": "number",
+            "title": {
+              "en": "traffic delay minutes"
+            }
+          },
+          {
+            "name": "distance_km",
+            "type": "number",
+            "title": {
+              "en": "distance km"
+            }
+          },
+          {
+            "name": "estimated_arrival",
+            "type": "string",
+            "title": {
+              "en": "estimated arrival"
+            }
+          },
+          {
+            "name": "traffic_summary",
+            "type": "string",
+            "title": {
+              "en": "traffic summary"
+            }
+          },
+          {
+            "name": "is_cached",
+            "type": "boolean",
+            "title": {
+              "en": "is cached"
+            }
+          },
+          {
+            "name": "data_age_seconds",
+            "type": "number",
+            "title": {
+              "en": "data age seconds"
+            }
+          },
+          {
+            "name": "data_status",
+            "type": "string",
+            "title": {
+              "en": "data status"
+            }
+          },
+          {
+            "name": "alternatives_json",
+            "type": "string",
+            "title": {
+              "en": "alternatives json"
+            }
+          },
+          {
+            "name": "alternative_count",
+            "type": "number",
+            "title": {
+              "en": "alternative count"
+            }
+          },
+          {
+            "name": "has_alternatives",
+            "type": "boolean",
+            "title": {
+              "en": "has alternatives"
+            }
+          },
+          {
+            "name": "fastest_alternative_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative minutes"
+            }
+          },
+          {
+            "name": "fastest_alternative_difference_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative difference minutes"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Calculate [[origin]] to [[destination]], [[details]], [[style]]; [[route_type]], [[vehicle_engine]], [[alternative_routes]] alternatives"
+        },
+        "id": "calculate_saved_route"
+      },
+      {
+        "title": {
+          "en": "Get current route incidents"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "incident_count",
+            "type": "number",
+            "title": {
+              "en": "incident count"
+            }
+          },
+          {
+            "name": "severe_incident_count",
+            "type": "number",
+            "title": {
+              "en": "severe incident count"
+            }
+          },
+          {
+            "name": "has_accident",
+            "type": "boolean",
+            "title": {
+              "en": "has accident"
+            }
+          },
+          {
+            "name": "has_road_closure",
+            "type": "boolean",
+            "title": {
+              "en": "has road closure"
+            }
+          },
+          {
+            "name": "has_traffic_jam",
+            "type": "boolean",
+            "title": {
+              "en": "has traffic jam"
+            }
+          },
+          {
+            "name": "incident_summary",
+            "type": "string",
+            "title": {
+              "en": "incident summary"
+            }
+          },
+          {
+            "name": "incidents_json",
+            "type": "string",
+            "title": {
+              "en": "incidents json"
+            }
+          },
+          {
+            "name": "incidents_truncated",
+            "type": "boolean",
+            "title": {
+              "en": "incidents truncated"
+            }
+          },
+          {
+            "name": "data_age_seconds",
+            "type": "number",
+            "title": {
+              "en": "data age seconds"
+            }
+          },
+          {
+            "name": "data_status",
+            "type": "string",
+            "title": {
+              "en": "data status"
+            }
+          },
+          {
+            "name": "unknown_severity_count",
+            "type": "number",
+            "title": {
+              "en": "unknown severity count"
+            }
+          },
+          {
+            "name": "unknown_category_count",
+            "type": "number",
+            "title": {
+              "en": "unknown category count"
+            }
+          },
+          {
+            "name": "classification_complete",
+            "type": "boolean",
+            "title": {
+              "en": "classification complete"
+            }
+          },
+          {
+            "name": "observed_at",
+            "type": "string",
+            "title": {
+              "en": "observed at"
+            }
+          },
+          {
+            "name": "details_status",
+            "type": "string",
+            "title": {
+              "en": "details status"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Uses fresh route data or refreshes it once when stale. Partial optional metadata is reported in data_status and classification_complete."
+        },
+        "id": "route_get_incidents"
+      },
+      {
+        "title": {
+          "en": "Get current route information"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          },
+          {
+            "name": "style",
+            "type": "dropdown",
+            "title": {
+              "en": "style"
+            },
+            "values": [
+              {
+                "id": "short",
+                "title": {
+                  "en": "short"
+                }
+              },
+              {
+                "id": "standard",
+                "title": {
+                  "en": "standard"
+                }
+              },
+              {
+                "id": "detailed",
+                "title": {
+                  "en": "detailed"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "origin",
+            "type": "string",
+            "title": {
+              "en": "origin"
+            }
+          },
+          {
+            "name": "destination",
+            "type": "string",
+            "title": {
+              "en": "destination"
+            }
+          },
+          {
+            "name": "resolved_origin",
+            "type": "string",
+            "title": {
+              "en": "resolved origin"
+            }
+          },
+          {
+            "name": "resolved_destination",
+            "type": "string",
+            "title": {
+              "en": "resolved destination"
+            }
+          },
+          {
+            "name": "travel_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "travel time minutes"
+            }
+          },
+          {
+            "name": "traffic_delay_minutes",
+            "type": "number",
+            "title": {
+              "en": "traffic delay minutes"
+            }
+          },
+          {
+            "name": "distance_km",
+            "type": "number",
+            "title": {
+              "en": "distance km"
+            }
+          },
+          {
+            "name": "estimated_arrival",
+            "type": "string",
+            "title": {
+              "en": "estimated arrival"
+            }
+          },
+          {
+            "name": "traffic_summary",
+            "type": "string",
+            "title": {
+              "en": "traffic summary"
+            }
+          },
+          {
+            "name": "is_cached",
+            "type": "boolean",
+            "title": {
+              "en": "is cached"
+            }
+          },
+          {
+            "name": "data_age_seconds",
+            "type": "number",
+            "title": {
+              "en": "data age seconds"
+            }
+          },
+          {
+            "name": "data_status",
+            "type": "string",
+            "title": {
+              "en": "data status"
+            }
+          },
+          {
+            "name": "alternatives_json",
+            "type": "string",
+            "title": {
+              "en": "alternatives json"
+            }
+          },
+          {
+            "name": "alternative_count",
+            "type": "number",
+            "title": {
+              "en": "alternative count"
+            }
+          },
+          {
+            "name": "has_alternatives",
+            "type": "boolean",
+            "title": {
+              "en": "has alternatives"
+            }
+          },
+          {
+            "name": "fastest_alternative_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative minutes"
+            }
+          },
+          {
+            "name": "fastest_alternative_difference_minutes",
+            "type": "number",
+            "title": {
+              "en": "fastest alternative difference minutes"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Get route information in [[style]] style"
+        },
+        "id": "route_get_snapshot"
+      },
+      {
+        "title": {
+          "en": "Refresh route information"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          }
+        ],
+        "id": "route_refresh"
+      },
+      {
+        "title": {
+          "en": "Set route monitoring"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=route"
+          },
+          {
+            "name": "enabled",
+            "type": "dropdown",
+            "title": {
+              "en": "enabled"
+            },
+            "values": [
+              {
+                "id": "enabled",
+                "title": {
+                  "en": "enabled"
+                }
+              },
+              {
+                "id": "disabled",
+                "title": {
+                  "en": "disabled"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set monitoring to [[enabled]]"
+        },
+        "id": "route_set_monitoring"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Route"
+      },
+      "class": "sensor",
+      "connectivity": [
+        "cloud"
+      ],
+      "capabilities": [
+        "measure_travel_time",
+        "measure_traffic_delay",
+        "measure_distance_km",
+        "measure_route_incidents",
+        "traffic_summary",
+        "traffic_data_status",
+        "traffic_last_update",
+        "button.refresh"
+      ],
+      "capabilitiesOptions": {
+        "button.refresh": {
+          "title": {
+            "en": "Refresh data"
+          },
+          "preventInsights": true,
+          "preventTag": true
+        },
+        "measure_distance": {
+          "preventInsights": true
+        }
+      },
+      "pair": [
+        {
+          "id": "configure"
+        }
+      ],
+      "repair": [
+        {
+          "id": "configure"
+        }
+      ],
+      "images": {
+        "small": "/drivers/route/assets/small.png",
+        "large": "/drivers/route/assets/large.png"
+      },
+      "id": "route",
+      "settings": [
+        {
+          "id": "route_map_enabled",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Show route map"
+          },
+          "hint": {
+            "en": "Create a camera image when the path changes. Uses Map Display requests; viewing the image makes no API calls. Regenerated after app restart."
+          }
+        },
+        {
+          "id": "monitoring_enabled",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Enable scheduled monitoring"
+          }
+        },
+        {
+          "id": "routing_interval_minutes",
+          "type": "number",
+          "value": 5,
+          "label": {
+            "en": "Routing interval (minutes)"
+          },
+          "min": 5,
+          "max": 1440,
+          "step": 1
+        },
+        {
+          "id": "details_enabled",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Enrich incident descriptions"
+          }
+        },
+        {
+          "id": "details_interval_minutes",
+          "type": "number",
+          "value": 20,
+          "label": {
+            "en": "Incident details interval (minutes)"
+          },
+          "min": 5,
+          "max": 1440,
+          "step": 1
+        },
+        {
+          "id": "all_day",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Monitor all day"
+          }
+        },
+        {
+          "id": "window_start",
+          "type": "text",
+          "value": "06:30",
+          "label": {
+            "en": "Window start (HH:mm)"
+          }
+        },
+        {
+          "id": "window_end",
+          "type": "text",
+          "value": "09:00",
+          "label": {
+            "en": "Window end (HH:mm)"
+          }
+        },
+        {
+          "id": "day_1",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Monday"
+          }
+        },
+        {
+          "id": "day_2",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Tuesday"
+          }
+        },
+        {
+          "id": "day_3",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Wednesday"
+          }
+        },
+        {
+          "id": "day_4",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Thursday"
+          }
+        },
+        {
+          "id": "day_5",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Friday"
+          }
+        },
+        {
+          "id": "day_6",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Saturday"
+          }
+        },
+        {
+          "id": "day_7",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Sunday"
+          }
+        },
+        {
+          "id": "avoid_tolls",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Avoid tolls"
+          }
+        },
+        {
+          "id": "avoid_motorways",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Avoid motorways"
+          }
+        },
+        {
+          "id": "avoid_ferries",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Avoid ferries"
+          }
+        },
+        {
+          "id": "summary_style",
+          "type": "dropdown",
+          "value": "standard",
+          "label": {
+            "en": "Summary style"
+          },
+          "values": [
+            {
+              "id": "short",
+              "label": {
+                "en": "short"
+              }
+            },
+            {
+              "id": "standard",
+              "label": {
+                "en": "standard"
+              }
+            },
+            {
+              "id": "detailed",
+              "label": {
+                "en": "detailed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "alternative_routes",
+          "type": "number",
+          "value": 0,
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": {
+            "en": "Alternative routes"
+          },
+          "hint": {
+            "en": "Requested alternatives, not guaranteed. Returned in Advanced Flow; the primary route remains unchanged."
+          }
+        },
+        {
+          "id": "route_type",
+          "type": "dropdown",
+          "value": "fast",
+          "label": {
+            "en": "Route optimization"
+          },
+          "values": [
+            {
+              "id": "fast",
+              "label": {
+                "en": "Fastest"
+              }
+            },
+            {
+              "id": "short",
+              "label": {
+                "en": "Shortest (short/medium journeys)"
+              }
+            },
+            {
+              "id": "efficient",
+              "label": {
+                "en": "Eco / efficient"
+              }
+            }
+          ]
+        },
+        {
+          "id": "vehicle_engine",
+          "type": "dropdown",
+          "value": "combustion",
+          "label": {
+            "en": "Vehicle engine"
+          },
+          "hint": {
+            "en": "Basic engine preference only. No battery range or charging-stop planning."
+          },
+          "values": [
+            {
+              "id": "combustion",
+              "label": {
+                "en": "Combustion"
+              }
+            },
+            {
+              "id": "electric",
+              "label": {
+                "en": "Electric (basic routing)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "TomTom API"
+      },
+      "class": "sensor",
+      "connectivity": [
+        "cloud"
+      ],
+      "capabilities": [
+        "measure_api_calls.total",
+        "measure_api_remaining.total",
+        "measure_api_calls.routing",
+        "measure_api_remaining.routing",
+        "measure_api_calls.incidents",
+        "measure_api_remaining.incidents",
+        "measure_api_calls.geocoding",
+        "measure_api_remaining.geocoding",
+        "measure_api_calls.discover",
+        "measure_api_remaining.discover",
+        "measure_api_calls.maps",
+        "measure_api_remaining.maps",
+        "api_usage_scope",
+        "button.refresh"
+      ],
+      "capabilitiesOptions": {
+        "measure_api_calls.maps": {
+          "title": {
+            "en": "Map calls"
+          }
+        },
+        "measure_api_remaining.maps": {
+          "title": {
+            "en": "Maps remaining"
+          }
+        },
+        "measure_api_calls.total": {
+          "title": {
+            "en": "Total calls"
+          }
+        },
+        "measure_api_remaining.total": {
+          "title": {
+            "en": "Total remaining"
+          }
+        },
+        "measure_api_calls.routing": {
+          "title": {
+            "en": "Routing calls"
+          }
+        },
+        "measure_api_remaining.routing": {
+          "title": {
+            "en": "Routing remaining"
+          }
+        },
+        "measure_api_calls.incidents": {
+          "title": {
+            "en": "Incidents calls"
+          }
+        },
+        "measure_api_remaining.incidents": {
+          "title": {
+            "en": "Incidents remaining"
+          }
+        },
+        "measure_api_calls.geocoding": {
+          "title": {
+            "en": "Geocoding calls"
+          }
+        },
+        "measure_api_remaining.geocoding": {
+          "title": {
+            "en": "Geocoding remaining"
+          }
+        },
+        "measure_api_calls.discover": {
+          "title": {
+            "en": "Discovery calls"
+          }
+        },
+        "measure_api_remaining.discover": {
+          "title": {
+            "en": "Discovery remaining"
+          }
+        },
+        "button.refresh": {
+          "title": {
+            "en": "Refresh counters"
+          },
+          "preventInsights": true,
+          "preventTag": true
+        }
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          },
+          "options": {
+            "singular": true
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "images": {
+        "small": "/drivers/tomtom/assets/small.png",
+        "large": "/drivers/tomtom/assets/large.png"
+      },
+      "id": "tomtom"
+    }
+  ],
+  "capabilities": {
+    "api_usage_scope": {
+      "type": "string",
+      "title": {
+        "en": "Usage scope"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/api_usage_scope.svg"
+    },
+    "measure_api_calls": {
+      "type": "number",
+      "title": {
+        "en": "App API calls"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "calls"
+      },
+      "decimals": 0,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_api_calls.svg"
+    },
+    "measure_api_remaining": {
+      "type": "number",
+      "title": {
+        "en": "Remaining app budget"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "calls"
+      },
+      "decimals": 0,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_api_remaining.svg"
+    },
+    "measure_distance_km": {
+      "type": "number",
+      "title": {
+        "en": "Distance"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "km"
+      },
+      "decimals": 2,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_distance_km.svg"
+    },
+    "measure_route_incidents": {
+      "type": "number",
+      "title": {
+        "en": "Reported route incidents"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "min": 0,
+      "insights": false,
+      "icon": "/assets/capabilities/measure_route_incidents.svg"
+    },
+    "measure_traffic_delay": {
+      "type": "number",
+      "title": {
+        "en": "Traffic delay"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "min"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_traffic_delay.svg"
+    },
+    "measure_travel_time": {
+      "type": "number",
+      "title": {
+        "en": "Travel time"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "min"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_travel_time.svg"
+    },
+    "traffic_data_status": {
+      "type": "enum",
+      "title": {
+        "en": "Data status"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "values": [
+        {
+          "id": "initializing",
+          "title": {
+            "en": "initializing"
+          }
+        },
+        {
+          "id": "fresh",
+          "title": {
+            "en": "fresh"
+          }
+        },
+        {
+          "id": "partial",
+          "title": {
+            "en": "partial"
+          }
+        },
+        {
+          "id": "stale",
+          "title": {
+            "en": "stale"
+          }
+        },
+        {
+          "id": "paused",
+          "title": {
+            "en": "paused"
+          }
+        },
+        {
+          "id": "quota_limited",
+          "title": {
+            "en": "quota limited"
+          }
+        },
+        {
+          "id": "unavailable",
+          "title": {
+            "en": "unavailable"
+          }
+        }
+      ],
+      "icon": "/assets/capabilities/traffic_data_status.svg"
+    },
+    "traffic_last_update": {
+      "type": "string",
+      "title": {
+        "en": "Last successful update"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/traffic_last_update.svg"
+    },
+    "traffic_summary": {
+      "type": "string",
+      "title": {
+        "en": "Traffic summary"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/traffic_summary.svg"
+    }
   }
 }

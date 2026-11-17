@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "App API calls"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "calls"
+  },
+  "decimals": 0,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/measure_api_calls.svg"
+}

@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "Set route monitoring"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=route"
+    },
+    {
+      "name": "enabled",
+      "type": "dropdown",
+      "title": {
+        "en": "enabled"
+      },
+      "values": [
+        {
+          "id": "enabled",
+          "title": {
+            "en": "enabled"
+          }
+        },
+        {
+          "id": "disabled",
+          "title": {
+            "en": "disabled"
+          }
+        }
+      ]
+    }
+  ],
+  "titleFormatted": {
+    "en": "Set monitoring to [[enabled]]"
+  }
+}

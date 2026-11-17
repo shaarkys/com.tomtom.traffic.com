@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Traffic summary"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/traffic_summary.svg"
+}

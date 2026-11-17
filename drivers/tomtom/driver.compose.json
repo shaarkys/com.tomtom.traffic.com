@@ -1,0 +1,106 @@
+{
+  "name": {
+    "en": "TomTom API"
+  },
+  "class": "sensor",
+  "connectivity": [
+    "cloud"
+  ],
+  "capabilities": [
+    "measure_api_calls.total",
+    "measure_api_remaining.total",
+    "measure_api_calls.routing",
+    "measure_api_remaining.routing",
+    "measure_api_calls.incidents",
+    "measure_api_remaining.incidents",
+    "measure_api_calls.geocoding",
+    "measure_api_remaining.geocoding",
+    "measure_api_calls.discover",
+    "measure_api_remaining.discover",
+    "measure_api_calls.maps",
+    "measure_api_remaining.maps",
+    "api_usage_scope",
+    "button.refresh"
+  ],
+  "capabilitiesOptions": {
+    "measure_api_calls.maps": { "title": { "en": "Map calls" } },
+    "measure_api_remaining.maps": { "title": { "en": "Maps remaining" } },
+    "measure_api_calls.total": {
+      "title": {
+        "en": "Total calls"
+      }
+    },
+    "measure_api_remaining.total": {
+      "title": {
+        "en": "Total remaining"
+      }
+    },
+    "measure_api_calls.routing": {
+      "title": {
+        "en": "Routing calls"
+      }
+    },
+    "measure_api_remaining.routing": {
+      "title": {
+        "en": "Routing remaining"
+      }
+    },
+    "measure_api_calls.incidents": {
+      "title": {
+        "en": "Incidents calls"
+      }
+    },
+    "measure_api_remaining.incidents": {
+      "title": {
+        "en": "Incidents remaining"
+      }
+    },
+    "measure_api_calls.geocoding": {
+      "title": {
+        "en": "Geocoding calls"
+      }
+    },
+    "measure_api_remaining.geocoding": {
+      "title": {
+        "en": "Geocoding remaining"
+      }
+    },
+    "measure_api_calls.discover": {
+      "title": {
+        "en": "Discovery calls"
+      }
+    },
+    "measure_api_remaining.discover": {
+      "title": {
+        "en": "Discovery remaining"
+      }
+    },
+    "button.refresh": {
+      "title": {
+        "en": "Refresh counters"
+      },
+      "preventInsights": true,
+      "preventTag": true
+    }
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      },
+      "options": {
+        "singular": true
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "images": {
+    "small": "/drivers/tomtom/assets/small.png",
+    "large": "/drivers/tomtom/assets/large.png"
+  }
+}

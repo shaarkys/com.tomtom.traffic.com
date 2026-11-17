@@ -1,0 +1,50 @@
+{
+  "title": {
+    "en": "Route data is fresh"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=route"
+    },
+    {
+      "name": "service",
+      "type": "dropdown",
+      "title": {
+        "en": "service"
+      },
+      "values": [
+        {
+          "id": "routing",
+          "title": {
+            "en": "routing"
+          }
+        },
+        {
+          "id": "incidents",
+          "title": {
+            "en": "incidents"
+          }
+        },
+        {
+          "id": "details",
+          "title": {
+            "en": "details"
+          }
+        }
+      ]
+    },
+    {
+      "name": "max_age_minutes",
+      "type": "number",
+      "title": {
+        "en": "max age minutes"
+      },
+      "min": 0
+    }
+  ],
+  "titleFormatted": {
+    "en": "[[service]] data is fresher than [[max_age_minutes]] minutes"
+  }
+}

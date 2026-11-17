@@ -1,0 +1,246 @@
+[
+  {
+    "id": "route_map_enabled",
+    "type": "checkbox",
+    "value": true,
+    "label": { "en": "Show route map" },
+    "hint": { "en": "Create a camera image when the path changes. Uses Map Display requests; viewing the image makes no API calls. Regenerated after app restart." }
+  },
+  {
+    "id": "monitoring_enabled",
+    "type": "checkbox",
+    "value": false,
+    "label": {
+      "en": "Enable scheduled monitoring"
+    }
+  },
+  {
+    "id": "routing_interval_minutes",
+    "type": "number",
+    "value": 5,
+    "label": {
+      "en": "Routing interval (minutes)"
+    },
+    "min": 5,
+    "max": 1440,
+    "step": 1
+  },
+  {
+    "id": "details_enabled",
+    "type": "checkbox",
+    "value": false,
+    "label": {
+      "en": "Enrich incident descriptions"
+    }
+  },
+  {
+    "id": "details_interval_minutes",
+    "type": "number",
+    "value": 20,
+    "label": {
+      "en": "Incident details interval (minutes)"
+    },
+    "min": 5,
+    "max": 1440,
+    "step": 1
+  },
+  {
+    "id": "all_day",
+    "type": "checkbox",
+    "value": false,
+    "label": {
+      "en": "Monitor all day"
+    }
+  },
+  {
+    "id": "window_start",
+    "type": "text",
+    "value": "06:30",
+    "label": {
+      "en": "Window start (HH:mm)"
+    }
+  },
+  {
+    "id": "window_end",
+    "type": "text",
+    "value": "09:00",
+    "label": {
+      "en": "Window end (HH:mm)"
+    }
+  },
+  {
+    "id": "day_1",
+    "type": "checkbox",
+    "value": true,
+    "label": {
+      "en": "Monday"
+    }
+  },
+  {
+    "id": "day_2",
+    "type": "checkbox",
+    "value": true,
+    "label": {
+      "en": "Tuesday"
+    }
+  },
+  {
+    "id": "day_3",
+    "type": "checkbox",
+    "value": true,
+    "label": {
+      "en": "Wednesday"
+    }
+  },
+  {
+    "id": "day_4",
+    "type": "checkbox",
+    "value": true,
+    "label": {
+      "en": "Thursday"
+    }
+  },
+  {
+    "id": "day_5",
+    "type": "checkbox",
+    "value": true,
+    "label": {
+      "en": "Friday"
+    }
+  },
+  {
+    "id": "day_6",
+    "type": "checkbox",
+    "value": false,
+    "label": {
+      "en": "Saturday"
+    }
+  },
+  {
+    "id": "day_7",
+    "type": "checkbox",
+    "value": false,
+    "label": {
+      "en": "Sunday"
+    }
+  },
+  {
+    "id": "avoid_tolls",
+    "type": "checkbox",
+    "value": false,
+    "label": {
+      "en": "Avoid tolls"
+    }
+  },
+  {
+    "id": "avoid_motorways",
+    "type": "checkbox",
+    "value": false,
+    "label": {
+      "en": "Avoid motorways"
+    }
+  },
+  {
+    "id": "avoid_ferries",
+    "type": "checkbox",
+    "value": false,
+    "label": {
+      "en": "Avoid ferries"
+    }
+  },
+  {
+    "id": "summary_style",
+    "type": "dropdown",
+    "value": "standard",
+    "label": {
+      "en": "Summary style"
+    },
+    "values": [
+      {
+        "id": "short",
+        "label": {
+          "en": "short"
+        }
+      },
+      {
+        "id": "standard",
+        "label": {
+          "en": "standard"
+        }
+      },
+      {
+        "id": "detailed",
+        "label": {
+          "en": "detailed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "alternative_routes",
+    "type": "number",
+    "value": 0,
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "label": {
+      "en": "Alternative routes"
+    },
+    "hint": {
+      "en": "Requested alternatives, not guaranteed. Returned in Advanced Flow; the primary route remains unchanged."
+    }
+  },
+  {
+    "id": "route_type",
+    "type": "dropdown",
+    "value": "fast",
+    "label": {
+      "en": "Route optimization"
+    },
+    "values": [
+      {
+        "id": "fast",
+        "label": {
+          "en": "Fastest"
+        }
+      },
+      {
+        "id": "short",
+        "label": {
+          "en": "Shortest (short/medium journeys)"
+        }
+      },
+      {
+        "id": "efficient",
+        "label": {
+          "en": "Eco / efficient"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vehicle_engine",
+    "type": "dropdown",
+    "value": "combustion",
+    "label": {
+      "en": "Vehicle engine"
+    },
+    "hint": {
+      "en": "Basic engine preference only. No battery range or charging-stop planning."
+    },
+    "values": [
+      {
+        "id": "combustion",
+        "label": {
+          "en": "Combustion"
+        }
+      },
+      {
+        "id": "electric",
+        "label": {
+          "en": "Electric (basic routing)"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,251 @@
+{
+  "title": {
+    "en": "Calculate a route between locations"
+  },
+  "args": [
+    {
+      "name": "origin",
+      "type": "text",
+      "title": {
+        "en": "origin"
+      }
+    },
+    {
+      "name": "destination",
+      "type": "text",
+      "title": {
+        "en": "destination"
+      }
+    },
+    {
+      "name": "details",
+      "type": "dropdown",
+      "title": {
+        "en": "details"
+      },
+      "values": [
+        {
+          "id": "basic",
+          "title": {
+            "en": "basic"
+          }
+        },
+        {
+          "id": "enriched",
+          "title": {
+            "en": "enriched"
+          }
+        }
+      ]
+    },
+    {
+      "name": "style",
+      "type": "dropdown",
+      "title": {
+        "en": "style"
+      },
+      "values": [
+        {
+          "id": "short",
+          "title": {
+            "en": "short"
+          }
+        },
+        {
+          "id": "standard",
+          "title": {
+            "en": "standard"
+          }
+        },
+        {
+          "id": "detailed",
+          "title": {
+            "en": "detailed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "route_type",
+      "type": "dropdown",
+      "title": {
+        "en": "Route optimization"
+      },
+      "values": [
+        {
+          "id": "fast",
+          "title": {
+            "en": "Fastest"
+          }
+        },
+        {
+          "id": "short",
+          "title": {
+            "en": "Shortest"
+          }
+        },
+        {
+          "id": "efficient",
+          "title": {
+            "en": "Eco / efficient"
+          }
+        }
+      ]
+    },
+    {
+      "name": "vehicle_engine",
+      "type": "dropdown",
+      "title": {
+        "en": "Vehicle engine"
+      },
+      "values": [
+        {
+          "id": "combustion",
+          "title": {
+            "en": "Combustion"
+          }
+        },
+        {
+          "id": "electric",
+          "title": {
+            "en": "Electric (basic)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "alternative_routes",
+      "type": "number",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "title": {
+        "en": "Alternative routes"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "origin",
+      "type": "string",
+      "title": {
+        "en": "origin"
+      }
+    },
+    {
+      "name": "destination",
+      "type": "string",
+      "title": {
+        "en": "destination"
+      }
+    },
+    {
+      "name": "resolved_origin",
+      "type": "string",
+      "title": {
+        "en": "resolved origin"
+      }
+    },
+    {
+      "name": "resolved_destination",
+      "type": "string",
+      "title": {
+        "en": "resolved destination"
+      }
+    },
+    {
+      "name": "travel_time_minutes",
+      "type": "number",
+      "title": {
+        "en": "travel time minutes"
+      }
+    },
+    {
+      "name": "traffic_delay_minutes",
+      "type": "number",
+      "title": {
+        "en": "traffic delay minutes"
+      }
+    },
+    {
+      "name": "distance_km",
+      "type": "number",
+      "title": {
+        "en": "distance km"
+      }
+    },
+    {
+      "name": "estimated_arrival",
+      "type": "string",
+      "title": {
+        "en": "estimated arrival"
+      }
+    },
+    {
+      "name": "traffic_summary",
+      "type": "string",
+      "title": {
+        "en": "traffic summary"
+      }
+    },
+    {
+      "name": "is_cached",
+      "type": "boolean",
+      "title": {
+        "en": "is cached"
+      }
+    },
+    {
+      "name": "data_age_seconds",
+      "type": "number",
+      "title": {
+        "en": "data age seconds"
+      }
+    },
+    {
+      "name": "data_status",
+      "type": "string",
+      "title": {
+        "en": "data status"
+      }
+    },
+    {
+      "name": "alternatives_json",
+      "type": "string",
+      "title": {
+        "en": "alternatives json"
+      }
+    },
+    {
+      "name": "alternative_count",
+      "type": "number",
+      "title": {
+        "en": "alternative count"
+      }
+    },
+    {
+      "name": "has_alternatives",
+      "type": "boolean",
+      "title": {
+        "en": "has alternatives"
+      }
+    },
+    {
+      "name": "fastest_alternative_minutes",
+      "type": "number",
+      "title": {
+        "en": "fastest alternative minutes"
+      }
+    },
+    {
+      "name": "fastest_alternative_difference_minutes",
+      "type": "number",
+      "title": {
+        "en": "fastest alternative difference minutes"
+      }
+    }
+  ],
+  "titleFormatted": {
+    "en": "Calculate [[origin]] to [[destination]], [[details]], [[style]]; [[route_type]], [[vehicle_engine]], [[alternative_routes]] alternatives"
+  }
+}

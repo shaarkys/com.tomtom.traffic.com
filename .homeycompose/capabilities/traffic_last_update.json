@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Last successful update"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/traffic_last_update.svg"
+}

@@ -1,0 +1,187 @@
+{
+  "title": {
+    "en": "A route incident changed"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=route"
+    },
+    {
+      "name": "event",
+      "type": "dropdown",
+      "title": {
+        "en": "event"
+      },
+      "values": [
+        {
+          "id": "new",
+          "title": {
+            "en": "new"
+          }
+        },
+        {
+          "id": "became_relevant",
+          "title": {
+            "en": "became relevant"
+          }
+        },
+        {
+          "id": "severity_increased",
+          "title": {
+            "en": "severity increased"
+          }
+        },
+        {
+          "id": "no_longer_relevant",
+          "title": {
+            "en": "no longer relevant"
+          }
+        },
+        {
+          "id": "no_longer_observed",
+          "title": {
+            "en": "no longer observed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "type": "dropdown",
+      "title": {
+        "en": "category"
+      },
+      "values": [
+        {
+          "id": "all",
+          "title": {
+            "en": "all"
+          }
+        },
+        {
+          "id": "accident",
+          "title": {
+            "en": "accident"
+          }
+        },
+        {
+          "id": "congestion",
+          "title": {
+            "en": "congestion"
+          }
+        },
+        {
+          "id": "road_closure",
+          "title": {
+            "en": "road closure"
+          }
+        },
+        {
+          "id": "lane_closure",
+          "title": {
+            "en": "lane closure"
+          }
+        },
+        {
+          "id": "roadworks",
+          "title": {
+            "en": "roadworks"
+          }
+        },
+        {
+          "id": "breakdown",
+          "title": {
+            "en": "breakdown"
+          }
+        },
+        {
+          "id": "dangerous_conditions",
+          "title": {
+            "en": "dangerous conditions"
+          }
+        },
+        {
+          "id": "flooding",
+          "title": {
+            "en": "flooding"
+          }
+        },
+        {
+          "id": "weather",
+          "title": {
+            "en": "weather"
+          }
+        },
+        {
+          "id": "unknown",
+          "title": {
+            "en": "unknown"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "incident_id",
+      "type": "string",
+      "title": {
+        "en": "incident id"
+      }
+    },
+    {
+      "name": "incident_type",
+      "type": "string",
+      "title": {
+        "en": "incident type"
+      }
+    },
+    {
+      "name": "incident_severity",
+      "type": "string",
+      "title": {
+        "en": "incident severity"
+      }
+    },
+    {
+      "name": "incident_relevance",
+      "type": "string",
+      "title": {
+        "en": "incident relevance"
+      }
+    },
+    {
+      "name": "incident_event",
+      "type": "string",
+      "title": {
+        "en": "incident event"
+      }
+    },
+    {
+      "name": "incident_summary",
+      "type": "string",
+      "title": {
+        "en": "incident summary"
+      }
+    },
+    {
+      "name": "route_name",
+      "type": "string",
+      "title": {
+        "en": "route name"
+      }
+    },
+    {
+      "name": "observed_at",
+      "type": "string",
+      "title": {
+        "en": "observed at"
+      }
+    }
+  ],
+  "titleFormatted": {
+    "en": "Incident [[event]] in category [[category]]"
+  }
+}

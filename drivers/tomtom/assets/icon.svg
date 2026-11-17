@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+  <!-- Generic API usage monitoring device: request flow, server and usage bars. -->
+  <!-- Transparent background; monochrome paths for Homey SDK v3. -->
+  <g fill="none" stroke="#111111" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
+    <!-- API service housing -->
+    <rect x="258" y="153" width="444" height="654" rx="64"/>
+    <!-- Two API service endpoints -->
+    <rect x="308" y="205" width="344" height="120" rx="24"/>
+    <rect x="308" y="350" width="344" height="120" rx="24"/>
+    <path d="M415 267 H605"/>
+    <path d="M415 412 H605"/>
+    <!-- Data usage chart in the bottom section -->
+    <path d="M330 726 H630"/>
+    <path d="M366 693 V641"/>
+    <path d="M472 693 V592"/>
+    <path d="M578 693 V531"/>
+    <!-- Incoming and outgoing request arrows -->
+    <path d="M116 399 H225"/>
+    <path d="M178 356 L225 399 L178 442"/>
+    <path d="M735 399 H844"/>
+    <path d="M797 356 L844 399 L797 442"/>
+  </g>
+  <g fill="#111111">
+    <circle cx="357" cy="265" r="17"/>
+    <circle cx="357" cy="410" r="17"/>
+  </g>
+</svg>

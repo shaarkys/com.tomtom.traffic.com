@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Usage scope"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/api_usage_scope.svg"
+}

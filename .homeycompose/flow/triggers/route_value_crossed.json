@@ -1,0 +1,221 @@
+{
+  "title": {
+    "en": "Route value crossed a threshold"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=route"
+    },
+    {
+      "name": "metric",
+      "type": "dropdown",
+      "title": {
+        "en": "metric"
+      },
+      "values": [
+        {
+          "id": "travel_time",
+          "title": {
+            "en": "travel time"
+          }
+        },
+        {
+          "id": "delay",
+          "title": {
+            "en": "delay"
+          }
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "dropdown",
+      "title": {
+        "en": "direction"
+      },
+      "values": [
+        {
+          "id": "above",
+          "title": {
+            "en": "above"
+          }
+        },
+        {
+          "id": "below",
+          "title": {
+            "en": "below"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "title": {
+        "en": "threshold"
+      },
+      "min": 0
+    }
+  ],
+  "tokens": [
+    {
+      "name": "origin",
+      "type": "string",
+      "title": {
+        "en": "origin"
+      }
+    },
+    {
+      "name": "destination",
+      "type": "string",
+      "title": {
+        "en": "destination"
+      }
+    },
+    {
+      "name": "resolved_origin",
+      "type": "string",
+      "title": {
+        "en": "resolved origin"
+      }
+    },
+    {
+      "name": "resolved_destination",
+      "type": "string",
+      "title": {
+        "en": "resolved destination"
+      }
+    },
+    {
+      "name": "travel_time_minutes",
+      "type": "number",
+      "title": {
+        "en": "travel time minutes"
+      }
+    },
+    {
+      "name": "traffic_delay_minutes",
+      "type": "number",
+      "title": {
+        "en": "traffic delay minutes"
+      }
+    },
+    {
+      "name": "distance_km",
+      "type": "number",
+      "title": {
+        "en": "distance km"
+      }
+    },
+    {
+      "name": "estimated_arrival",
+      "type": "string",
+      "title": {
+        "en": "estimated arrival"
+      }
+    },
+    {
+      "name": "traffic_summary",
+      "type": "string",
+      "title": {
+        "en": "traffic summary"
+      }
+    },
+    {
+      "name": "is_cached",
+      "type": "boolean",
+      "title": {
+        "en": "is cached"
+      }
+    },
+    {
+      "name": "data_age_seconds",
+      "type": "number",
+      "title": {
+        "en": "data age seconds"
+      }
+    },
+    {
+      "name": "data_status",
+      "type": "string",
+      "title": {
+        "en": "data status"
+      }
+    },
+    {
+      "name": "metric",
+      "type": "string",
+      "title": {
+        "en": "metric"
+      }
+    },
+    {
+      "name": "direction",
+      "type": "string",
+      "title": {
+        "en": "direction"
+      }
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "title": {
+        "en": "threshold"
+      }
+    },
+    {
+      "name": "previous_value",
+      "type": "number",
+      "title": {
+        "en": "previous value"
+      }
+    },
+    {
+      "name": "current_value",
+      "type": "number",
+      "title": {
+        "en": "current value"
+      }
+    },
+    {
+      "name": "alternatives_json",
+      "type": "string",
+      "title": {
+        "en": "alternatives json"
+      }
+    },
+    {
+      "name": "alternative_count",
+      "type": "number",
+      "title": {
+        "en": "alternative count"
+      }
+    },
+    {
+      "name": "has_alternatives",
+      "type": "boolean",
+      "title": {
+        "en": "has alternatives"
+      }
+    },
+    {
+      "name": "fastest_alternative_minutes",
+      "type": "number",
+      "title": {
+        "en": "fastest alternative minutes"
+      }
+    },
+    {
+      "name": "fastest_alternative_difference_minutes",
+      "type": "number",
+      "title": {
+        "en": "fastest alternative difference minutes"
+      }
+    }
+  ],
+  "titleFormatted": {
+    "en": "[[metric]] crossed [[direction]] [[threshold]] minutes"
+  }
+}

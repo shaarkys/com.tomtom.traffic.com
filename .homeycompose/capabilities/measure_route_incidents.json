@@ -1,0 +1,13 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reported route incidents"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "decimals": 0,
+  "min": 0,
+  "insights": false,
+  "icon": "/assets/capabilities/measure_route_incidents.svg"
+}

@@ -1,0 +1,65 @@
+{
+  "title": {
+    "en": "Route value is above/below a limit"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=route"
+    },
+    {
+      "name": "metric",
+      "type": "dropdown",
+      "title": {
+        "en": "metric"
+      },
+      "values": [
+        {
+          "id": "travel_time",
+          "title": {
+            "en": "travel time"
+          }
+        },
+        {
+          "id": "delay",
+          "title": {
+            "en": "delay"
+          }
+        }
+      ]
+    },
+    {
+      "name": "operator",
+      "type": "dropdown",
+      "title": {
+        "en": "operator"
+      },
+      "values": [
+        {
+          "id": "greater",
+          "title": {
+            "en": "greater"
+          }
+        },
+        {
+          "id": "less",
+          "title": {
+            "en": "less"
+          }
+        }
+      ]
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "minutes"
+      },
+      "min": 0
+    }
+  ],
+  "titleFormatted": {
+    "en": "[[metric]] is [[operator]] [[minutes]] minutes"
+  }
+}
