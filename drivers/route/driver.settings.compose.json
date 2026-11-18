@@ -4,7 +4,7 @@
     "type": "checkbox",
     "value": true,
     "label": { "en": "Show route map" },
-    "hint": { "en": "Create a camera image when the path changes. Uses Map Display requests; viewing the image makes no API calls. Regenerated after app restart." }
+    "hint": { "en": "Show jams, incidents and roadworks on the route. Traffic highlights update on route refresh. The background map is fetched when the path changes or after an app restart." }
   },
   {
     "id": "monitoring_enabled",

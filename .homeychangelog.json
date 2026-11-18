@@ -7,5 +7,8 @@
   },
   "1.0.2": {
     "en": "Added per-route dashboard widgets with maps, travel times, distance, traffic delays, incidents and manual refresh."
+  },
+  "1.0.3": {
+    "en": "Route cameras and the Route overview widget now highlight traffic jams, incidents and roadworks, updating as traffic changes without extra map requests on the same route."
   }
 }

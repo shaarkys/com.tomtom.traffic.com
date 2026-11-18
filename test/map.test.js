@@ -8,6 +8,7 @@ const {
   plan, render, WIDTH, HEIGHT,
 } = require('../lib/map-renderer');
 const RouteImage = require('../lib/route-image');
+const { normalize } = require('../lib/routes');
 const TomTomClient = require('../lib/tomtom-client');
 const { RequestManager } = require('../lib/request-manager');
 
@@ -146,6 +147,82 @@ test('concurrent observations share map work and only the latest route is publis
   await Promise.all([first, newer]);
   assert.equal(requests, 2);
   assert.equal(map.revision, 'new');
+});
+
+function trafficSnapshot(traffic) {
+  return normalize({
+    routes: [{
+      summary: {},
+      legs: [{ path: { coordinates: Array.from({ length: 9 }, (_, i) => [i / 100, 0]) } }],
+      sections: { traffic },
+    }],
+  });
+}
+
+test('camera highlights exact jam stretches, cones and warnings and clears them without network calls', async () => {
+  const { map, calls, image } = harness();
+  const sections = [
+    { startPathIndex: 1, endPathIndex: 4, iconCategory: 'jam' },
+    {
+      startPathIndex: 2, endPathIndex: 3, iconCategory: 'jam', delayMagnitude: 'major',
+    },
+    { startPathIndex: 5, endPathIndex: 5, iconCategory: 'roadWorks' },
+    { startPathIndex: 6, endPathIndex: 7, iconCategory: 'accident' },
+  ];
+  const clear = trafficSnapshot([]);
+  const traffic = trafficSnapshot(sections);
+  await map.update(clear);
+  const original = await read(image);
+  await map.update(traffic);
+  const painted = PNG.sync.read(await read(image));
+  const points = plan(traffic.geometry).lines[0];
+  function color(index, offset = 0) {
+    const left = points[Math.floor(index)];
+    const right = points[Math.ceil(index)];
+    const x = Math.round((left[0] + right[0]) / 2);
+    const y = Math.round(left[1]) + offset;
+    const start = (y * WIDTH + x) * 4;
+    return [...painted.data.subarray(start, start + 3)];
+  }
+  assert.deepEqual(color(1.5), [232, 117, 12]);
+  assert.deepEqual(color(2.5), [193, 37, 50]);
+  assert.deepEqual(color(4.5), [25, 101, 220]);
+  assert.deepEqual(color(5, -23), [232, 117, 12]);
+  assert.deepEqual(color(5, -21), [255, 255, 255]);
+  assert.deepEqual(color(6.5, -22), [255, 218, 88]);
+  const count = calls.updates;
+  await map.update(trafficSnapshot([...sections].reverse()));
+  assert.equal(calls.updates, count);
+  const invalid = trafficSnapshot([{ startPathIndex: 2, endPathIndex: 100, iconCategory: 'roadWorks' }]);
+  assert.equal(invalid.incidents.length, 1);
+  assert.deepEqual(invalid.mapSections, []);
+  await map.update(clear);
+  assert.deepEqual(await read(image), original);
+  assert.equal(calls.maps, 1);
+  assert.equal(calls.copyright, 1);
+});
+
+test('new traffic during an in-flight basemap fetch uses the latest frame with a single request', async () => {
+  let release;
+  let requests = 0;
+  const { map } = harness({
+    staticMap: async () => {
+      requests += 1;
+      await new Promise((resolve) => {
+        release = resolve;
+      });
+      return { bytes, cache: '' };
+    },
+  });
+  const initial = map.update(trafficSnapshot([]));
+  await flush();
+  const latest = trafficSnapshot([{ startPathIndex: 2, endPathIndex: 4, iconCategory: 'jam' }]);
+  const pending = map.update(latest);
+  release();
+  await Promise.all([initial, pending]);
+  assert.equal(requests, 1);
+  assert.equal(map.revision, latest.mapRevision);
+  assert.deepEqual(map.buffer, render(bytes, plan(latest.geometry), '©TomTom', latest.mapSections));
 });
 
 test('failed maps are isolated, redacted, cooled down and recover on a later observation', async () => {

@@ -128,6 +128,19 @@ test('map endpoint serves only the matching current buffer and never starts gene
   assert.deepEqual(h.calls, []);
 });
 
+test('widget follows the camera frame revision when only traffic changes', async () => {
+  const h = harness();
+  h.device.snapshot.mapRevision = 'updated-traffic';
+  h.query = { revision: 'current' };
+  assert.equal((await api.getRoute(h)).map.revision, null);
+  assert.equal((await api.getMap(h)).image, null);
+  h.device.routeImage.revision = 'updated-traffic';
+  assert.equal((await api.getRoute(h)).map.revision, 'updated-traffic');
+  assert.equal((await api.getMap(h)).image, null);
+  h.query.revision = 'updated-traffic';
+  assert.ok((await api.getMap(h)).image);
+});
+
 test('manual refresh delegates to existing foreground refresh and sanitizes failures', async () => {
   const h = harness();
   assert.equal((await api.refreshRoute(h)).status, 'fresh');

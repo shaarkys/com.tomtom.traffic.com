@@ -15,7 +15,7 @@ Travel times below 60 minutes are displayed in minutes; longer journeys use hour
 
 ## Requests and maps
 
-The visible widget reads the app's in-memory route snapshot every 30 seconds. These reads do not contact TomTom. While the map is being generated, Route overview checks the local cache every three seconds. Once a map is ready, its bytes are fetched only when its route revision changes. The original map and attribution footer are displayed without cropping.
+The visible widget reads the app's in-memory route snapshot every 30 seconds. These reads do not contact TomTom. While the map is being generated, Route overview checks the local cache every three seconds. Once a map is ready, its bytes are fetched when the path or its visible traffic highlights change. The original map and attribution footer are displayed without cropping.
 
 **Refresh route** uses the existing manual device refresh, including its request sharing, limits and error handling. This can spend routing/incident requests and, when the path changes, map requests. It works even when scheduled monitoring is off. Opening a widget does not enable monitoring or start a route refresh.
 
