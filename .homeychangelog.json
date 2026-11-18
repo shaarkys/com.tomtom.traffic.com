@@ -10,5 +10,8 @@
   },
   "1.0.3": {
     "en": "Route cameras and the Route overview widget now highlight traffic jams, incidents and roadworks, updating as traffic changes without extra map requests on the same route."
+  },
+  "1.0.4": {
+    "en": "Added translations for all languages supported by Homey."
   }
 }
