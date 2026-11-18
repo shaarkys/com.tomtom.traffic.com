@@ -1,12 +1,35 @@
 {
-  "name": { "en": "Route status", "cs": "Stav trasy" },
+  "name": {
+    "en": "Route status",
+    "cs": "Stav trasy",
+    "nl": "Routestatus",
+    "de": "Routenstatus",
+    "fr": "État de l’itinéraire",
+    "it": "Stato del percorso",
+    "sv": "Ruttstatus",
+    "no": "Rutestatus",
+    "es": "Estado de la ruta",
+    "da": "Rutestatus",
+    "ru": "Состояние маршрута",
+    "pl": "Stan trasy",
+    "ko": "경로 상태",
+    "ar": "حالة المسار"
+  },
   "devices": {
     "type": "app",
     "singular": true,
-    "filter": { "capabilities": "measure_travel_time" }
+    "filter": {
+      "capabilities": "measure_travel_time"
+    }
   },
   "api": {
-    "getRoute": { "method": "GET", "path": "/route/:id" },
-    "refreshRoute": { "method": "POST", "path": "/route/:id/refresh" }
+    "getRoute": {
+      "method": "GET",
+      "path": "/route/:id"
+    },
+    "refreshRoute": {
+      "method": "POST",
+      "path": "/route/:id/refresh"
+    }
   }
 }

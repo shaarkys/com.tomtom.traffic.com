@@ -1,13 +1,37 @@
 {
   "type": "number",
   "title": {
-    "en": "Distance"
+    "en": "Distance",
+    "nl": "Afstand",
+    "de": "Entfernung",
+    "fr": "Distance",
+    "it": "Distanza",
+    "sv": "Avstånd",
+    "no": "Avstand",
+    "es": "Distancia",
+    "da": "Afstand",
+    "ru": "Расстояние",
+    "pl": "Odległość",
+    "ko": "거리",
+    "ar": "المسافة"
   },
   "getable": true,
   "setable": false,
   "uiComponent": "sensor",
   "units": {
-    "en": "km"
+    "en": "km",
+    "nl": "km",
+    "de": "km",
+    "fr": "km",
+    "it": "km",
+    "sv": "km",
+    "no": "km",
+    "es": "km",
+    "da": "km",
+    "ru": "км",
+    "pl": "km",
+    "ko": "km",
+    "ar": "كم"
   },
   "decimals": 2,
   "min": 0,

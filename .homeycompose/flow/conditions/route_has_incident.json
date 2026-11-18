@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "Route has matching incidents"
+    "en": "Route has matching incidents",
+    "nl": "De route bevat overeenkomende incidenten",
+    "de": "Auf der Route liegen passende Störungen vor",
+    "fr": "L’itinéraire présente des perturbations correspondantes",
+    "it": "Il percorso presenta segnalazioni corrispondenti",
+    "sv": "Rutten har matchande trafikhändelser",
+    "no": "Ruten har samsvarende hendelser",
+    "es": "La ruta tiene incidencias coincidentes",
+    "da": "Ruten har matchende hændelser",
+    "ru": "На маршруте есть подходящие происшествия",
+    "pl": "Na trasie są pasujące utrudnienia",
+    "ko": "경로에 조건과 일치하는 돌발 상황이 있음",
+    "ar": "توجد وقائع مطابقة على المسار"
   },
   "args": [
     {
@@ -12,73 +24,217 @@
       "name": "category",
       "type": "dropdown",
       "title": {
-        "en": "category"
+        "en": "category",
+        "nl": "categorie",
+        "de": "Kategorie",
+        "fr": "catégorie",
+        "it": "categoria",
+        "sv": "kategori",
+        "no": "kategori",
+        "es": "categoría",
+        "da": "kategori",
+        "ru": "категория",
+        "pl": "kategoria",
+        "ko": "유형",
+        "ar": "الفئة"
       },
       "values": [
         {
           "id": "all",
           "title": {
-            "en": "all"
+            "en": "all",
+            "nl": "alle",
+            "de": "alle",
+            "fr": "toutes",
+            "it": "tutte",
+            "sv": "alla",
+            "no": "alle",
+            "es": "todas",
+            "da": "alle",
+            "ru": "все",
+            "pl": "wszystkie",
+            "ko": "전체",
+            "ar": "الكل"
           }
         },
         {
           "id": "accident",
           "title": {
-            "en": "accident"
+            "en": "accident",
+            "nl": "ongeval",
+            "de": "Unfall",
+            "fr": "accident",
+            "it": "incidente",
+            "sv": "olycka",
+            "no": "ulykke",
+            "es": "accidente",
+            "da": "ulykke",
+            "ru": "ДТП",
+            "pl": "wypadek",
+            "ko": "사고",
+            "ar": "حادث"
           }
         },
         {
           "id": "congestion",
           "title": {
-            "en": "congestion"
+            "en": "congestion",
+            "nl": "file",
+            "de": "Stau",
+            "fr": "embouteillage",
+            "it": "ingorgo",
+            "sv": "kö",
+            "no": "kø",
+            "es": "atasco",
+            "da": "kø",
+            "ru": "пробка",
+            "pl": "korek",
+            "ko": "정체",
+            "ar": "ازدحام"
           }
         },
         {
           "id": "road_closure",
           "title": {
-            "en": "road closure"
+            "en": "road closure",
+            "nl": "wegafsluiting",
+            "de": "Straßensperrung",
+            "fr": "route fermée",
+            "it": "strada chiusa",
+            "sv": "avstängd väg",
+            "no": "stengt vei",
+            "es": "carretera cerrada",
+            "da": "lukket vej",
+            "ru": "перекрытие дороги",
+            "pl": "zamknięcie drogi",
+            "ko": "도로 통제",
+            "ar": "إغلاق طريق"
           }
         },
         {
           "id": "lane_closure",
           "title": {
-            "en": "lane closure"
+            "en": "lane closure",
+            "nl": "afgesloten rijstrook",
+            "de": "Fahrstreifensperrung",
+            "fr": "voie fermée",
+            "it": "corsia chiusa",
+            "sv": "avstängt körfält",
+            "no": "stengt kjørefelt",
+            "es": "carril cerrado",
+            "da": "lukket vognbane",
+            "ru": "перекрытие полосы",
+            "pl": "zamknięcie pasa",
+            "ko": "차로 통제",
+            "ar": "إغلاق مسار مروري"
           }
         },
         {
           "id": "roadworks",
           "title": {
-            "en": "roadworks"
+            "en": "roadworks",
+            "nl": "wegwerkzaamheden",
+            "de": "Baustelle",
+            "fr": "travaux",
+            "it": "lavori stradali",
+            "sv": "vägarbete",
+            "no": "veiarbeid",
+            "es": "obras",
+            "da": "vejarbejde",
+            "ru": "дорожные работы",
+            "pl": "roboty drogowe",
+            "ko": "도로 공사",
+            "ar": "أعمال طرق"
           }
         },
         {
           "id": "breakdown",
           "title": {
-            "en": "breakdown"
+            "en": "breakdown",
+            "nl": "pechgeval",
+            "de": "Panne",
+            "fr": "panne",
+            "it": "veicolo in panne",
+            "sv": "fordonshaveri",
+            "no": "motorstopp",
+            "es": "avería",
+            "da": "motorstop",
+            "ru": "поломка автомобиля",
+            "pl": "awaria pojazdu",
+            "ko": "차량 고장",
+            "ar": "تعطل مركبة"
           }
         },
         {
           "id": "dangerous_conditions",
           "title": {
-            "en": "dangerous conditions"
+            "en": "dangerous conditions",
+            "nl": "gevaarlijke omstandigheden",
+            "de": "Gefahrenstelle",
+            "fr": "conditions dangereuses",
+            "it": "condizioni pericolose",
+            "sv": "farliga förhållanden",
+            "no": "farlige forhold",
+            "es": "condiciones peligrosas",
+            "da": "farlige forhold",
+            "ru": "опасные условия",
+            "pl": "niebezpieczne warunki",
+            "ko": "위험한 도로 상황",
+            "ar": "ظروف خطرة"
           }
         },
         {
           "id": "flooding",
           "title": {
-            "en": "flooding"
+            "en": "flooding",
+            "nl": "wateroverlast",
+            "de": "Überschwemmung",
+            "fr": "inondation",
+            "it": "allagamento",
+            "sv": "översvämning",
+            "no": "oversvømmelse",
+            "es": "inundación",
+            "da": "oversvømmelse",
+            "ru": "затопление",
+            "pl": "zalanie",
+            "ko": "침수",
+            "ar": "فيضانات"
           }
         },
         {
           "id": "weather",
           "title": {
-            "en": "weather"
+            "en": "weather",
+            "nl": "weer",
+            "de": "Wetter",
+            "fr": "météo",
+            "it": "meteo",
+            "sv": "väder",
+            "no": "vær",
+            "es": "tiempo",
+            "da": "vejr",
+            "ru": "погодные условия",
+            "pl": "pogoda",
+            "ko": "기상 상황",
+            "ar": "الطقس"
           }
         },
         {
           "id": "unknown",
           "title": {
-            "en": "unknown"
+            "en": "unknown",
+            "nl": "onbekend",
+            "de": "unbekannt",
+            "fr": "inconnu",
+            "it": "sconosciuto",
+            "sv": "okänd",
+            "no": "ukjent",
+            "es": "desconocido",
+            "da": "ukendt",
+            "ru": "неизвестно",
+            "pl": "nieznane",
+            "ko": "알 수 없음",
+            "ar": "غير معروف"
           }
         }
       ]
@@ -87,25 +243,73 @@
       "name": "minimum_severity",
       "type": "dropdown",
       "title": {
-        "en": "minimum severity"
+        "en": "minimum severity",
+        "nl": "minimale ernst",
+        "de": "Mindestschweregrad",
+        "fr": "gravité minimale",
+        "it": "gravità minima",
+        "sv": "lägsta allvarlighetsgrad",
+        "no": "laveste alvorlighetsgrad",
+        "es": "gravedad mínima",
+        "da": "minimal alvorlighed",
+        "ru": "минимальная серьёзность",
+        "pl": "minimalna dotkliwość",
+        "ko": "최소 심각도",
+        "ar": "الحد الأدنى للخطورة"
       },
       "values": [
         {
           "id": "any",
           "title": {
-            "en": "any"
+            "en": "any",
+            "nl": "elke",
+            "de": "beliebig",
+            "fr": "tout niveau",
+            "it": "qualsiasi",
+            "sv": "valfri",
+            "no": "hvilken som helst",
+            "es": "cualquiera",
+            "da": "vilkårlig",
+            "ru": "любое",
+            "pl": "dowolne",
+            "ko": "모두",
+            "ar": "أيّ"
           }
         },
         {
           "id": "moderate",
           "title": {
-            "en": "moderate"
+            "en": "moderate",
+            "nl": "matig",
+            "de": "mittel",
+            "fr": "modérée",
+            "it": "moderata",
+            "sv": "måttlig",
+            "no": "moderat",
+            "es": "moderada",
+            "da": "moderat",
+            "ru": "средняя",
+            "pl": "umiarkowana",
+            "ko": "보통",
+            "ar": "متوسطة"
           }
         },
         {
           "id": "major",
           "title": {
-            "en": "major"
+            "en": "major",
+            "nl": "ernstig",
+            "de": "schwer",
+            "fr": "majeure",
+            "it": "grave",
+            "sv": "allvarlig",
+            "no": "alvorlig",
+            "es": "grave",
+            "da": "alvorlig",
+            "ru": "высокая",
+            "pl": "wysoka",
+            "ko": "심각",
+            "ar": "شديدة"
           }
         }
       ]
@@ -114,12 +318,36 @@
       "name": "minimum_count",
       "type": "number",
       "title": {
-        "en": "minimum count"
+        "en": "minimum count",
+        "nl": "minimaal aantal",
+        "de": "Mindestanzahl",
+        "fr": "nombre minimal",
+        "it": "numero minimo",
+        "sv": "minsta antal",
+        "no": "minste antall",
+        "es": "cantidad mínima",
+        "da": "mindste antal",
+        "ru": "минимальное количество",
+        "pl": "minimalna liczba",
+        "ko": "최소 건수",
+        "ar": "الحد الأدنى للعدد"
       },
       "min": 0
     }
   ],
   "titleFormatted": {
-    "en": "At least [[minimum_count]] incidents of [[category]] with severity [[minimum_severity]]"
+    "en": "At least [[minimum_count]] incidents of [[category]] with severity [[minimum_severity]]",
+    "nl": "Minstens [[minimum_count]] incidenten in [[category]] met ernst [[minimum_severity]] of hoger",
+    "de": "Mindestens [[minimum_count]] Störungen der Kategorie [[category]] ab Schweregrad [[minimum_severity]]",
+    "fr": "Au moins [[minimum_count]] perturbations de catégorie [[category]], de gravité au moins [[minimum_severity]]",
+    "it": "Almeno [[minimum_count]] segnalazioni di categoria [[category]] con gravità minima [[minimum_severity]]",
+    "sv": "Minst [[minimum_count]] händelser i [[category]] med minst allvarlighetsgrad [[minimum_severity]]",
+    "no": "Minst [[minimum_count]] hendelser i [[category]] med minst alvorlighetsgrad [[minimum_severity]]",
+    "es": "Al menos [[minimum_count]] incidencias de [[category]] con gravedad mínima [[minimum_severity]]",
+    "da": "Mindst [[minimum_count]] hændelser i [[category]] med mindst alvorlighed [[minimum_severity]]",
+    "ru": "Не менее [[minimum_count]] происшествий категории [[category]] с серьёзностью не ниже [[minimum_severity]]",
+    "pl": "Co najmniej [[minimum_count]] utrudnień kategorii [[category]] o dotkliwości co najmniej [[minimum_severity]]",
+    "ko": "[[category]] 유형에서 심각도 [[minimum_severity]] 이상인 돌발 상황이 [[minimum_count]]건 이상임",
+    "ar": "توجد [[minimum_count]] وقائع على الأقل من فئة [[category]] بخطورة لا تقل عن [[minimum_severity]]"
   }
 }

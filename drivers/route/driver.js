@@ -4,6 +4,7 @@ const Homey = require('homey');
 const { randomUUID } = require('node:crypto');
 const { coordinates } = require('../../lib/locations');
 const { routeTokens } = require('../../lib/summary');
+const { catalog } = require('../../lib/language');
 const TrafficError = require('../../lib/errors');
 
 module.exports = class RouteDriver extends Homey.Driver {
@@ -19,6 +20,16 @@ module.exports = class RouteDriver extends Homey.Driver {
     const candidates = new Map();
     let tested;
     session.setHandler('language', async () => this.homey.app.language());
+    session.setHandler('screen_language', async () => {
+      const preference = this.homey.settings.get('summary_language');
+      if (!['cs', 'en'].includes(preference)) return null;
+      const {
+        locale, pair, widget, errors,
+      } = catalog(preference);
+      return {
+        locale, pair, quota: widget.quota, key: widget.key, network: errors.network,
+      };
+    });
     session.setHandler('search', async ({ endpoint, input }) => {
       if (!['origin', 'destination'].includes(endpoint)) throw new TrafficError('INVALID_ENDPOINT');
       const values = await this.homey.app.locations.candidates(input, { language: this.homey.app.language() });

@@ -1,16 +1,16 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><script src="/homey.js" data-origin="settings"></script><style>body{font-family:sans-serif;padding:16px}label{display:block;margin-top:16px}input,select,button{box-sizing:border-box;width:100%;padding:10px;margin-top:6px}input[type=checkbox]{width:auto}pre{white-space:pre-wrap}a{color:#215b72}</style></head><body>
-<h1>Traffic &amp; Travel Time</h1>
-<p id="help">Enter your own TomTom API key. A blank field keeps the existing key. Requests use Routing, Geocoding, Places Search and Traffic products. Insights records travel time and delay.</p>
-<label for="key" id="keyLabel">Replace API key</label><input id="key" type="password" autocomplete="off">
-<label for="language" id="languageLabel">Custom screen and summary language</label><select id="language"><option value="en">English</option><option value="cs">Čeština</option></select>
-<p id="limitsHelp">Conservative request caps cover a rolling 31-day period. Background polling stops at 90%; zero disables a product. External account usage is not included.</p>
-<p id="routingHelp">Route settings offer Fastest, Shortest and Eco profiles, basic Electric routing, and 0–5 alternatives. Advanced Flow returns alternatives as JSON. New distance values use kilometres; existing metre tags/history are preserved.</p>
-<p id="mapHelp">Route camera images use Map Display API. They update when the path changes and after app restart. Viewing an image makes no API calls. The maps budget includes images and copyright requests.</p>
-<label><input id="diagnostics" type="checkbox"> <span id="diagnosticsLabel">Enable temporary request diagnostics (no addresses or keys)</span></label>
-<div id="limits"></div><button id="save">Save settings</button><p id="status" role="status"></p>
-<h2 id="usageLabel">Local usage estimate</h2><pre id="usage"></pre>
-<h2 id="locationsLabel">Saved locations</h2><div id="locations"></div>
-<p><a href="https://my.tomtom.com/" target="_blank" rel="noopener">MyTomTom</a> · <a href="https://docs.tomtom.com/legal/terms-and-conditions" target="_blank" rel="noopener">TomTom terms</a></p>
+<h1 data-i18n="settings.title"></h1>
+<p id="help" data-i18n="settings.help"></p>
+<label for="key" id="keyLabel" data-i18n="settings.key"></label><input id="key" type="password" autocomplete="off">
+<label for="language" id="languageLabel" data-i18n="settings.language"></label><select id="language"><option value="auto" data-i18n="settings.auto"></option><option value="en">English</option><option value="cs">Čeština</option></select>
+<p id="limitsHelp" data-i18n="settings.limits"></p>
+<p id="routingHelp" data-i18n="settings.routingHelp"></p>
+<p id="mapHelp" data-i18n="settings.mapHelp"></p>
+<label><input id="diagnostics" type="checkbox"> <span id="diagnosticsLabel" data-i18n="settings.diagnostics"></span></label>
+<div id="limits"></div><button id="save" data-i18n="settings.save"></button><p id="status" role="status"></p>
+<h2 id="usageLabel" data-i18n="settings.usage"></h2><pre id="usage"></pre>
+<h2 id="locationsLabel" data-i18n="settings.locations"></h2><div id="locations"></div>
+<p><a href="https://my.tomtom.com/" target="_blank" rel="noopener">MyTomTom</a> · <a href="https://docs.tomtom.com/legal/terms-and-conditions" target="_blank" rel="noopener" data-i18n="settings.terms"></a></p>
 <script>
 function onHomeyReady(Homey) {
   Homey.ready();
@@ -18,46 +18,53 @@ function onHomeyReady(Homey) {
   const defaults = { routing: 18000, incidents: 2000, geocoding: 2000, discover: 1000, maps: 1000 };
   const get = key => new Promise((resolve, reject) => Homey.get(key, (error, value) => error ? reject(error) : resolve(value)));
   const set = (key, value) => new Promise((resolve, reject) => Homey.set(key, value, error => error ? reject(error) : resolve()));
+  let overrides = {};
+  const total = {};
+  const nativeLanguage = Homey.__('locale');
+  function t(key) {
+    const selected = overrides[el('language').value];
+    return selected ? key.split('.').reduce((value, part) => value[part], selected) : Homey.__(`settings.${key}`);
+  }
   function translate() {
-    const cs = el('language').value === 'cs';
-    el('keyLabel').textContent = cs ? 'Nahradit API klíč' : 'Replace API key';
-    el('languageLabel').textContent = cs ? 'Jazyk vlastních obrazovek a souhrnů' : 'Custom screen and summary language';
-    el('save').textContent = cs ? 'Uložit nastavení' : 'Save settings';
-    el('help').textContent = cs ? 'Zadejte vlastní API klíč TomTom. Prázdné pole zachová stávající klíč. Insights zaznamenává dobu cesty a zpoždění.' : 'Enter your own TomTom API key. A blank field keeps the existing key. Insights records travel time and delay.';
-    el('limitsHelp').textContent = cs ? 'Limity pokrývají klouzavé období 31 dní. Automatické sledování se zastaví při 90 %; nula produkt vypne. Použití klíče jinde není zahrnuto.' : 'Caps cover a rolling 31-day period. Background polling stops at 90%; zero disables a product. External account usage is not included.';
-    el('usageLabel').textContent = cs ? 'Místní odhad využití' : 'Local usage estimate';
-    el('locationsLabel').textContent = cs ? 'Uložená místa' : 'Saved locations';
-    el('routingHelp').textContent = cs ? 'Nastavení trasy nabízí nejrychlejší, nejkratší a úspornou trasu, základní elektrický pohon a 0–5 alternativ. Advanced Flow vrací alternativy jako JSON. Nová vzdálenost je v kilometrech; původní metrové tagy a historie zůstávají zachované.' : 'Route settings offer Fastest, Shortest and Eco profiles, basic Electric routing, and 0–5 alternatives. Advanced Flow returns alternatives as JSON. New distance values use kilometres; existing metre tags/history are preserved.';
-    el('diagnosticsLabel').textContent = cs ? 'Zapnout dočasnou diagnostiku požadavků (bez adres a klíčů)' : 'Enable temporary request diagnostics (no addresses or keys)';
-    el('mapHelp').textContent = cs ? 'Obrázky trasy používají Map Display API. Aktualizují se při změně trasy a po restartu aplikace. Zobrazení obrázku nevolá API. Limit maps zahrnuje mapy a údaje o autorských právech.' : 'Route camera images use Map Display API. They update when the path changes and after app restart. Viewing an image makes no API calls. The maps budget includes images and copyright requests.';
+    const language = overrides[el('language').value] ? el('language').value : nativeLanguage;
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    el('usage').textContent = Object.entries(total).filter(([id]) => Object.hasOwn(defaults, id)).map(([id, count]) => `${t(`products.${id}`)}: ${count}`).join('\n');
+    document.querySelectorAll('[data-i18n^="settings."]').forEach(node => {
+      node.textContent = t(node.dataset.i18n.slice(9));
+    });
   }
   Object.entries(defaults).forEach(([id, value]) => {
-    const label = document.createElement('label'); label.htmlFor = id; label.textContent = id;
+    const label = document.createElement('label'); label.htmlFor = id; label.dataset.i18n = `settings.products.${id}`;
     const input = document.createElement('input'); input.id = id; input.type = 'number'; input.min = 0; input.step = 1; input.value = value;
     el('limits').append(label, input);
   });
+  translate();
+  fetch('language-overrides.json').then(response => {
+    if (!response.ok) throw new Error(String(response.status));
+    return response.json();
+  }).then(data => { overrides = data; translate(); }).catch(() => { /* Homey translations remain available. */ });
   el('language').onchange = translate;
   el('save').onclick = async () => {
     el('save').disabled = true;
     try {
       const caps = Object.fromEntries(Object.keys(defaults).map(id => [id, Number(el(id).value)]));
-      if (Object.values(caps).some(n => !Number.isSafeInteger(n) || n < 0)) throw new Error('Invalid request cap');
+      if (Object.values(caps).some(n => !Number.isSafeInteger(n) || n < 0)) throw new Error(t('invalid'));
       await set('request_caps', caps);
       await set('summary_language', el('language').value);
       await set('diagnostics_enabled', el('diagnostics').checked);
       if (el('key').value.trim()) await set('api_key', el('key').value.trim());
       el('key').value = '';
-      el('status').textContent = el('language').value === 'cs' ? 'Uloženo.' : 'Saved.';
+      el('status').textContent = t('saved');
     } catch (error) { el('status').textContent = error.message; }
     finally { el('save').disabled = false; }
   };
   Promise.all([get('request_caps'), get('summary_language'), get('request_ledger'), get('saved_locations'), get('diagnostics_enabled')]).then(([caps, language, ledger, locations, diagnostics]) => {
     Object.keys(defaults).forEach(id => { el(id).value = caps?.[id] ?? defaults[id]; });
-    el('language').value = language || 'en'; translate();
+    el('language').value = ['en', 'cs'].includes(language) ? language : 'auto';
     el('diagnostics').checked = Boolean(diagnostics);
-    const total = {};
     Object.values(ledger?.days || {}).forEach(day => Object.entries(day).forEach(([id, count]) => { total[id] = (total[id] || 0) + count; }));
-    el('usage').textContent = JSON.stringify(total, null, 2);
+    translate();
     (locations || []).forEach(location => {
       const p = document.createElement('p'); p.textContent = `${location.label} — saved:${location.id}`; el('locations').appendChild(p);
     });

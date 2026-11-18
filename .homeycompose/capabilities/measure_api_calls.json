@@ -1,13 +1,37 @@
 {
   "type": "number",
   "title": {
-    "en": "App API calls"
+    "en": "App API calls",
+    "nl": "API-aanroepen van de app",
+    "de": "API-Aufrufe der App",
+    "fr": "Appels API de l’app",
+    "it": "Chiamate API dell’app",
+    "sv": "Appens API-anrop",
+    "no": "Appens API-kall",
+    "es": "Llamadas API de la app",
+    "da": "Appens API-kald",
+    "ru": "Запросы приложения к API",
+    "pl": "Wywołania API aplikacji",
+    "ko": "앱 API 호출",
+    "ar": "طلبات التطبيق إلى API"
   },
   "getable": true,
   "setable": false,
   "uiComponent": "sensor",
   "units": {
-    "en": "calls"
+    "en": "calls",
+    "nl": "aanroepen",
+    "de": "Aufrufe",
+    "fr": "appels",
+    "it": "chiamate",
+    "sv": "anrop",
+    "no": "kall",
+    "es": "llamadas",
+    "da": "kald",
+    "ru": "запросы",
+    "pl": "wywołania",
+    "ko": "호출",
+    "ar": "طلبات"
   },
   "decimals": 0,
   "min": 0,

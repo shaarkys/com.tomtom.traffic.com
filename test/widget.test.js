@@ -37,6 +37,7 @@ function harness() {
   };
   const homey = {
     app: { language: () => 'en' },
+    settings: { get: () => null },
     clock: { getTimezone: () => 'Europe/Prague' },
     drivers: {
       getDriver: (id) => {

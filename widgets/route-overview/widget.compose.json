@@ -1,13 +1,39 @@
 {
-  "name": { "en": "Route overview", "cs": "Přehled trasy" },
+  "name": {
+    "en": "Route overview",
+    "cs": "Přehled trasy",
+    "nl": "Routeoverzicht",
+    "de": "Routenübersicht",
+    "fr": "Aperçu de l’itinéraire",
+    "it": "Panoramica del percorso",
+    "sv": "Ruttöversikt",
+    "no": "Ruteoversikt",
+    "es": "Resumen de la ruta",
+    "da": "Ruteoversigt",
+    "ru": "Обзор маршрута",
+    "pl": "Przegląd trasy",
+    "ko": "경로 개요",
+    "ar": "نظرة عامة على المسار"
+  },
   "devices": {
     "type": "app",
     "singular": true,
-    "filter": { "capabilities": "measure_travel_time" }
+    "filter": {
+      "capabilities": "measure_travel_time"
+    }
   },
   "api": {
-    "getRoute": { "method": "GET", "path": "/route/:id" },
-    "getMap": { "method": "GET", "path": "/route/:id/map" },
-    "refreshRoute": { "method": "POST", "path": "/route/:id/refresh" }
+    "getRoute": {
+      "method": "GET",
+      "path": "/route/:id"
+    },
+    "getMap": {
+      "method": "GET",
+      "path": "/route/:id/map"
+    },
+    "refreshRoute": {
+      "method": "POST",
+      "path": "/route/:id/refresh"
+    }
   }
 }

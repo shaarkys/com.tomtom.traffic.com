@@ -1,0 +1,50 @@
+{
+  "en": {
+    "auto": "Use Homey language",
+    "language": "Language for custom screens and summaries",
+    "key": "Replace API key",
+    "help": "Enter your own TomTom API key. Leave it blank to keep the current key. Insights records travel time and delay.",
+    "limits": "Request limits cover the last 31 days. Background polling stops at 90%. Set a limit to zero to disable that product. Only this app’s requests count.",
+    "diagnostics": "Enable temporary diagnostics (addresses and keys excluded)",
+    "save": "Save settings",
+    "saved": "Saved.",
+    "invalid": "Enter a non-negative whole number for each limit.",
+    "usage": "Local usage estimate",
+    "locations": "Saved locations",
+    "terms": "TomTom terms",
+    "routingHelp": "Choose fastest, shortest or eco routing, a basic electric profile and up to five alternatives in device settings. Advanced Flow returns alternatives as JSON. New distance values use kilometres. Existing metre tags and history are preserved.",
+    "mapHelp": "Route images require the Map Display API. The map is fetched when the path changes or the app restarts. Viewing it uses no requests. Map images and copyright requests count toward the map limit.",
+    "title": "TomTom Traffic & Travel Time",
+    "products": {
+      "routing": "Routing",
+      "incidents": "Incidents",
+      "geocoding": "Geocoding",
+      "discover": "Places search",
+      "maps": "Map display"
+    }
+  },
+  "cs": {
+    "auto": "Použít jazyk Homey",
+    "language": "Jazyk vlastních obrazovek a souhrnů",
+    "key": "Nahradit klíč API",
+    "help": "Zadejte vlastní klíč TomTom API. Prázdné pole zachová současný klíč. Insights zaznamenává dobu cesty a zdržení.",
+    "limits": "Limity platí pro posledních 31 dní. Dotazování na pozadí se zastaví při 90 %. Nula produkt vypne. Počítají se pouze požadavky této aplikace.",
+    "diagnostics": "Zapnout dočasnou diagnostiku (bez adres a klíčů)",
+    "save": "Uložit nastavení",
+    "saved": "Uloženo.",
+    "invalid": "Každý limit musí být nezáporné celé číslo.",
+    "usage": "Místní odhad využití",
+    "locations": "Uložená místa",
+    "terms": "Podmínky TomTom",
+    "routingHelp": "V nastavení zařízení lze zvolit nejrychlejší, nejkratší nebo úspornou trasu, základní elektrický pohon a až pět alternativ. Advanced Flow vrací alternativy jako JSON. Nové vzdálenosti jsou v kilometrech. Původní tagy a historie v metrech zůstávají zachovány.",
+    "mapHelp": "Mapy vyžadují Map Display API. Podklad se načte při změně trasy nebo restartu aplikace. Prohlížení nevyužívá žádné požadavky. Do limitu map se započítávají obrázky i požadavky na údaje o autorských právech.",
+    "title": "TomTom Doprava a doba cesty",
+    "products": {
+      "routing": "Výpočet tras",
+      "incidents": "Dopravní události",
+      "geocoding": "Geokódování",
+      "discover": "Vyhledávání míst",
+      "maps": "Zobrazení map"
+    }
+  }
+}

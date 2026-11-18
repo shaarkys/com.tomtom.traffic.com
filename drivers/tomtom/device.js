@@ -2,19 +2,44 @@
 
 const Homey = require('homey');
 const { CAPS } = require('../../lib/request-manager');
+const { capabilitiesOptions } = require('../../app.json').drivers.find((driver) => driver.id === 'tomtom');
 const TrafficError = require('../../lib/errors');
 
 module.exports = class TomTomDevice extends Homey.Device {
   async onInit() {
     this.stopped = false;
+    let titlesApplied = true;
+    const titlesUpdated = this.getStoreValue('localized_map_counter_titles') === true;
     for (const id of ['measure_api_calls.maps', 'measure_api_remaining.maps']) {
-      if (!this.hasCapability(id)) {
+      const missing = !this.hasCapability(id);
+      if (missing) {
         this.log('Adding map usage capability', id);
         await this.addCapability(id);
-        await this.setCapabilityOptions(id, { title: { en: id.startsWith('measure_api_calls') ? 'Map calls' : 'Maps remaining' } });
+      }
+      if (missing || !titlesUpdated) {
+        try {
+          await this.setCapabilityOptions(id, capabilitiesOptions[id]);
+        } catch (error) {
+          titlesApplied = false;
+          this.error('Could not localize map counter', id, error.message);
+        }
       }
     }
-    this.registerCapabilityListener('button.refresh', () => this.refresh());
+    if (!titlesUpdated && titlesApplied) {
+      try {
+        await this.setStoreValue('localized_map_counter_titles', true);
+        this.log('Localized map counter titles');
+      } catch (error) {
+        this.error('Could not save map counter title migration', error.message);
+      }
+    }
+    this.registerCapabilityListener('button.refresh', async () => {
+      try {
+        await this.refresh();
+      } catch (error) {
+        throw TrafficError.forUser(this.homey, error);
+      }
+    });
     this.homey.app.usageDevices.add(this);
     // Invalid accounting is shown as unknown, never as unused quota.
     await this.refresh().catch((error) => this.error('API usage unavailable', error.code || 'UPDATE_FAILED'));
@@ -44,15 +69,15 @@ module.exports = class TomTomDevice extends Homey.Device {
         await this.write(`measure_api_calls.${product}`, null);
         await this.write(`measure_api_remaining.${product}`, null);
       }
-      await this.write('api_usage_scope', 'Local usage unavailable; check request budgets and ledger.');
-      if (!this.stopped) await this.setWarning(error.code || 'Usage unavailable');
+      await this.write('api_usage_scope', this.homey.__('device.usageUnavailable'));
+      if (!this.stopped) await this.setWarning(error instanceof TrafficError ? TrafficError.forUser(this.homey, error).message : this.homey.__('device.usageUnavailable'));
       throw error;
     }
     for (const [product, counts] of Object.entries({ total: usage.total, ...usage.products })) {
       await this.write(`measure_api_calls.${product}`, counts.used);
       await this.write(`measure_api_remaining.${product}`, counts.remaining);
     }
-    await this.write('api_usage_scope', 'This app only; rolling 31-day budget with UTC-day safety margin. Remaining = local budget, not TomTom account balance.');
+    await this.write('api_usage_scope', this.homey.__('device.scope'));
     if (!this.stopped) await this.unsetWarning();
   }
 

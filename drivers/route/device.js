@@ -6,6 +6,7 @@ const Thresholds = require('../../lib/thresholds');
 const { validate, active, localSlot } = require('../../lib/schedule');
 const { summary, routeTokens } = require('../../lib/summary');
 const TrafficError = require('../../lib/errors');
+const { catalog } = require('../../lib/language');
 const preferences = require('../../lib/preferences');
 const RouteImage = require('../../lib/route-image');
 
@@ -22,13 +23,17 @@ module.exports = class RouteDevice extends Homey.Device {
       this.log('Route refresh button added');
     }
     this.registerCapabilityListener('button.refresh', async () => {
-      if (this.deleted) throw new TrafficError('STOPPED');
-      await this.refresh(false);
+      try {
+        if (this.deleted) throw new TrafficError('STOPPED');
+        await this.refresh(false);
+      } catch (error) {
+        throw TrafficError.forUser(this.homey, error);
+      }
     });
     this.resetState();
     this.homey.app.routeDevices.add(this);
     await this.setCapabilityValue('traffic_data_status', 'initializing');
-    await this.setWarning('Waiting for a fresh route observation');
+    await this.setWarning(catalog(this.homey.app.language()).device.waiting);
     this.routeImage = new RouteImage(this);
     this.mapEnabled = this.getSetting('route_map_enabled') !== false;
     if (!this.mapEnabled) this.routeImage.message = 'ROUTE MAP DISABLED';
@@ -187,7 +192,7 @@ module.exports = class RouteDevice extends Homey.Device {
       await this.serviceStatus('incidents', result.incidentComplete ? 'fresh' : 'unavailable');
       await this.serviceStatus('details', result.detailsStatus);
       if (complete) await this.unsetWarning();
-      else await this.setWarning('Some route values are unavailable');
+      else await this.setWarning(catalog(this.homey.app.language()).device.partial);
       for (const { event, incident } of this.events.observe(result)) {
         if (this.deleted || generation !== this.generation) throw new TrafficError('ROUTE_CHANGED');
         const tokens = {
@@ -196,7 +201,7 @@ module.exports = class RouteDevice extends Homey.Device {
           incident_severity: incident.severity,
           incident_relevance: event === 'no_longer_relevant' ? 'not_relevant' : incident.relevance,
           incident_event: event,
-          incident_summary: incident.description || incident.category,
+          incident_summary: incident.description || catalog(this.homey.app.language()).widget.categories[incident.category],
           route_name: this.getName(),
           observed_at: new Date(result.observedAt).toISOString(),
         };
@@ -229,17 +234,21 @@ module.exports = class RouteDevice extends Homey.Device {
         let state = this.snapshot ? 'stale' : 'unavailable';
         if (/QUOTA|BUDGET|RATE/.test(error.code)) state = 'quota_limited';
         await this.status(state);
-        await this.setWarning('Route data unavailable; last-known values may be stale');
-        await this.setCapabilityValue('traffic_summary', this.homey.app.language() === 'cs' ? 'Data nejsou aktuální.' : 'Route data is unavailable or stale.');
+        await this.setWarning(catalog(this.homey.app.language()).widget.failed);
+        await this.setCapabilityValue('traffic_summary', catalog(this.homey.app.language()).widget.failed);
       }
       throw error;
     }
   }
 
   async onSettings({ newSettings, changedKeys }) {
-    validate(newSettings);
-    preferences(newSettings);
-    this.homey.app.checkSchedule(this, newSettings);
+    try {
+      validate(newSettings);
+      preferences(newSettings);
+      this.homey.app.checkSchedule(this, newSettings);
+    } catch (error) {
+      throw TrafficError.forUser(this.homey, error);
+    }
     if (changedKeys.includes('route_map_enabled')) {
       this.mapEnabled = newSettings.route_map_enabled !== false;
       await this.routeImage?.reset(newSettings.route_map_enabled ? 'WAITING FOR ROUTE' : 'ROUTE MAP DISABLED');
@@ -255,7 +264,7 @@ module.exports = class RouteDevice extends Homey.Device {
       if (this.hasCapability(id)) await this.setCapabilityValue(id, null);
     }
     await this.setCapabilityValue('traffic_last_update', '');
-    await this.setCapabilityValue('traffic_summary', 'Waiting for updated route');
+    await this.setCapabilityValue('traffic_summary', catalog(this.homey.app.language()).device.waiting);
     await this.status('initializing');
   }
 

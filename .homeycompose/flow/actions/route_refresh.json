@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "Refresh route information"
+    "en": "Refresh route information",
+    "nl": "Vernieuw route-informatie",
+    "de": "Routeninformationen aktualisieren",
+    "fr": "Actualiser les informations de l’itinéraire",
+    "it": "Aggiorna le informazioni sul percorso",
+    "sv": "Uppdatera ruttinformation",
+    "no": "Oppdater ruteinformasjon",
+    "es": "Actualizar información de la ruta",
+    "da": "Opdater ruteoplysninger",
+    "ru": "Обновить информацию о маршруте",
+    "pl": "Odśwież informacje o trasie",
+    "ko": "경로 정보 새로 고침",
+    "ar": "حدّث معلومات المسار"
   },
   "args": [
     {

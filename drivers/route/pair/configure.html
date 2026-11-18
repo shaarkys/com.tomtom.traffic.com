@@ -1,15 +1,45 @@
 <style>label{display:block;margin-top:12px}input,select,button{width:100%;padding:10px;box-sizing:border-box;margin-top:6px}input[type=checkbox]{width:auto}p{white-space:pre-wrap}</style>
-<p id="intro">Set your API key in app settings first. Search and confirm both locations, then test the route. Monitoring starts disabled; configure its schedule in device settings.</p>
-<label id="originLabel" for="origin">Origin</label><input id="origin" value="home" maxlength="512"><button id="findOrigin">Search origin</button><select id="originChoices" aria-label="Origin candidates"></select>
-<label id="destinationLabel" for="destination">Destination</label><input id="destination" placeholder="Address, latitude,longitude or poi:query" maxlength="512"><button id="findDestination">Search destination</button><select id="destinationChoices" aria-label="Destination candidates"></select>
-<label id="nameLabel" for="name">Route name</label><input id="name" value="Home → Work" maxlength="80">
-<label><input type="checkbox" id="saveLocations" checked><span id="saveLabel">Save confirmed locations for Flow queries</span></label>
-<button id="test">Test route</button><p id="result" role="status"></p><button id="save" disabled>Save route</button>
+<p id="intro" data-i18n="pair.intro"></p>
+<label id="originLabel" for="origin" data-i18n="pair.origin"></label><input id="origin" dir="auto" maxlength="512"><button id="findOrigin" data-i18n="pair.findOrigin"></button><select id="originChoices"></select>
+<label id="destinationLabel" for="destination" data-i18n="pair.destination"></label><input id="destination" dir="auto" maxlength="512"><button id="findDestination" data-i18n="pair.findDestination"></button><select id="destinationChoices"></select>
+<label id="nameLabel" for="name" data-i18n="pair.name"></label><input id="name" dir="auto" maxlength="80">
+<label><input type="checkbox" id="saveLocations" checked><span id="saveLabel" data-i18n="pair.saveLocations"></span></label>
+<button id="test" data-i18n="pair.test"></button><p id="result" role="status"></p><button id="save" disabled data-i18n="pair.save"></button>
 <script>
 (() => {
   const el = id => document.getElementById(id);
   let busy = false;
-  let cs = false;
+  let override;
+  const t = key => override?.pair[key] || Homey.__(`pair.${key}`);
+  function applyLanguage(next) {
+    const oldDefault = el('name').defaultValue;
+    const oldHome = el('origin').defaultValue;
+    override = next;
+    const language = override?.locale || Homey.__('locale');
+    Homey.setTitle(t('title'));
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n^="pair."]').forEach(node => {
+      node.textContent = t(node.dataset.i18n.slice(5));
+    });
+    el('destination').placeholder = t('placeholder');
+    for (const id of ['originChoices', 'destinationChoices']) el(id).setAttribute('aria-label', t(id));
+    if (el('name').value === oldDefault) el('name').value = t('defaultName');
+    if (el('origin').value === oldHome) el('origin').value = t('home');
+    el('name').defaultValue = t('defaultName');
+    el('origin').defaultValue = t('home');
+  }
+  applyLanguage(null);
+  function errorMessage(error) {
+    const code = String(error.message || error);
+    if (/^(NETWORK|TIMEOUT|DEADLINE)$/.test(code)) return override?.network || Homey.__('errors.network');
+    if (/API_KEY|PRODUCT_ACCESS/.test(code)) return override?.key || Homey.__('widget.key');
+    if (/QUOTA|BUDGET|RATE/.test(code)) return override?.quota || Homey.__('widget.quota');
+    const keys = { CONFIRM_LOCATIONS: 'confirm', TEST_ROUTE_FIRST: 'testFirst', SAVED_LOCATION_LIMIT: 'limit',
+      INVALID_COORDINATES: 'invalid', INVALID_LOCATION: 'invalid', NO_ROUTE: 'noRoute' };
+    if (keys[code]) return t(keys[code]);
+    return override ? t('failed').replace('__reason__', code) : Homey.__('pair.failed', { reason: code });
+  }
   let verified = false;
   const invalidate = () => { verified = false; el('save').disabled = true; };
   ['origin', 'destination', 'originChoices', 'destinationChoices'].forEach(id => el(id).addEventListener('change', invalidate));
@@ -17,12 +47,12 @@
     if (busy) return;
     busy = true;
     document.querySelectorAll('button').forEach(button => { button.disabled = true; });
-    try { await task(); } catch (error) { el('result').textContent = `${cs ? 'Chyba' : 'Error'}: ${error.message}`; }
+    try { await task(); } catch (error) { el('result').textContent = errorMessage(error); }
     finally { busy = false; document.querySelectorAll('button').forEach(button => { button.disabled = false; }); el('save').disabled = !verified; }
   }
   async function search(endpoint) {
     invalidate();
-    const options = await Homey.emit('search', { endpoint, input: el(endpoint).value });
+    const options = await Homey.emit('search', { endpoint, input: el(endpoint).value === t('home') ? 'home' : el(endpoint).value });
     const select = el(`${endpoint}Choices`);
     select.replaceChildren();
     options.forEach((location, index) => {
@@ -31,7 +61,7 @@
       option.textContent = `${location.label} (${location.latitude}, ${location.longitude})`;
       select.appendChild(option);
     });
-    el('result').textContent = cs ? 'Vyberte správné místo ze seznamu.' : 'Select the intended location from the list.';
+    el('result').textContent = t(options.length ? 'choose' : 'empty');
   }
   el('findOrigin').onclick = () => run(() => search('origin'));
   el('findDestination').onclick = () => run(() => search('destination'));
@@ -45,11 +75,8 @@
     if (!result.repaired) await Homey.createDevice(result);
     Homey.done();
   });
-  Homey.emit('language').then(language => {
-    cs = language === 'cs';
-    if (!cs) return;
-    const strings = { intro: 'Nejprve uložte API klíč v nastavení aplikace. Vyhledejte a potvrďte obě místa a otestujte trasu. Sledování zapněte a naplánujte v nastavení zařízení.', originLabel: 'Výchozí místo', destinationLabel: 'Cíl', nameLabel: 'Název trasy', findOrigin: 'Vyhledat výchozí místo', findDestination: 'Vyhledat cíl', saveLabel: 'Uložit potvrzená místa pro Flow', test: 'Otestovat trasu', save: 'Uložit trasu' };
-    Object.entries(strings).forEach(([id, value]) => { el(id).textContent = value; });
-  }).catch(() => {});
+  Homey.emit('screen_language').then(override => {
+    if (override) applyLanguage(override);
+  }).catch(() => { /* The native Homey translations are already visible. */ });
 })();
 </script>

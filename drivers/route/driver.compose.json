@@ -1,6 +1,18 @@
 {
   "name": {
-    "en": "Route"
+    "en": "Route",
+    "nl": "Route",
+    "de": "Route",
+    "fr": "Itinéraire",
+    "it": "Percorso",
+    "sv": "Rutt",
+    "no": "Rute",
+    "es": "Ruta",
+    "da": "Rute",
+    "ru": "Маршрут",
+    "pl": "Trasa",
+    "ko": "경로",
+    "ar": "المسار"
   },
   "class": "sensor",
   "connectivity": [
@@ -18,7 +30,21 @@
   ],
   "capabilitiesOptions": {
     "button.refresh": {
-      "title": { "en": "Refresh data" },
+      "title": {
+        "en": "Refresh data",
+        "nl": "Gegevens vernieuwen",
+        "de": "Daten aktualisieren",
+        "fr": "Actualiser les données",
+        "it": "Aggiorna dati",
+        "sv": "Uppdatera data",
+        "no": "Oppdater data",
+        "es": "Actualizar datos",
+        "da": "Opdater data",
+        "ru": "Обновить данные",
+        "pl": "Odśwież dane",
+        "ko": "데이터 새로 고침",
+        "ar": "تحديث البيانات"
+      },
       "preventInsights": true,
       "preventTag": true
     },

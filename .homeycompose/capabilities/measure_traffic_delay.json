@@ -1,13 +1,37 @@
 {
   "type": "number",
   "title": {
-    "en": "Traffic delay"
+    "en": "Traffic delay",
+    "nl": "Verkeersvertraging",
+    "de": "Verkehrsbedingte Verzögerung",
+    "fr": "Retard dû au trafic",
+    "it": "Ritardo dovuto al traffico",
+    "sv": "Trafikförsening",
+    "no": "Trafikkforsinkelse",
+    "es": "Retraso por tráfico",
+    "da": "Trafikforsinkelse",
+    "ru": "Задержка из-за трафика",
+    "pl": "Opóźnienie w ruchu",
+    "ko": "교통 지연",
+    "ar": "التأخير المروري"
   },
   "getable": true,
   "setable": false,
   "uiComponent": "sensor",
   "units": {
-    "en": "min"
+    "en": "min",
+    "nl": "min",
+    "de": "Min.",
+    "fr": "min",
+    "it": "min",
+    "sv": "min",
+    "no": "min",
+    "es": "min",
+    "da": "min",
+    "ru": "мин",
+    "pl": "min",
+    "ko": "분",
+    "ar": "دقيقة"
   },
   "decimals": 1,
   "min": 0,

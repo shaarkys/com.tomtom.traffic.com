@@ -3,15 +3,55 @@
     "id": "route_map_enabled",
     "type": "checkbox",
     "value": true,
-    "label": { "en": "Show route map" },
-    "hint": { "en": "Show jams, incidents and roadworks on the route. Traffic highlights update on route refresh. The background map is fetched when the path changes or after an app restart." }
+    "label": {
+      "en": "Show route map",
+      "nl": "Routekaart tonen",
+      "de": "Routenkarte anzeigen",
+      "fr": "Afficher la carte de l’itinéraire",
+      "it": "Mostra la mappa del percorso",
+      "sv": "Visa ruttkarta",
+      "no": "Vis rutekart",
+      "es": "Mostrar mapa de la ruta",
+      "da": "Vis rutekort",
+      "ru": "Показывать карту маршрута",
+      "pl": "Pokaż mapę trasy",
+      "ko": "경로 지도 표시",
+      "ar": "إظهار خريطة المسار"
+    },
+    "hint": {
+      "en": "Show jams, incidents and roadworks on the route. Traffic highlights update on route refresh. The background map is fetched when the path changes or after an app restart.",
+      "nl": "Toon files, incidenten en wegwerkzaamheden. Verkeersmarkeringen worden bij elke routevernieuwing bijgewerkt. De achtergrondkaart wordt opgehaald als de route wijzigt of de app opnieuw start.",
+      "de": "Zeigt Staus, Störungen und Baustellen. Verkehrsmarkierungen werden mit der Route aktualisiert. Die Grundkarte wird bei geänderter Strecke oder nach einem App-Neustart geladen.",
+      "fr": "Affiche les bouchons, perturbations et travaux. Les repères sont actualisés avec l’itinéraire. Le fond de carte est chargé si le tracé change ou après un redémarrage de l’app.",
+      "it": "Mostra code, segnalazioni e lavori. Gli indicatori si aggiornano con il percorso. La mappa di base viene scaricata se cambia il tracciato o al riavvio dell’app.",
+      "sv": "Visar köer, händelser och vägarbeten. Markeringarna uppdateras med rutten. Bakgrundskartan hämtas när sträckningen ändras eller appen startas om.",
+      "no": "Viser kø, hendelser og veiarbeid. Markeringene oppdateres med ruten. Bakgrunnskartet hentes når traseen endres eller appen startes på nytt.",
+      "es": "Muestra atascos, incidencias y obras. Los marcadores se actualizan con la ruta. El mapa base se descarga si cambia el trazado o se reinicia la app.",
+      "da": "Viser køer, hændelser og vejarbejde. Markeringerne opdateres med ruten. Baggrundskortet hentes, når ruteforløbet ændres, eller appen genstartes.",
+      "ru": "Показывает пробки, происшествия и дорожные работы. Отметки обновляются вместе с маршрутом. Подложка загружается при изменении пути или перезапуске приложения.",
+      "pl": "Pokazuje korki, utrudnienia i roboty drogowe. Oznaczenia są odświeżane z trasą. Mapa bazowa jest pobierana po zmianie przebiegu trasy lub ponownym uruchomieniu aplikacji.",
+      "ko": "경로의 정체, 돌발 상황, 공사를 표시합니다. 경로를 갱신하면 표시가 업데이트됩니다. 경로가 바뀌거나 앱을 다시 시작하면 배경 지도를 가져옵니다.",
+      "ar": "تظهر الاختناقات والوقائع وأعمال الطرق. تتحدّث العلامات عند تحديث المسار وتُجلب خريطة الأساس عند تغيّر الطريق أو إعادة تشغيل التطبيق."
+    }
   },
   {
     "id": "monitoring_enabled",
     "type": "checkbox",
     "value": false,
     "label": {
-      "en": "Enable scheduled monitoring"
+      "en": "Enable scheduled monitoring",
+      "nl": "Geplande bewaking inschakelen",
+      "de": "Zeitgesteuerte Überwachung aktivieren",
+      "fr": "Activer le suivi planifié",
+      "it": "Attiva il monitoraggio programmato",
+      "sv": "Aktivera schemalagd övervakning",
+      "no": "Aktiver planlagt overvåking",
+      "es": "Activar supervisión programada",
+      "da": "Aktivér planlagt overvågning",
+      "ru": "Включить мониторинг по расписанию",
+      "pl": "Włącz monitorowanie według harmonogramu",
+      "ko": "예약 모니터링 켜기",
+      "ar": "تفعيل المراقبة المجدولة"
     }
   },
   {
@@ -19,7 +59,19 @@
     "type": "number",
     "value": 5,
     "label": {
-      "en": "Routing interval (minutes)"
+      "en": "Routing interval (minutes)",
+      "nl": "Interval routeberekening (minuten)",
+      "de": "Intervall der Routenberechnung (Minuten)",
+      "fr": "Intervalle de calcul (minutes)",
+      "it": "Intervallo di calcolo (minuti)",
+      "sv": "Intervall för ruttberäkning (minuter)",
+      "no": "Intervall for ruteberegning (minutter)",
+      "es": "Intervalo de cálculo (minutos)",
+      "da": "Interval for ruteberegning (minutter)",
+      "ru": "Интервал расчёта маршрута (минуты)",
+      "pl": "Odstęp między obliczeniami trasy (minuty)",
+      "ko": "경로 계산 간격(분)",
+      "ar": "فاصل حساب المسار (دقائق)"
     },
     "min": 5,
     "max": 1440,
@@ -30,7 +82,19 @@
     "type": "checkbox",
     "value": false,
     "label": {
-      "en": "Enrich incident descriptions"
+      "en": "Enrich incident descriptions",
+      "nl": "Incidentbeschrijvingen aanvullen",
+      "de": "Störungsbeschreibungen ergänzen",
+      "fr": "Enrichir les descriptions des perturbations",
+      "it": "Arricchisci le descrizioni delle segnalazioni",
+      "sv": "Utöka händelsebeskrivningar",
+      "no": "Utvid hendelsesbeskrivelser",
+      "es": "Ampliar descripciones de incidencias",
+      "da": "Udvid hændelsesbeskrivelser",
+      "ru": "Дополнять описания происшествий",
+      "pl": "Rozszerz opisy utrudnień",
+      "ko": "돌발 상황 설명 보강",
+      "ar": "إضافة تفاصيل إلى وصف الوقائع"
     }
   },
   {
@@ -38,7 +102,19 @@
     "type": "number",
     "value": 20,
     "label": {
-      "en": "Incident details interval (minutes)"
+      "en": "Incident details interval (minutes)",
+      "nl": "Interval incidentdetails (minuten)",
+      "de": "Intervall für Störungsdetails (Minuten)",
+      "fr": "Intervalle des détails des perturbations (minutes)",
+      "it": "Intervallo dettagli segnalazioni (minuti)",
+      "sv": "Intervall för händelsedetaljer (minuter)",
+      "no": "Intervall for hendelsesdetaljer (minutter)",
+      "es": "Intervalo de detalles de incidencias (minutos)",
+      "da": "Interval for hændelsesdetaljer (minutter)",
+      "ru": "Интервал обновления подробностей (минуты)",
+      "pl": "Odstęp odświeżania szczegółów utrudnień (minuty)",
+      "ko": "돌발 상황 상세 정보 갱신 간격(분)",
+      "ar": "فاصل تفاصيل الوقائع (دقائق)"
     },
     "min": 5,
     "max": 1440,
@@ -49,7 +125,19 @@
     "type": "checkbox",
     "value": false,
     "label": {
-      "en": "Monitor all day"
+      "en": "Monitor all day",
+      "nl": "Hele dag bewaken",
+      "de": "Ganztägig überwachen",
+      "fr": "Suivre toute la journée",
+      "it": "Monitora tutto il giorno",
+      "sv": "Övervaka hela dagen",
+      "no": "Overvåk hele dagen",
+      "es": "Supervisar todo el día",
+      "da": "Overvåg hele dagen",
+      "ru": "Следить весь день",
+      "pl": "Monitoruj przez całą dobę",
+      "ko": "하루 종일 모니터링",
+      "ar": "المراقبة طوال اليوم"
     }
   },
   {
@@ -57,7 +145,19 @@
     "type": "text",
     "value": "06:30",
     "label": {
-      "en": "Window start (HH:mm)"
+      "en": "Window start (HH:mm)",
+      "nl": "Begintijd (HH:mm)",
+      "de": "Beginn (HH:mm)",
+      "fr": "Heure de début (HH:mm)",
+      "it": "Ora di inizio (HH:mm)",
+      "sv": "Starttid (HH:mm)",
+      "no": "Starttid (HH:mm)",
+      "es": "Hora de inicio (HH:mm)",
+      "da": "Starttid (HH:mm)",
+      "ru": "Начало периода (HH:mm)",
+      "pl": "Początek przedziału (HH:mm)",
+      "ko": "시작 시간(HH:mm)",
+      "ar": "بداية الفترة (HH:mm)"
     }
   },
   {
@@ -65,7 +165,19 @@
     "type": "text",
     "value": "09:00",
     "label": {
-      "en": "Window end (HH:mm)"
+      "en": "Window end (HH:mm)",
+      "nl": "Eindtijd (HH:mm)",
+      "de": "Ende (HH:mm)",
+      "fr": "Heure de fin (HH:mm)",
+      "it": "Ora di fine (HH:mm)",
+      "sv": "Sluttid (HH:mm)",
+      "no": "Sluttid (HH:mm)",
+      "es": "Hora de fin (HH:mm)",
+      "da": "Sluttid (HH:mm)",
+      "ru": "Конец периода (HH:mm)",
+      "pl": "Koniec przedziału (HH:mm)",
+      "ko": "종료 시간(HH:mm)",
+      "ar": "نهاية الفترة (HH:mm)"
     }
   },
   {
@@ -73,7 +185,19 @@
     "type": "checkbox",
     "value": true,
     "label": {
-      "en": "Monday"
+      "en": "Monday",
+      "nl": "maandag",
+      "de": "Montag",
+      "fr": "lundi",
+      "it": "lunedì",
+      "sv": "måndag",
+      "no": "mandag",
+      "es": "lunes",
+      "da": "mandag",
+      "ru": "понедельник",
+      "pl": "poniedziałek",
+      "ko": "월요일",
+      "ar": "الاثنين"
     }
   },
   {
@@ -81,7 +205,19 @@
     "type": "checkbox",
     "value": true,
     "label": {
-      "en": "Tuesday"
+      "en": "Tuesday",
+      "nl": "dinsdag",
+      "de": "Dienstag",
+      "fr": "mardi",
+      "it": "martedì",
+      "sv": "tisdag",
+      "no": "tirsdag",
+      "es": "martes",
+      "da": "tirsdag",
+      "ru": "вторник",
+      "pl": "wtorek",
+      "ko": "화요일",
+      "ar": "الثلاثاء"
     }
   },
   {
@@ -89,7 +225,19 @@
     "type": "checkbox",
     "value": true,
     "label": {
-      "en": "Wednesday"
+      "en": "Wednesday",
+      "nl": "woensdag",
+      "de": "Mittwoch",
+      "fr": "mercredi",
+      "it": "mercoledì",
+      "sv": "onsdag",
+      "no": "onsdag",
+      "es": "miércoles",
+      "da": "onsdag",
+      "ru": "среда",
+      "pl": "środa",
+      "ko": "수요일",
+      "ar": "الأربعاء"
     }
   },
   {
@@ -97,7 +245,19 @@
     "type": "checkbox",
     "value": true,
     "label": {
-      "en": "Thursday"
+      "en": "Thursday",
+      "nl": "donderdag",
+      "de": "Donnerstag",
+      "fr": "jeudi",
+      "it": "giovedì",
+      "sv": "torsdag",
+      "no": "torsdag",
+      "es": "jueves",
+      "da": "torsdag",
+      "ru": "четверг",
+      "pl": "czwartek",
+      "ko": "목요일",
+      "ar": "الخميس"
     }
   },
   {
@@ -105,7 +265,19 @@
     "type": "checkbox",
     "value": true,
     "label": {
-      "en": "Friday"
+      "en": "Friday",
+      "nl": "vrijdag",
+      "de": "Freitag",
+      "fr": "vendredi",
+      "it": "venerdì",
+      "sv": "fredag",
+      "no": "fredag",
+      "es": "viernes",
+      "da": "fredag",
+      "ru": "пятница",
+      "pl": "piątek",
+      "ko": "금요일",
+      "ar": "الجمعة"
     }
   },
   {
@@ -113,7 +285,19 @@
     "type": "checkbox",
     "value": false,
     "label": {
-      "en": "Saturday"
+      "en": "Saturday",
+      "nl": "zaterdag",
+      "de": "Samstag",
+      "fr": "samedi",
+      "it": "sabato",
+      "sv": "lördag",
+      "no": "lørdag",
+      "es": "sábado",
+      "da": "lørdag",
+      "ru": "суббота",
+      "pl": "sobota",
+      "ko": "토요일",
+      "ar": "السبت"
     }
   },
   {
@@ -121,7 +305,19 @@
     "type": "checkbox",
     "value": false,
     "label": {
-      "en": "Sunday"
+      "en": "Sunday",
+      "nl": "zondag",
+      "de": "Sonntag",
+      "fr": "dimanche",
+      "it": "domenica",
+      "sv": "söndag",
+      "no": "søndag",
+      "es": "domingo",
+      "da": "søndag",
+      "ru": "воскресенье",
+      "pl": "niedziela",
+      "ko": "일요일",
+      "ar": "الأحد"
     }
   },
   {
@@ -129,7 +325,19 @@
     "type": "checkbox",
     "value": false,
     "label": {
-      "en": "Avoid tolls"
+      "en": "Avoid tolls",
+      "nl": "Tolwegen vermijden",
+      "de": "Mautstraßen meiden",
+      "fr": "Éviter les péages",
+      "it": "Evita i pedaggi",
+      "sv": "Undvik vägtullar",
+      "no": "Unngå bomveier",
+      "es": "Evitar peajes",
+      "da": "Undgå betalingsveje",
+      "ru": "Избегать платных дорог",
+      "pl": "Unikaj opłat drogowych",
+      "ko": "유료 도로 제외",
+      "ar": "تجنّب الرسوم"
     }
   },
   {
@@ -137,7 +345,19 @@
     "type": "checkbox",
     "value": false,
     "label": {
-      "en": "Avoid motorways"
+      "en": "Avoid motorways",
+      "nl": "Snelwegen vermijden",
+      "de": "Autobahnen meiden",
+      "fr": "Éviter les autoroutes",
+      "it": "Evita le autostrade",
+      "sv": "Undvik motorvägar",
+      "no": "Unngå motorveier",
+      "es": "Evitar autopistas",
+      "da": "Undgå motorveje",
+      "ru": "Избегать автомагистралей",
+      "pl": "Unikaj autostrad",
+      "ko": "고속도로 제외",
+      "ar": "تجنّب الطرق السريعة"
     }
   },
   {
@@ -145,7 +365,19 @@
     "type": "checkbox",
     "value": false,
     "label": {
-      "en": "Avoid ferries"
+      "en": "Avoid ferries",
+      "nl": "Veerboten vermijden",
+      "de": "Fähren meiden",
+      "fr": "Éviter les ferries",
+      "it": "Evita i traghetti",
+      "sv": "Undvik färjor",
+      "no": "Unngå ferger",
+      "es": "Evitar ferris",
+      "da": "Undgå færger",
+      "ru": "Избегать паромов",
+      "pl": "Unikaj promów",
+      "ko": "페리 제외",
+      "ar": "تجنّب العبّارات"
     }
   },
   {
@@ -153,25 +385,73 @@
     "type": "dropdown",
     "value": "standard",
     "label": {
-      "en": "Summary style"
+      "en": "Summary style",
+      "nl": "Overzichtsstijl",
+      "de": "Stil der Zusammenfassung",
+      "fr": "Style du résumé",
+      "it": "Stile del riepilogo",
+      "sv": "Sammanfattningsstil",
+      "no": "Sammendragsstil",
+      "es": "Estilo del resumen",
+      "da": "Oversigtens stil",
+      "ru": "Стиль сводки",
+      "pl": "Styl podsumowania",
+      "ko": "요약 형식",
+      "ar": "نمط الملخص"
     },
     "values": [
       {
         "id": "short",
         "label": {
-          "en": "short"
+          "en": "short",
+          "nl": "kort",
+          "de": "kurz",
+          "fr": "court",
+          "it": "breve",
+          "sv": "kort",
+          "no": "kort",
+          "es": "breve",
+          "da": "kort",
+          "ru": "краткий",
+          "pl": "krótki",
+          "ko": "간단히",
+          "ar": "موجز"
         }
       },
       {
         "id": "standard",
         "label": {
-          "en": "standard"
+          "en": "standard",
+          "nl": "standaard",
+          "de": "Standard",
+          "fr": "standard",
+          "it": "standard",
+          "sv": "standard",
+          "no": "standard",
+          "es": "estándar",
+          "da": "standard",
+          "ru": "стандартный",
+          "pl": "standardowy",
+          "ko": "표준",
+          "ar": "قياسي"
         }
       },
       {
         "id": "detailed",
         "label": {
-          "en": "detailed"
+          "en": "detailed",
+          "nl": "gedetailleerd",
+          "de": "ausführlich",
+          "fr": "détaillé",
+          "it": "dettagliato",
+          "sv": "detaljerad",
+          "no": "detaljert",
+          "es": "detallado",
+          "da": "detaljeret",
+          "ru": "подробный",
+          "pl": "szczegółowy",
+          "ko": "자세히",
+          "ar": "مفصّل"
         }
       }
     ]
@@ -184,10 +464,34 @@
     "max": 5,
     "step": 1,
     "label": {
-      "en": "Alternative routes"
+      "en": "Alternative routes",
+      "nl": "Alternatieve routes",
+      "de": "Alternativrouten",
+      "fr": "Itinéraires alternatifs",
+      "it": "Percorsi alternativi",
+      "sv": "Alternativa rutter",
+      "no": "Alternative ruter",
+      "es": "Rutas alternativas",
+      "da": "Alternative ruter",
+      "ru": "Альтернативные маршруты",
+      "pl": "Trasy alternatywne",
+      "ko": "대체 경로",
+      "ar": "مسارات بديلة"
     },
     "hint": {
-      "en": "Requested alternatives, not guaranteed. Returned in Advanced Flow; the primary route remains unchanged."
+      "en": "Requested alternatives, not guaranteed. Returned in Advanced Flow; the primary route remains unchanged.",
+      "nl": "Het gevraagde aantal is niet gegarandeerd. Advanced Flow geeft de alternatieven terug. De hoofdroute blijft gelijk.",
+      "de": "Die angeforderte Anzahl ist nicht garantiert. Advanced Flow gibt die Alternativen zurück. Die Hauptroute bleibt bestehen.",
+      "fr": "Le nombre demandé n’est pas garanti. Les variantes sont renvoyées dans Advanced Flow. L’itinéraire principal est conservé.",
+      "it": "Il numero richiesto non è garantito. Le alternative sono restituite in Advanced Flow. Il percorso principale resta invariato.",
+      "sv": "Det begärda antalet garanteras inte. Alternativen returneras i Advanced Flow. Huvudrutten behålls.",
+      "no": "Det forespurte antallet er ikke garantert. Alternativene returneres i Advanced Flow. Hovedruten beholdes.",
+      "es": "La cantidad solicitada no está garantizada. Advanced Flow devuelve las alternativas y conserva la ruta principal.",
+      "da": "Det ønskede antal garanteres ikke. Alternativerne returneres i Advanced Flow. Hovedruten bevares.",
+      "ru": "Число запрошенных вариантов не гарантируется. Варианты возвращаются в Advanced Flow. Основной маршрут сохраняется.",
+      "pl": "Żądana liczba wariantów nie jest gwarantowana. Warianty są zwracane w Advanced Flow. Główna trasa pozostaje bez zmian.",
+      "ko": "요청한 수보다 적을 수 있습니다. 대체 경로는 Advanced Flow로 반환되며 기본 경로는 유지됩니다.",
+      "ar": "عدد البدائل المطلوب غير مضمون. تظهر البدائل في Advanced Flow ويُحتفظ بالمسار الأساسي."
     }
   },
   {
@@ -195,25 +499,73 @@
     "type": "dropdown",
     "value": "fast",
     "label": {
-      "en": "Route optimization"
+      "en": "Route optimization",
+      "nl": "Routeoptimalisatie",
+      "de": "Routenoptimierung",
+      "fr": "Optimisation de l’itinéraire",
+      "it": "Ottimizzazione del percorso",
+      "sv": "Ruttoptimering",
+      "no": "Ruteoptimalisering",
+      "es": "Optimización de ruta",
+      "da": "Ruteoptimering",
+      "ru": "Оптимизация маршрута",
+      "pl": "Optymalizacja trasy",
+      "ko": "경로 최적화",
+      "ar": "تحسين المسار"
     },
     "values": [
       {
         "id": "fast",
         "label": {
-          "en": "Fastest"
+          "en": "Fastest",
+          "nl": "Snelste",
+          "de": "Schnellste",
+          "fr": "Le plus rapide",
+          "it": "Più veloce",
+          "sv": "Snabbast",
+          "no": "Raskest",
+          "es": "Más rápida",
+          "da": "Hurtigste",
+          "ru": "Самый быстрый",
+          "pl": "Najszybsza",
+          "ko": "최단 시간",
+          "ar": "الأسرع"
         }
       },
       {
         "id": "short",
         "label": {
-          "en": "Shortest (short/medium journeys)"
+          "en": "Shortest (short/medium journeys)",
+          "nl": "Kortste (korte/middellange ritten)",
+          "de": "Kürzeste (kurze/mittlere Strecken)",
+          "fr": "Le plus court (trajets courts ou moyens)",
+          "it": "Più breve (viaggi brevi o medi)",
+          "sv": "Kortast (korta/medellånga resor)",
+          "no": "Kortest (korte/mellomlange turer)",
+          "es": "Más corta (viajes cortos o medios)",
+          "da": "Korteste (korte/mellemlange ture)",
+          "ru": "Самый короткий (короткие и средние поездки)",
+          "pl": "Najkrótsza (krótkie i średnie przejazdy)",
+          "ko": "최단 거리(단·중거리)",
+          "ar": "الأقصر (رحلات قصيرة ومتوسطة)"
         }
       },
       {
         "id": "efficient",
         "label": {
-          "en": "Eco / efficient"
+          "en": "Eco / efficient",
+          "nl": "Zuinig",
+          "de": "Sparsam",
+          "fr": "Économique",
+          "it": "A basso consumo",
+          "sv": "Bränslesnål",
+          "no": "Energieffektiv",
+          "es": "Eficiente",
+          "da": "Energieffektiv",
+          "ru": "Экономичный",
+          "pl": "Oszczędna",
+          "ko": "에너지 절약",
+          "ar": "موفّر للطاقة"
         }
       }
     ]
@@ -223,22 +575,70 @@
     "type": "dropdown",
     "value": "combustion",
     "label": {
-      "en": "Vehicle engine"
+      "en": "Vehicle engine",
+      "nl": "Motortype",
+      "de": "Antriebsart",
+      "fr": "Motorisation",
+      "it": "Motore del veicolo",
+      "sv": "Motortyp",
+      "no": "Motortype",
+      "es": "Motor del vehículo",
+      "da": "Motortype",
+      "ru": "Тип двигателя",
+      "pl": "Typ napędu",
+      "ko": "동력 유형",
+      "ar": "نوع المحرك"
     },
     "hint": {
-      "en": "Basic engine preference only. No battery range or charging-stop planning."
+      "en": "Basic engine preference only. No battery range or charging-stop planning.",
+      "nl": "Alleen het motortype. Actieradius en laadstops worden niet berekend.",
+      "de": "Nur Antriebsart. Reichweite und Ladestopps werden nicht berechnet.",
+      "fr": "Choix de motorisation uniquement. L’autonomie et les arrêts de recharge ne sont pas calculés.",
+      "it": "Solo preferenza del motore. Autonomia e soste di ricarica non vengono calcolate.",
+      "sv": "Anger endast motortyp. Räckvidd och laddstopp planeras inte.",
+      "no": "Angir bare motortype. Rekkevidde og ladestopp beregnes ikke.",
+      "es": "Solo preferencia de motor. No se calculan la autonomía ni las paradas de carga.",
+      "da": "Angiver kun motortype. Rækkevidde og ladestop beregnes ikke.",
+      "ru": "Только выбор двигателя. Запас хода и остановки для зарядки не рассчитываются.",
+      "pl": "Tylko wybór napędu. Zasięg i postoje na ładowanie nie są obliczane.",
+      "ko": "기본 동력 유형만 지정합니다. 주행 가능 거리나 충전소 경유는 계산하지 않습니다.",
+      "ar": "يحدّد نوع المحرك فقط. لا يُحسب مدى البطارية ولا تُخطط محطات الشحن."
     },
     "values": [
       {
         "id": "combustion",
         "label": {
-          "en": "Combustion"
+          "en": "Combustion",
+          "nl": "Verbrandingsmotor",
+          "de": "Verbrennungsmotor",
+          "fr": "Thermique",
+          "it": "A combustione",
+          "sv": "Förbränningsmotor",
+          "no": "Forbrenningsmotor",
+          "es": "De combustión",
+          "da": "Forbrændingsmotor",
+          "ru": "ДВС",
+          "pl": "Spalinowy",
+          "ko": "내연기관",
+          "ar": "احتراق داخلي"
         }
       },
       {
         "id": "electric",
         "label": {
-          "en": "Electric (basic routing)"
+          "en": "Electric (basic routing)",
+          "nl": "Elektrisch (basisrouteberekening)",
+          "de": "Elektrisch (einfache Routenberechnung)",
+          "fr": "Électrique (calcul simple)",
+          "it": "Elettrico (calcolo base)",
+          "sv": "El (enkel ruttberäkning)",
+          "no": "Elektrisk (enkel ruteberegning)",
+          "es": "Eléctrico (cálculo básico)",
+          "da": "Elektrisk (enkel ruteberegning)",
+          "ru": "Электрический (базовый расчёт)",
+          "pl": "Elektryczny (podstawowe wyznaczanie trasy)",
+          "ko": "전기(기본 경로 계산)",
+          "ar": "كهربائي (حساب مسار أساسي)"
         }
       }
     ]

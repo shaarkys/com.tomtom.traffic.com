@@ -1,13 +1,37 @@
 {
   "type": "number",
   "title": {
-    "en": "Travel time"
+    "en": "Travel time",
+    "nl": "reistijd",
+    "de": "Fahrzeit",
+    "fr": "temps de trajet",
+    "it": "tempo di percorrenza",
+    "sv": "restid",
+    "no": "reisetid",
+    "es": "tiempo de viaje",
+    "da": "rejsetid",
+    "ru": "время в пути",
+    "pl": "czas przejazdu",
+    "ko": "소요 시간",
+    "ar": "مدة الرحلة"
   },
   "getable": true,
   "setable": false,
   "uiComponent": "sensor",
   "units": {
-    "en": "min"
+    "en": "min",
+    "nl": "min",
+    "de": "Min.",
+    "fr": "min",
+    "it": "min",
+    "sv": "min",
+    "no": "min",
+    "es": "min",
+    "da": "min",
+    "ru": "мин",
+    "pl": "min",
+    "ko": "분",
+    "ar": "دقيقة"
   },
   "decimals": 1,
   "min": 0,

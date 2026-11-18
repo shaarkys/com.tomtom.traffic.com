@@ -1,7 +1,19 @@
 {
   "type": "string",
   "title": {
-    "en": "Last successful update"
+    "en": "Last successful update",
+    "nl": "Laatste geslaagde update",
+    "de": "Letzte erfolgreiche Aktualisierung",
+    "fr": "Dernière actualisation réussie",
+    "it": "Ultimo aggiornamento riuscito",
+    "sv": "Senaste lyckade uppdatering",
+    "no": "Siste vellykkede oppdatering",
+    "es": "Última actualización correcta",
+    "da": "Seneste vellykkede opdatering",
+    "ru": "Последнее успешное обновление",
+    "pl": "Ostatnia udana aktualizacja",
+    "ko": "마지막으로 성공한 업데이트",
+    "ar": "آخر تحديث ناجح"
   },
   "getable": true,
   "setable": false,

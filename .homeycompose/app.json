@@ -8,10 +8,34 @@
     "local"
   ],
   "name": {
-    "en": "TomTom Traffic & Travel Time"
+    "en": "TomTom Traffic & Travel Time",
+    "nl": "TomTom Verkeer en Reistijd",
+    "de": "TomTom Verkehr und Fahrzeit",
+    "fr": "TomTom Trafic et temps de trajet",
+    "it": "TomTom Traffico e tempi di viaggio",
+    "sv": "TomTom Trafik och restid",
+    "no": "TomTom Trafikk og reisetid",
+    "es": "TomTom Tráfico y tiempo de viaje",
+    "da": "TomTom Trafik og rejsetid",
+    "ru": "TomTom Трафик и время в пути",
+    "pl": "TomTom Ruch i czas przejazdu",
+    "ko": "TomTom 교통 및 소요 시간",
+    "ar": "TomTom لحركة المرور ومدة الرحلة"
   },
   "description": {
-    "en": "Smarter commutes. Smoother days."
+    "en": "Smarter commutes. Smoother days.",
+    "nl": "Slimmer onderweg, ontspannen op je bestemming.",
+    "de": "Entspannter pendeln dank aktueller Verkehrsdaten.",
+    "fr": "Des trajets quotidiens plus sereins.",
+    "it": "Spostamenti quotidiani più semplici.",
+    "sv": "Smidigare resor till jobbet.",
+    "no": "En enklere reise til jobb.",
+    "es": "Trayectos diarios más fáciles.",
+    "da": "En lettere tur til arbejde.",
+    "ru": "Удобнее планировать ежедневные поездки.",
+    "pl": "Łatwiejsze codzienne dojazdy.",
+    "ko": "더 편리한 출퇴근길.",
+    "ar": "تنقّل يومي أسهل."
   },
   "source": "https://github.com/shaarkys/com.tomtom.traffic.com",
   "bugs": {
@@ -37,6 +61,42 @@
   "tags": {
     "en": [
       "tomtom commute traffic"
+    ],
+    "nl": [
+      "TomTom woon-werkverkeer verkeersdrukte"
+    ],
+    "de": [
+      "TomTom Pendeln Verkehr"
+    ],
+    "fr": [
+      "TomTom trajet trafic"
+    ],
+    "it": [
+      "TomTom pendolari traffico"
+    ],
+    "sv": [
+      "TomTom pendling trafik"
+    ],
+    "no": [
+      "TomTom pendling trafikk"
+    ],
+    "es": [
+      "TomTom desplazamientos tráfico"
+    ],
+    "da": [
+      "TomTom pendling trafik"
+    ],
+    "ru": [
+      "TomTom поездки пробки"
+    ],
+    "pl": [
+      "TomTom dojazdy ruch"
+    ],
+    "ko": [
+      "TomTom 출퇴근 교통"
+    ],
+    "ar": [
+      "TomTom تنقّل مرور"
     ]
   },
   "contributing": {

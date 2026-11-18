@@ -1,7 +1,19 @@
 {
   "type": "string",
   "title": {
-    "en": "Traffic summary"
+    "en": "Traffic summary",
+    "nl": "Verkeersoverzicht",
+    "de": "Verkehrsübersicht",
+    "fr": "Résumé du trafic",
+    "it": "Riepilogo del traffico",
+    "sv": "Trafiköversikt",
+    "no": "Trafikkoversikt",
+    "es": "Resumen del tráfico",
+    "da": "Trafikoversigt",
+    "ru": "Дорожная сводка",
+    "pl": "Podsumowanie ruchu",
+    "ko": "교통 요약",
+    "ar": "ملخص حركة المرور"
   },
   "getable": true,
   "setable": false,

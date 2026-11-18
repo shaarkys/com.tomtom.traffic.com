@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "Route data status changed"
+    "en": "Route data status changed",
+    "nl": "De status van de routegegevens is gewijzigd",
+    "de": "Der Status der Routendaten hat sich geändert",
+    "fr": "L’état des données de l’itinéraire a changé",
+    "it": "È cambiato lo stato dei dati del percorso",
+    "sv": "Ruttdatas status ändrades",
+    "no": "Status for rutedata ble endret",
+    "es": "Ha cambiado el estado de los datos de la ruta",
+    "da": "Status for rutedata har ændret sig",
+    "ru": "Изменилось состояние данных маршрута",
+    "pl": "Zmienił się stan danych trasy",
+    "ko": "경로 데이터 상태가 변경됨",
+    "ar": "تغيّرت حالة بيانات المسار"
   },
   "args": [
     {
@@ -12,25 +24,73 @@
       "name": "service",
       "type": "dropdown",
       "title": {
-        "en": "service"
+        "en": "service",
+        "nl": "dienst",
+        "de": "Dienst",
+        "fr": "service",
+        "it": "servizio",
+        "sv": "tjänst",
+        "no": "tjeneste",
+        "es": "servicio",
+        "da": "tjeneste",
+        "ru": "сервис",
+        "pl": "usługa",
+        "ko": "서비스",
+        "ar": "الخدمة"
       },
       "values": [
         {
           "id": "routing",
           "title": {
-            "en": "routing"
+            "en": "routing",
+            "nl": "routeberekening",
+            "de": "Routenberechnung",
+            "fr": "calcul d’itinéraire",
+            "it": "calcolo del percorso",
+            "sv": "ruttberäkning",
+            "no": "ruteberegning",
+            "es": "cálculo de rutas",
+            "da": "ruteberegning",
+            "ru": "расчёт маршрута",
+            "pl": "wyznaczanie trasy",
+            "ko": "경로 계산",
+            "ar": "حساب المسار"
           }
         },
         {
           "id": "incidents",
           "title": {
-            "en": "incidents"
+            "en": "incidents",
+            "nl": "incidenten",
+            "de": "Verkehrsstörungen",
+            "fr": "perturbations",
+            "it": "segnalazioni",
+            "sv": "trafikhändelser",
+            "no": "trafikkhendelser",
+            "es": "incidencias",
+            "da": "trafikhændelser",
+            "ru": "происшествия",
+            "pl": "utrudnienia",
+            "ko": "돌발 상황",
+            "ar": "الوقائع المرورية"
           }
         },
         {
           "id": "details",
           "title": {
-            "en": "details"
+            "en": "details",
+            "nl": "details",
+            "de": "Details",
+            "fr": "détails",
+            "it": "dettagli",
+            "sv": "detaljer",
+            "no": "detaljer",
+            "es": "detalles",
+            "da": "detaljer",
+            "ru": "подробности",
+            "pl": "szczegóły",
+            "ko": "상세 정보",
+            "ar": "التفاصيل"
           }
         }
       ]
@@ -39,31 +99,91 @@
       "name": "transition",
       "type": "dropdown",
       "title": {
-        "en": "transition"
+        "en": "transition",
+        "nl": "overgang",
+        "de": "Zustandswechsel",
+        "fr": "changement d’état",
+        "it": "cambio di stato",
+        "sv": "statusändring",
+        "no": "statusendring",
+        "es": "cambio de estado",
+        "da": "statusændring",
+        "ru": "изменение состояния",
+        "pl": "zmiana stanu",
+        "ko": "상태 변화",
+        "ar": "تغيّر الحالة"
       },
       "values": [
         {
           "id": "any",
           "title": {
-            "en": "any"
+            "en": "any",
+            "nl": "elke",
+            "de": "beliebig",
+            "fr": "tout niveau",
+            "it": "qualsiasi",
+            "sv": "valfri",
+            "no": "hvilken som helst",
+            "es": "cualquiera",
+            "da": "vilkårlig",
+            "ru": "любое",
+            "pl": "dowolne",
+            "ko": "모두",
+            "ar": "أيّ"
           }
         },
         {
           "id": "stale",
           "title": {
-            "en": "stale"
+            "en": "stale",
+            "nl": "verouderd",
+            "de": "veraltet",
+            "fr": "périmé",
+            "it": "non aggiornato",
+            "sv": "inaktuella",
+            "no": "utdatert",
+            "es": "desactualizado",
+            "da": "forældet",
+            "ru": "устарели",
+            "pl": "nieaktualne",
+            "ko": "오래됨",
+            "ar": "قديمة"
           }
         },
         {
           "id": "unavailable",
           "title": {
-            "en": "unavailable"
+            "en": "unavailable",
+            "nl": "niet beschikbaar",
+            "de": "nicht verfügbar",
+            "fr": "indisponible",
+            "it": "non disponibile",
+            "sv": "ej tillgängliga",
+            "no": "utilgjengelig",
+            "es": "no disponible",
+            "da": "utilgængelig",
+            "ru": "недоступны",
+            "pl": "niedostępne",
+            "ko": "사용 불가",
+            "ar": "غير متاحة"
           }
         },
         {
           "id": "recovered",
           "title": {
-            "en": "recovered"
+            "en": "recovered",
+            "nl": "hersteld",
+            "de": "wieder verfügbar",
+            "fr": "rétabli",
+            "it": "ripristinato",
+            "sv": "återställda",
+            "no": "gjenopprettet",
+            "es": "restablecido",
+            "da": "gendannet",
+            "ru": "восстановлены",
+            "pl": "przywrócone",
+            "ko": "복구됨",
+            "ar": "مستعادة"
           }
         }
       ]
@@ -74,46 +194,130 @@
       "name": "service",
       "type": "string",
       "title": {
-        "en": "service"
+        "en": "service",
+        "nl": "dienst",
+        "de": "Dienst",
+        "fr": "service",
+        "it": "servizio",
+        "sv": "tjänst",
+        "no": "tjeneste",
+        "es": "servicio",
+        "da": "tjeneste",
+        "ru": "сервис",
+        "pl": "usługa",
+        "ko": "서비스",
+        "ar": "الخدمة"
       }
     },
     {
       "name": "previous_status",
       "type": "string",
       "title": {
-        "en": "previous status"
+        "en": "previous status",
+        "nl": "vorige status",
+        "de": "vorheriger Status",
+        "fr": "état précédent",
+        "it": "stato precedente",
+        "sv": "föregående status",
+        "no": "forrige status",
+        "es": "estado anterior",
+        "da": "forrige status",
+        "ru": "предыдущее состояние",
+        "pl": "poprzedni stan",
+        "ko": "이전 상태",
+        "ar": "الحالة السابقة"
       }
     },
     {
       "name": "status",
       "type": "string",
       "title": {
-        "en": "status"
+        "en": "status",
+        "nl": "status",
+        "de": "Status",
+        "fr": "état",
+        "it": "stato",
+        "sv": "status",
+        "no": "status",
+        "es": "estado",
+        "da": "status",
+        "ru": "состояние",
+        "pl": "stan",
+        "ko": "상태",
+        "ar": "الحالة"
       }
     },
     {
       "name": "reason",
       "type": "string",
       "title": {
-        "en": "reason"
+        "en": "reason",
+        "nl": "reden",
+        "de": "Grund",
+        "fr": "raison",
+        "it": "motivo",
+        "sv": "orsak",
+        "no": "årsak",
+        "es": "motivo",
+        "da": "årsag",
+        "ru": "причина",
+        "pl": "powód",
+        "ko": "이유",
+        "ar": "السبب"
       }
     },
     {
       "name": "last_success_at",
       "type": "string",
       "title": {
-        "en": "last success at"
+        "en": "last success at",
+        "nl": "laatste geslaagde update",
+        "de": "letzte erfolgreiche Aktualisierung",
+        "fr": "heure du dernier succès",
+        "it": "ora dell’ultimo aggiornamento riuscito",
+        "sv": "senast lyckade uppdatering",
+        "no": "siste vellykkede oppdatering",
+        "es": "última actualización correcta",
+        "da": "seneste vellykkede opdatering",
+        "ru": "время последнего успеха",
+        "pl": "czas ostatniej udanej aktualizacji",
+        "ko": "마지막 성공 시각",
+        "ar": "وقت آخر نجاح"
       }
     },
     {
       "name": "data_age_seconds",
       "type": "number",
       "title": {
-        "en": "data age seconds"
+        "en": "data age seconds",
+        "nl": "ouderdom gegevens (seconden)",
+        "de": "Datenalter (Sekunden)",
+        "fr": "âge des données (secondes)",
+        "it": "età dei dati (secondi)",
+        "sv": "dataålder (sekunder)",
+        "no": "dataalder (sekunder)",
+        "es": "antigüedad de los datos (segundos)",
+        "da": "dataalder (sekunder)",
+        "ru": "возраст данных (секунды)",
+        "pl": "wiek danych (sekundy)",
+        "ko": "데이터 경과 시간(초)",
+        "ar": "عمر البيانات (ثوانٍ)"
       }
     }
   ],
   "titleFormatted": {
-    "en": "[[service]] data became [[transition]]"
+    "en": "[[service]] data became [[transition]]",
+    "nl": "Gegevens van [[service]] zijn [[transition]]",
+    "de": "Datenstatus von [[service]] geändert auf [[transition]]",
+    "fr": "Données du service [[service]] : [[transition]]",
+    "it": "Dati del servizio [[service]]: [[transition]]",
+    "sv": "Data för [[service]] blev [[transition]]",
+    "no": "Data for [[service]] ble [[transition]]",
+    "es": "Datos de [[service]]: [[transition]]",
+    "da": "Data for [[service]] blev [[transition]]",
+    "ru": "Данные сервиса [[service]]: [[transition]]",
+    "pl": "Dane usługi [[service]]: [[transition]]",
+    "ko": "[[service]] 데이터 상태가 [[transition]]로 변경됨",
+    "ar": "تغيّرت بيانات [[service]] إلى [[transition]]"
   }
 }

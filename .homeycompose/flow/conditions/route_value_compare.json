@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "Route value is above/below a limit"
+    "en": "Route value is above/below a limit",
+    "nl": "Een routewaarde ligt boven/onder een grens",
+    "de": "Ein Routenwert liegt über/unter einem Grenzwert",
+    "fr": "Une valeur de l’itinéraire est supérieure/inférieure à une limite",
+    "it": "Un valore del percorso è sopra/sotto un limite",
+    "sv": "Ett ruttvärde är över/under en gräns",
+    "no": "En ruteverdi er over/under en grense",
+    "es": "Un valor de la ruta está por encima/debajo de un límite",
+    "da": "En ruteværdi er over/under en grænse",
+    "ru": "Показатель маршрута выше/ниже предела",
+    "pl": "Wartość dla trasy jest powyżej/poniżej limitu",
+    "ko": "경로 측정값이 한도보다 높거나 낮음",
+    "ar": "مؤشر المسار أعلى أو أقل من حدّ"
   },
   "args": [
     {
@@ -12,19 +24,55 @@
       "name": "metric",
       "type": "dropdown",
       "title": {
-        "en": "metric"
+        "en": "metric",
+        "nl": "meetwaarde",
+        "de": "Messgröße",
+        "fr": "mesure",
+        "it": "misura",
+        "sv": "mätvärde",
+        "no": "måleverdi",
+        "es": "medida",
+        "da": "måleværdi",
+        "ru": "показатель",
+        "pl": "wskaźnik",
+        "ko": "측정 항목",
+        "ar": "المؤشر"
       },
       "values": [
         {
           "id": "travel_time",
           "title": {
-            "en": "travel time"
+            "en": "travel time",
+            "nl": "reistijd",
+            "de": "Fahrzeit",
+            "fr": "temps de trajet",
+            "it": "tempo di percorrenza",
+            "sv": "restid",
+            "no": "reisetid",
+            "es": "tiempo de viaje",
+            "da": "rejsetid",
+            "ru": "время в пути",
+            "pl": "czas przejazdu",
+            "ko": "소요 시간",
+            "ar": "مدة الرحلة"
           }
         },
         {
           "id": "delay",
           "title": {
-            "en": "delay"
+            "en": "delay",
+            "nl": "vertraging",
+            "de": "Verzögerung",
+            "fr": "retard",
+            "it": "ritardo",
+            "sv": "försening",
+            "no": "forsinkelse",
+            "es": "retraso",
+            "da": "forsinkelse",
+            "ru": "задержка",
+            "pl": "opóźnienie",
+            "ko": "지연",
+            "ar": "التأخير"
           }
         }
       ]
@@ -33,19 +81,55 @@
       "name": "operator",
       "type": "dropdown",
       "title": {
-        "en": "operator"
+        "en": "operator",
+        "nl": "vergelijking",
+        "de": "Vergleich",
+        "fr": "comparaison",
+        "it": "confronto",
+        "sv": "jämförelse",
+        "no": "sammenligning",
+        "es": "comparación",
+        "da": "sammenligning",
+        "ru": "сравнение",
+        "pl": "porównanie",
+        "ko": "비교 연산자",
+        "ar": "عامل المقارنة"
       },
       "values": [
         {
           "id": "greater",
           "title": {
-            "en": "greater"
+            "en": "greater",
+            "nl": "meer dan",
+            "de": "größer als",
+            "fr": "supérieur à",
+            "it": "maggiore di",
+            "sv": "större än",
+            "no": "større enn",
+            "es": "mayor que",
+            "da": "større end",
+            "ru": "больше",
+            "pl": "większy niż",
+            "ko": "초과",
+            "ar": "أكبر من"
           }
         },
         {
           "id": "less",
           "title": {
-            "en": "less"
+            "en": "less",
+            "nl": "minder dan",
+            "de": "kleiner als",
+            "fr": "inférieur à",
+            "it": "minore di",
+            "sv": "mindre än",
+            "no": "mindre enn",
+            "es": "menor que",
+            "da": "mindre end",
+            "ru": "меньше",
+            "pl": "mniejszy niż",
+            "ko": "미만",
+            "ar": "أقل من"
           }
         }
       ]
@@ -54,12 +138,36 @@
       "name": "minutes",
       "type": "number",
       "title": {
-        "en": "minutes"
+        "en": "minutes",
+        "nl": "minuten",
+        "de": "Minuten",
+        "fr": "minutes",
+        "it": "minuti",
+        "sv": "minuter",
+        "no": "minutter",
+        "es": "minutos",
+        "da": "minutter",
+        "ru": "минуты",
+        "pl": "minuty",
+        "ko": "분",
+        "ar": "دقائق"
       },
       "min": 0
     }
   ],
   "titleFormatted": {
-    "en": "[[metric]] is [[operator]] [[minutes]] minutes"
+    "en": "[[metric]] is [[operator]] [[minutes]] minutes",
+    "nl": "[[metric]] is [[operator]] [[minutes]] minuten",
+    "de": "[[metric]] ist [[operator]] [[minutes]] Minuten",
+    "fr": "[[metric]] : [[operator]] [[minutes]] minutes",
+    "it": "[[metric]] è [[operator]] [[minutes]] minuti",
+    "sv": "[[metric]] är [[operator]] [[minutes]] minuter",
+    "no": "[[metric]] er [[operator]] [[minutes]] minutter",
+    "es": "[[metric]] es [[operator]] [[minutes]] minutos",
+    "da": "[[metric]] er [[operator]] [[minutes]] minutter",
+    "ru": "[[metric]] [[operator]] [[minutes]] мин",
+    "pl": "[[metric]]: [[operator]] [[minutes]] min",
+    "ko": "[[metric]] 값이 [[minutes]]분 [[operator]]임",
+    "ar": "[[metric]] [[operator]] [[minutes]] دقيقة"
   }
 }

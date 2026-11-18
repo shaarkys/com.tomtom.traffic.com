@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "Route value crossed a threshold"
+    "en": "Route value crossed a threshold",
+    "nl": "Een routewaarde passeerde een drempel",
+    "de": "Ein Routenwert hat einen Schwellenwert passiert",
+    "fr": "Une valeur de l’itinéraire a franchi un seuil",
+    "it": "Un valore del percorso ha superato una soglia",
+    "sv": "Ett ruttvärde passerade ett tröskelvärde",
+    "no": "En ruteverdi passerte en terskel",
+    "es": "Un valor de la ruta ha cruzado un umbral",
+    "da": "En ruteværdi passerede en tærskel",
+    "ru": "Показатель маршрута пересёк порог",
+    "pl": "Wartość dla trasy przekroczyła próg",
+    "ko": "경로 측정값이 임계값을 통과함",
+    "ar": "تجاوز مؤشر المسار عتبة"
   },
   "args": [
     {
@@ -12,19 +24,55 @@
       "name": "metric",
       "type": "dropdown",
       "title": {
-        "en": "metric"
+        "en": "metric",
+        "nl": "meetwaarde",
+        "de": "Messgröße",
+        "fr": "mesure",
+        "it": "misura",
+        "sv": "mätvärde",
+        "no": "måleverdi",
+        "es": "medida",
+        "da": "måleværdi",
+        "ru": "показатель",
+        "pl": "wskaźnik",
+        "ko": "측정 항목",
+        "ar": "المؤشر"
       },
       "values": [
         {
           "id": "travel_time",
           "title": {
-            "en": "travel time"
+            "en": "travel time",
+            "nl": "reistijd",
+            "de": "Fahrzeit",
+            "fr": "temps de trajet",
+            "it": "tempo di percorrenza",
+            "sv": "restid",
+            "no": "reisetid",
+            "es": "tiempo de viaje",
+            "da": "rejsetid",
+            "ru": "время в пути",
+            "pl": "czas przejazdu",
+            "ko": "소요 시간",
+            "ar": "مدة الرحلة"
           }
         },
         {
           "id": "delay",
           "title": {
-            "en": "delay"
+            "en": "delay",
+            "nl": "vertraging",
+            "de": "Verzögerung",
+            "fr": "retard",
+            "it": "ritardo",
+            "sv": "försening",
+            "no": "forsinkelse",
+            "es": "retraso",
+            "da": "forsinkelse",
+            "ru": "задержка",
+            "pl": "opóźnienie",
+            "ko": "지연",
+            "ar": "التأخير"
           }
         }
       ]
@@ -33,19 +81,55 @@
       "name": "direction",
       "type": "dropdown",
       "title": {
-        "en": "direction"
+        "en": "direction",
+        "nl": "richting",
+        "de": "Richtung",
+        "fr": "sens",
+        "it": "direzione",
+        "sv": "riktning",
+        "no": "retning",
+        "es": "sentido",
+        "da": "retning",
+        "ru": "направление",
+        "pl": "kierunek",
+        "ko": "방향",
+        "ar": "الاتجاه"
       },
       "values": [
         {
           "id": "above",
           "title": {
-            "en": "above"
+            "en": "above",
+            "nl": "boven",
+            "de": "über",
+            "fr": "au-dessus de",
+            "it": "sopra",
+            "sv": "över",
+            "no": "over",
+            "es": "por encima de",
+            "da": "over",
+            "ru": "выше",
+            "pl": "powyżej",
+            "ko": "초과",
+            "ar": "أعلى من"
           }
         },
         {
           "id": "below",
           "title": {
-            "en": "below"
+            "en": "below",
+            "nl": "onder",
+            "de": "unter",
+            "fr": "en dessous de",
+            "it": "sotto",
+            "sv": "under",
+            "no": "under",
+            "es": "por debajo de",
+            "da": "under",
+            "ru": "ниже",
+            "pl": "poniżej",
+            "ko": "미만",
+            "ar": "أقل من"
           }
         }
       ]
@@ -54,7 +138,19 @@
       "name": "threshold",
       "type": "number",
       "title": {
-        "en": "threshold"
+        "en": "threshold",
+        "nl": "drempel",
+        "de": "Schwellenwert",
+        "fr": "seuil",
+        "it": "soglia",
+        "sv": "tröskelvärde",
+        "no": "terskel",
+        "es": "umbral",
+        "da": "tærskel",
+        "ru": "порог",
+        "pl": "próg",
+        "ko": "임계값",
+        "ar": "العتبة"
       },
       "min": 0
     }
@@ -64,158 +160,434 @@
       "name": "origin",
       "type": "string",
       "title": {
-        "en": "origin"
+        "en": "origin",
+        "nl": "Vertrekpunt",
+        "de": "Startpunkt",
+        "fr": "Départ",
+        "it": "Partenza",
+        "sv": "Startpunkt",
+        "no": "Startsted",
+        "es": "Origen",
+        "da": "Startsted",
+        "ru": "Пункт отправления",
+        "pl": "Punkt początkowy",
+        "ko": "출발지",
+        "ar": "نقطة الانطلاق"
       }
     },
     {
       "name": "destination",
       "type": "string",
       "title": {
-        "en": "destination"
+        "en": "destination",
+        "nl": "Bestemming",
+        "de": "Ziel",
+        "fr": "Destination",
+        "it": "Destinazione",
+        "sv": "Mål",
+        "no": "Reisemål",
+        "es": "Destino",
+        "da": "Destination",
+        "ru": "Пункт назначения",
+        "pl": "Cel podróży",
+        "ko": "목적지",
+        "ar": "الوجهة"
       }
     },
     {
       "name": "resolved_origin",
       "type": "string",
       "title": {
-        "en": "resolved origin"
+        "en": "resolved origin",
+        "nl": "gevonden vertrekpunt",
+        "de": "ermittelter Startpunkt",
+        "fr": "départ identifié",
+        "it": "partenza individuata",
+        "sv": "identifierad startpunkt",
+        "no": "identifisert startsted",
+        "es": "origen identificado",
+        "da": "fundet startsted",
+        "ru": "найденный пункт отправления",
+        "pl": "rozpoznany punkt początkowy",
+        "ko": "확인된 출발지",
+        "ar": "نقطة الانطلاق المحددة"
       }
     },
     {
       "name": "resolved_destination",
       "type": "string",
       "title": {
-        "en": "resolved destination"
+        "en": "resolved destination",
+        "nl": "gevonden bestemming",
+        "de": "ermitteltes Ziel",
+        "fr": "destination identifiée",
+        "it": "destinazione individuata",
+        "sv": "identifierat mål",
+        "no": "identifisert reisemål",
+        "es": "destino identificado",
+        "da": "fundet destination",
+        "ru": "найденный пункт назначения",
+        "pl": "rozpoznany cel",
+        "ko": "확인된 목적지",
+        "ar": "الوجهة المحددة"
       }
     },
     {
       "name": "travel_time_minutes",
       "type": "number",
       "title": {
-        "en": "travel time minutes"
+        "en": "travel time minutes",
+        "nl": "reistijd (min)",
+        "de": "Fahrzeit (Min.)",
+        "fr": "temps de trajet (min)",
+        "it": "tempo di percorrenza (min)",
+        "sv": "restid (min)",
+        "no": "reisetid (min)",
+        "es": "tiempo de viaje (min)",
+        "da": "rejsetid (min)",
+        "ru": "время в пути (мин)",
+        "pl": "czas przejazdu (min)",
+        "ko": "소요 시간 (분)",
+        "ar": "مدة الرحلة (دقيقة)"
       }
     },
     {
       "name": "traffic_delay_minutes",
       "type": "number",
       "title": {
-        "en": "traffic delay minutes"
+        "en": "traffic delay minutes",
+        "nl": "Verkeersvertraging (min)",
+        "de": "Verkehrsbedingte Verzögerung (Min.)",
+        "fr": "Retard dû au trafic (min)",
+        "it": "Ritardo dovuto al traffico (min)",
+        "sv": "Trafikförsening (min)",
+        "no": "Trafikkforsinkelse (min)",
+        "es": "Retraso por tráfico (min)",
+        "da": "Trafikforsinkelse (min)",
+        "ru": "Задержка из-за трафика (мин)",
+        "pl": "Opóźnienie w ruchu (min)",
+        "ko": "교통 지연 (분)",
+        "ar": "التأخير المروري (دقيقة)"
       }
     },
     {
       "name": "distance_km",
       "type": "number",
       "title": {
-        "en": "distance km"
+        "en": "distance km",
+        "nl": "Afstand (km)",
+        "de": "Entfernung (km)",
+        "fr": "Distance (km)",
+        "it": "Distanza (km)",
+        "sv": "Avstånd (km)",
+        "no": "Avstand (km)",
+        "es": "Distancia (km)",
+        "da": "Afstand (km)",
+        "ru": "Расстояние (км)",
+        "pl": "Odległość (km)",
+        "ko": "거리 (km)",
+        "ar": "المسافة (كم)"
       }
     },
     {
       "name": "estimated_arrival",
       "type": "string",
       "title": {
-        "en": "estimated arrival"
+        "en": "estimated arrival",
+        "nl": "verwachte aankomst",
+        "de": "voraussichtliche Ankunft",
+        "fr": "arrivée prévue",
+        "it": "arrivo previsto",
+        "sv": "beräknad ankomst",
+        "no": "forventet ankomst",
+        "es": "llegada estimada",
+        "da": "forventet ankomst",
+        "ru": "расчётное время прибытия",
+        "pl": "przewidywany czas przyjazdu",
+        "ko": "예상 도착 시각",
+        "ar": "وقت الوصول المتوقع"
       }
     },
     {
       "name": "traffic_summary",
       "type": "string",
       "title": {
-        "en": "traffic summary"
+        "en": "traffic summary",
+        "nl": "Verkeersoverzicht",
+        "de": "Verkehrsübersicht",
+        "fr": "Résumé du trafic",
+        "it": "Riepilogo del traffico",
+        "sv": "Trafiköversikt",
+        "no": "Trafikkoversikt",
+        "es": "Resumen del tráfico",
+        "da": "Trafikoversigt",
+        "ru": "Дорожная сводка",
+        "pl": "Podsumowanie ruchu",
+        "ko": "교통 요약",
+        "ar": "ملخص حركة المرور"
       }
     },
     {
       "name": "is_cached",
       "type": "boolean",
       "title": {
-        "en": "is cached"
+        "en": "is cached",
+        "nl": "uit cache",
+        "de": "aus Zwischenspeicher",
+        "fr": "en cache",
+        "it": "in cache",
+        "sv": "från cache",
+        "no": "fra hurtiglager",
+        "es": "en caché",
+        "da": "fra cache",
+        "ru": "из кеша",
+        "pl": "z pamięci podręcznej",
+        "ko": "캐시된 데이터",
+        "ar": "من الذاكرة المؤقتة"
       }
     },
     {
       "name": "data_age_seconds",
       "type": "number",
       "title": {
-        "en": "data age seconds"
+        "en": "data age seconds",
+        "nl": "ouderdom gegevens (seconden)",
+        "de": "Datenalter (Sekunden)",
+        "fr": "âge des données (secondes)",
+        "it": "età dei dati (secondi)",
+        "sv": "dataålder (sekunder)",
+        "no": "dataalder (sekunder)",
+        "es": "antigüedad de los datos (segundos)",
+        "da": "dataalder (sekunder)",
+        "ru": "возраст данных (секунды)",
+        "pl": "wiek danych (sekundy)",
+        "ko": "데이터 경과 시간(초)",
+        "ar": "عمر البيانات (ثوانٍ)"
       }
     },
     {
       "name": "data_status",
       "type": "string",
       "title": {
-        "en": "data status"
+        "en": "data status",
+        "nl": "Gegevensstatus",
+        "de": "Datenstatus",
+        "fr": "État des données",
+        "it": "Stato dei dati",
+        "sv": "Datastatus",
+        "no": "Datastatus",
+        "es": "Estado de los datos",
+        "da": "Datastatus",
+        "ru": "Состояние данных",
+        "pl": "Stan danych",
+        "ko": "데이터 상태",
+        "ar": "حالة البيانات"
       }
     },
     {
       "name": "metric",
       "type": "string",
       "title": {
-        "en": "metric"
+        "en": "metric",
+        "nl": "meetwaarde",
+        "de": "Messgröße",
+        "fr": "mesure",
+        "it": "misura",
+        "sv": "mätvärde",
+        "no": "måleverdi",
+        "es": "medida",
+        "da": "måleværdi",
+        "ru": "показатель",
+        "pl": "wskaźnik",
+        "ko": "측정 항목",
+        "ar": "المؤشر"
       }
     },
     {
       "name": "direction",
       "type": "string",
       "title": {
-        "en": "direction"
+        "en": "direction",
+        "nl": "richting",
+        "de": "Richtung",
+        "fr": "sens",
+        "it": "direzione",
+        "sv": "riktning",
+        "no": "retning",
+        "es": "sentido",
+        "da": "retning",
+        "ru": "направление",
+        "pl": "kierunek",
+        "ko": "방향",
+        "ar": "الاتجاه"
       }
     },
     {
       "name": "threshold",
       "type": "number",
       "title": {
-        "en": "threshold"
+        "en": "threshold",
+        "nl": "drempel",
+        "de": "Schwellenwert",
+        "fr": "seuil",
+        "it": "soglia",
+        "sv": "tröskelvärde",
+        "no": "terskel",
+        "es": "umbral",
+        "da": "tærskel",
+        "ru": "порог",
+        "pl": "próg",
+        "ko": "임계값",
+        "ar": "العتبة"
       }
     },
     {
       "name": "previous_value",
       "type": "number",
       "title": {
-        "en": "previous value"
+        "en": "previous value",
+        "nl": "vorige waarde",
+        "de": "vorheriger Wert",
+        "fr": "valeur précédente",
+        "it": "valore precedente",
+        "sv": "föregående värde",
+        "no": "forrige verdi",
+        "es": "valor anterior",
+        "da": "forrige værdi",
+        "ru": "предыдущее значение",
+        "pl": "poprzednia wartość",
+        "ko": "이전 값",
+        "ar": "القيمة السابقة"
       }
     },
     {
       "name": "current_value",
       "type": "number",
       "title": {
-        "en": "current value"
+        "en": "current value",
+        "nl": "huidige waarde",
+        "de": "aktueller Wert",
+        "fr": "valeur actuelle",
+        "it": "valore attuale",
+        "sv": "aktuellt värde",
+        "no": "gjeldende verdi",
+        "es": "valor actual",
+        "da": "aktuel værdi",
+        "ru": "текущее значение",
+        "pl": "bieżąca wartość",
+        "ko": "현재 값",
+        "ar": "القيمة الحالية"
       }
     },
     {
       "name": "alternatives_json",
       "type": "string",
       "title": {
-        "en": "alternatives json"
+        "en": "alternatives json",
+        "nl": "alternatieven (JSON)",
+        "de": "Alternativen (JSON)",
+        "fr": "variantes (JSON)",
+        "it": "alternative (JSON)",
+        "sv": "alternativ (JSON)",
+        "no": "alternativer (JSON)",
+        "es": "alternativas (JSON)",
+        "da": "alternativer (JSON)",
+        "ru": "альтернативы (JSON)",
+        "pl": "warianty (JSON)",
+        "ko": "대체 경로(JSON)",
+        "ar": "المسارات البديلة (JSON)"
       }
     },
     {
       "name": "alternative_count",
       "type": "number",
       "title": {
-        "en": "alternative count"
+        "en": "alternative count",
+        "nl": "aantal alternatieven",
+        "de": "Anzahl der Alternativen",
+        "fr": "nombre de variantes",
+        "it": "numero di alternative",
+        "sv": "antal alternativ",
+        "no": "antall alternativer",
+        "es": "número de alternativas",
+        "da": "antal alternativer",
+        "ru": "число альтернатив",
+        "pl": "liczba wariantów",
+        "ko": "대체 경로 수",
+        "ar": "عدد المسارات البديلة"
       }
     },
     {
       "name": "has_alternatives",
       "type": "boolean",
       "title": {
-        "en": "has alternatives"
+        "en": "has alternatives",
+        "nl": "heeft alternatieven",
+        "de": "Alternativen vorhanden",
+        "fr": "variantes disponibles",
+        "it": "alternative disponibili",
+        "sv": "alternativ finns",
+        "no": "har alternativer",
+        "es": "hay alternativas",
+        "da": "har alternativer",
+        "ru": "есть альтернативы",
+        "pl": "ma warianty",
+        "ko": "대체 경로 있음",
+        "ar": "توجد مسارات بديلة"
       }
     },
     {
       "name": "fastest_alternative_minutes",
       "type": "number",
       "title": {
-        "en": "fastest alternative minutes"
+        "en": "fastest alternative minutes",
+        "nl": "snelste alternatief (minuten)",
+        "de": "schnellste Alternative (Minuten)",
+        "fr": "variante la plus rapide (minutes)",
+        "it": "alternativa più veloce (minuti)",
+        "sv": "snabbaste alternativ (minuter)",
+        "no": "raskeste alternativ (minutter)",
+        "es": "alternativa más rápida (minutos)",
+        "da": "hurtigste alternativ (minutter)",
+        "ru": "самый быстрый вариант (минуты)",
+        "pl": "najszybszy wariant (minuty)",
+        "ko": "가장 빠른 대체 경로(분)",
+        "ar": "أسرع مسار بديل (دقائق)"
       }
     },
     {
       "name": "fastest_alternative_difference_minutes",
       "type": "number",
       "title": {
-        "en": "fastest alternative difference minutes"
+        "en": "fastest alternative difference minutes",
+        "nl": "tijdsverschil snelste alternatief (minuten)",
+        "de": "Zeitdifferenz der schnellsten Alternative (Minuten)",
+        "fr": "écart de la variante la plus rapide (minutes)",
+        "it": "differenza per l’alternativa più veloce (minuti)",
+        "sv": "tidsskillnad för snabbaste alternativet (minuter)",
+        "no": "tidsforskjell for raskeste alternativ (minutter)",
+        "es": "diferencia de la alternativa más rápida (minutos)",
+        "da": "tidsforskel for hurtigste alternativ (minutter)",
+        "ru": "разница для самого быстрого варианта (минуты)",
+        "pl": "różnica czasu dla najszybszego wariantu (minuty)",
+        "ko": "가장 빠른 대체 경로와의 차이(분)",
+        "ar": "فرق الوقت لأسرع بديل (دقائق)"
       }
     }
   ],
   "titleFormatted": {
-    "en": "[[metric]] crossed [[direction]] [[threshold]] minutes"
+    "en": "[[metric]] crossed [[direction]] [[threshold]] minutes",
+    "nl": "[[metric]] kwam [[direction]] [[threshold]] minuten",
+    "de": "[[metric]] liegt jetzt [[direction]] [[threshold]] Minuten",
+    "fr": "[[metric]] est passé [[direction]] [[threshold]] minutes",
+    "it": "[[metric]] è passato [[direction]] [[threshold]] minuti",
+    "sv": "[[metric]] gick [[direction]] [[threshold]] minuter",
+    "no": "[[metric]] gikk [[direction]] [[threshold]] minutter",
+    "es": "[[metric]] pasó [[direction]] [[threshold]] minutos",
+    "da": "[[metric]] kom [[direction]] [[threshold]] minutter",
+    "ru": "[[metric]] теперь [[direction]] порога в [[threshold]] мин",
+    "pl": "[[metric]] znalazł się [[direction]] progu [[threshold]] min",
+    "ko": "[[metric]] 값이 [[threshold]]분 [[direction]]로 바뀜",
+    "ar": "أصبح [[metric]] [[direction]] عتبة [[threshold]] دقيقة"
   }
 }

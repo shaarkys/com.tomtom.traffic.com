@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "Get current route incidents"
+    "en": "Get current route incidents",
+    "nl": "Haal actuele route-incidenten op",
+    "de": "Aktuelle Störungen auf der Route abrufen",
+    "fr": "Obtenir les perturbations actuelles de l’itinéraire",
+    "it": "Ottieni le segnalazioni attuali sul percorso",
+    "sv": "Hämta aktuella trafikhändelser på rutten",
+    "no": "Hent aktuelle hendelser på ruten",
+    "es": "Obtener incidencias actuales de la ruta",
+    "da": "Hent aktuelle hændelser på ruten",
+    "ru": "Получить текущие происшествия на маршруте",
+    "pl": "Pobierz aktualne utrudnienia na trasie",
+    "ko": "경로의 현재 돌발 상황 가져오기",
+    "ar": "اجلب الوقائع الحالية على المسار"
   },
   "args": [
     {
@@ -14,109 +26,301 @@
       "name": "incident_count",
       "type": "number",
       "title": {
-        "en": "incident count"
+        "en": "incident count",
+        "nl": "aantal incidenten",
+        "de": "Anzahl der Störungen",
+        "fr": "nombre de perturbations",
+        "it": "numero di segnalazioni",
+        "sv": "antal händelser",
+        "no": "antall hendelser",
+        "es": "número de incidencias",
+        "da": "antal hændelser",
+        "ru": "число происшествий",
+        "pl": "liczba utrudnień",
+        "ko": "돌발 상황 수",
+        "ar": "عدد الوقائع"
       }
     },
     {
       "name": "severe_incident_count",
       "type": "number",
       "title": {
-        "en": "severe incident count"
+        "en": "severe incident count",
+        "nl": "aantal ernstige incidenten",
+        "de": "Anzahl schwerer Störungen",
+        "fr": "nombre de perturbations majeures",
+        "it": "numero di segnalazioni gravi",
+        "sv": "antal allvarliga händelser",
+        "no": "antall alvorlige hendelser",
+        "es": "número de incidencias graves",
+        "da": "antal alvorlige hændelser",
+        "ru": "число серьёзных происшествий",
+        "pl": "liczba poważnych utrudnień",
+        "ko": "심각한 돌발 상황 수",
+        "ar": "عدد الوقائع الشديدة"
       }
     },
     {
       "name": "has_accident",
       "type": "boolean",
       "title": {
-        "en": "has accident"
+        "en": "has accident",
+        "nl": "ongeval gemeld",
+        "de": "Unfall gemeldet",
+        "fr": "accident signalé",
+        "it": "incidente segnalato",
+        "sv": "olycka rapporterad",
+        "no": "ulykke meldt",
+        "es": "hay un accidente",
+        "da": "ulykke meldt",
+        "ru": "есть ДТП",
+        "pl": "wystąpił wypadek",
+        "ko": "사고 있음",
+        "ar": "يوجد حادث"
       }
     },
     {
       "name": "has_road_closure",
       "type": "boolean",
       "title": {
-        "en": "has road closure"
+        "en": "has road closure",
+        "nl": "wegafsluiting gemeld",
+        "de": "Straßensperrung gemeldet",
+        "fr": "route fermée signalée",
+        "it": "strada chiusa segnalata",
+        "sv": "avstängd väg rapporterad",
+        "no": "veistenging meldt",
+        "es": "hay una carretera cerrada",
+        "da": "vejlukning meldt",
+        "ru": "есть перекрытие дороги",
+        "pl": "droga jest zamknięta",
+        "ko": "도로 통제 있음",
+        "ar": "يوجد إغلاق طريق"
       }
     },
     {
       "name": "has_traffic_jam",
       "type": "boolean",
       "title": {
-        "en": "has traffic jam"
+        "en": "has traffic jam",
+        "nl": "file gemeld",
+        "de": "Stau gemeldet",
+        "fr": "embouteillage signalé",
+        "it": "ingorgo segnalato",
+        "sv": "kö rapporterad",
+        "no": "kø meldt",
+        "es": "hay un atasco",
+        "da": "kø meldt",
+        "ru": "есть пробка",
+        "pl": "wystąpił korek",
+        "ko": "정체 있음",
+        "ar": "يوجد ازدحام"
       }
     },
     {
       "name": "incident_summary",
       "type": "string",
       "title": {
-        "en": "incident summary"
+        "en": "incident summary",
+        "nl": "incidentoverzicht",
+        "de": "Störungsübersicht",
+        "fr": "résumé des perturbations",
+        "it": "riepilogo delle segnalazioni",
+        "sv": "händelsesammanfattning",
+        "no": "hendelsessammendrag",
+        "es": "resumen de incidencias",
+        "da": "hændelsesoversigt",
+        "ru": "сводка происшествий",
+        "pl": "podsumowanie utrudnień",
+        "ko": "돌발 상황 요약",
+        "ar": "ملخص الوقائع"
       }
     },
     {
       "name": "incidents_json",
       "type": "string",
       "title": {
-        "en": "incidents json"
+        "en": "incidents json",
+        "nl": "incidenten (JSON)",
+        "de": "Verkehrsstörungen (JSON)",
+        "fr": "perturbations (JSON)",
+        "it": "segnalazioni (JSON)",
+        "sv": "trafikhändelser (JSON)",
+        "no": "trafikkhendelser (JSON)",
+        "es": "incidencias (JSON)",
+        "da": "trafikhændelser (JSON)",
+        "ru": "происшествия (JSON)",
+        "pl": "utrudnienia (JSON)",
+        "ko": "돌발 상황 (JSON)",
+        "ar": "الوقائع المرورية (JSON)"
       }
     },
     {
       "name": "incidents_truncated",
       "type": "boolean",
       "title": {
-        "en": "incidents truncated"
+        "en": "incidents truncated",
+        "nl": "incidentenlijst ingekort",
+        "de": "Störungsliste gekürzt",
+        "fr": "liste des perturbations tronquée",
+        "it": "elenco segnalazioni abbreviato",
+        "sv": "händelselistan avkortad",
+        "no": "hendelseslisten avkortet",
+        "es": "lista de incidencias truncada",
+        "da": "hændelsesliste afkortet",
+        "ru": "список происшествий сокращён",
+        "pl": "skrócona lista utrudnień",
+        "ko": "돌발 상황 목록 잘림",
+        "ar": "قائمة الوقائع مختصرة"
       }
     },
     {
       "name": "data_age_seconds",
       "type": "number",
       "title": {
-        "en": "data age seconds"
+        "en": "data age seconds",
+        "nl": "ouderdom gegevens (seconden)",
+        "de": "Datenalter (Sekunden)",
+        "fr": "âge des données (secondes)",
+        "it": "età dei dati (secondi)",
+        "sv": "dataålder (sekunder)",
+        "no": "dataalder (sekunder)",
+        "es": "antigüedad de los datos (segundos)",
+        "da": "dataalder (sekunder)",
+        "ru": "возраст данных (секунды)",
+        "pl": "wiek danych (sekundy)",
+        "ko": "데이터 경과 시간(초)",
+        "ar": "عمر البيانات (ثوانٍ)"
       }
     },
     {
       "name": "data_status",
       "type": "string",
       "title": {
-        "en": "data status"
+        "en": "data status",
+        "nl": "Gegevensstatus",
+        "de": "Datenstatus",
+        "fr": "État des données",
+        "it": "Stato dei dati",
+        "sv": "Datastatus",
+        "no": "Datastatus",
+        "es": "Estado de los datos",
+        "da": "Datastatus",
+        "ru": "Состояние данных",
+        "pl": "Stan danych",
+        "ko": "데이터 상태",
+        "ar": "حالة البيانات"
       }
     },
     {
       "name": "unknown_severity_count",
       "type": "number",
       "title": {
-        "en": "unknown severity count"
+        "en": "unknown severity count",
+        "nl": "aantal met onbekende ernst",
+        "de": "Anzahl mit unbekanntem Schweregrad",
+        "fr": "nombre de gravités inconnues",
+        "it": "numero con gravità sconosciuta",
+        "sv": "antal med okänd allvarlighetsgrad",
+        "no": "antall med ukjent alvorlighetsgrad",
+        "es": "cantidad con gravedad desconocida",
+        "da": "antal med ukendt alvorlighed",
+        "ru": "число с неизвестной серьёзностью",
+        "pl": "liczba o nieznanej dotkliwości",
+        "ko": "심각도 미상 건수",
+        "ar": "عدد الوقائع المجهولة الخطورة"
       }
     },
     {
       "name": "unknown_category_count",
       "type": "number",
       "title": {
-        "en": "unknown category count"
+        "en": "unknown category count",
+        "nl": "aantal met onbekende categorie",
+        "de": "Anzahl mit unbekannter Kategorie",
+        "fr": "nombre de catégories inconnues",
+        "it": "numero con categoria sconosciuta",
+        "sv": "antal med okänd kategori",
+        "no": "antall med ukjent kategori",
+        "es": "cantidad con categoría desconocida",
+        "da": "antal med ukendt kategori",
+        "ru": "число с неизвестной категорией",
+        "pl": "liczba o nieznanej kategorii",
+        "ko": "유형 미상 건수",
+        "ar": "عدد الوقائع المجهولة الفئة"
       }
     },
     {
       "name": "classification_complete",
       "type": "boolean",
       "title": {
-        "en": "classification complete"
+        "en": "classification complete",
+        "nl": "classificatie volledig",
+        "de": "Klassifizierung vollständig",
+        "fr": "classification complète",
+        "it": "classificazione completa",
+        "sv": "klassificering fullständig",
+        "no": "klassifisering fullført",
+        "es": "clasificación completa",
+        "da": "klassificering fuldført",
+        "ru": "классификация полная",
+        "pl": "klasyfikacja kompletna",
+        "ko": "분류 완료",
+        "ar": "اكتمل التصنيف"
       }
     },
     {
       "name": "observed_at",
       "type": "string",
       "title": {
-        "en": "observed at"
+        "en": "observed at",
+        "nl": "waargenomen op",
+        "de": "Beobachtungszeitpunkt",
+        "fr": "heure du relevé",
+        "it": "ora del rilevamento",
+        "sv": "observationstid",
+        "no": "observasjonstid",
+        "es": "hora de observación",
+        "da": "observationstidspunkt",
+        "ru": "время наблюдения",
+        "pl": "czas obserwacji",
+        "ko": "관측 시각",
+        "ar": "وقت الرصد"
       }
     },
     {
       "name": "details_status",
       "type": "string",
       "title": {
-        "en": "details status"
+        "en": "details status",
+        "nl": "status van details",
+        "de": "Detailstatus",
+        "fr": "état des détails",
+        "it": "stato dei dettagli",
+        "sv": "detaljstatus",
+        "no": "detaljstatus",
+        "es": "estado de los detalles",
+        "da": "detaljestatus",
+        "ru": "состояние подробных данных",
+        "pl": "stan szczegółów",
+        "ko": "상세 정보 상태",
+        "ar": "حالة التفاصيل"
       }
     }
   ],
   "hint": {
-    "en": "Uses fresh route data or refreshes it once when stale. Partial optional metadata is reported in data_status and classification_complete."
+    "en": "Uses fresh route data or refreshes it once when stale. Partial optional metadata is reported in data_status and classification_complete.",
+    "nl": "Gebruikt actuele routegegevens of vernieuwt verouderde gegevens eenmaal. data_status en classification_complete geven onvolledige aanvullende gegevens aan.",
+    "de": "Verwendet aktuelle Routendaten und aktualisiert veraltete Daten einmal. data_status und classification_complete zeigen unvollständige Zusatzdaten an.",
+    "fr": "Utilise les données récentes ou les actualise une fois si elles sont périmées. data_status et classification_complete signalent les métadonnées facultatives incomplètes.",
+    "it": "Usa i dati aggiornati o li aggiorna una volta se obsoleti. data_status e classification_complete segnalano metadati facoltativi incompleti.",
+    "sv": "Använder aktuella ruttdata eller uppdaterar inaktuella data en gång. data_status och classification_complete visar om tilläggsdata är ofullständiga.",
+    "no": "Bruker aktuelle rutedata eller oppdaterer gamle data én gang. data_status og classification_complete viser om tilleggsdata er ufullstendige.",
+    "es": "Usa datos recientes o los actualiza una vez si han caducado. data_status y classification_complete indican si faltan metadatos opcionales.",
+    "da": "Bruger aktuelle rutedata eller opdaterer forældede data én gang. data_status og classification_complete viser, om supplerende data er ufuldstændige.",
+    "ru": "Использует актуальные данные или обновляет устаревшие один раз. Поля data_status и classification_complete указывают на неполные дополнительные данные.",
+    "pl": "Używa aktualnych danych trasy lub raz odświeża nieaktualne. Pola data_status i classification_complete wskazują niepełne dane opcjonalne.",
+    "ko": "최신 경로 데이터를 사용하며 오래된 경우 한 번 갱신합니다. 선택적 메타데이터의 누락 여부는 data_status 및 classification_complete에 표시됩니다.",
+    "ar": "تُستخدم البيانات الحديثة أو تُحدّث مرة واحدة إذا تقادمت. يشير الحقلان data_status وclassification_complete إلى نقص البيانات الوصفية الاختيارية."
   }
 }

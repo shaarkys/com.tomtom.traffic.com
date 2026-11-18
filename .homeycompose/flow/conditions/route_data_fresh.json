@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "Route data is fresh"
+    "en": "Route data is fresh",
+    "nl": "De routegegevens zijn actueel",
+    "de": "Die Routendaten sind aktuell",
+    "fr": "Les données de l’itinéraire sont récentes",
+    "it": "I dati del percorso sono aggiornati",
+    "sv": "Ruttdata är aktuella",
+    "no": "Rutedata er oppdaterte",
+    "es": "Los datos de la ruta están actualizados",
+    "da": "Rutedata er aktuelle",
+    "ru": "Данные маршрута актуальны",
+    "pl": "Dane trasy są aktualne",
+    "ko": "경로 데이터가 최신임",
+    "ar": "بيانات المسار حديثة"
   },
   "args": [
     {
@@ -12,25 +24,73 @@
       "name": "service",
       "type": "dropdown",
       "title": {
-        "en": "service"
+        "en": "service",
+        "nl": "dienst",
+        "de": "Dienst",
+        "fr": "service",
+        "it": "servizio",
+        "sv": "tjänst",
+        "no": "tjeneste",
+        "es": "servicio",
+        "da": "tjeneste",
+        "ru": "сервис",
+        "pl": "usługa",
+        "ko": "서비스",
+        "ar": "الخدمة"
       },
       "values": [
         {
           "id": "routing",
           "title": {
-            "en": "routing"
+            "en": "routing",
+            "nl": "routeberekening",
+            "de": "Routenberechnung",
+            "fr": "calcul d’itinéraire",
+            "it": "calcolo del percorso",
+            "sv": "ruttberäkning",
+            "no": "ruteberegning",
+            "es": "cálculo de rutas",
+            "da": "ruteberegning",
+            "ru": "расчёт маршрута",
+            "pl": "wyznaczanie trasy",
+            "ko": "경로 계산",
+            "ar": "حساب المسار"
           }
         },
         {
           "id": "incidents",
           "title": {
-            "en": "incidents"
+            "en": "incidents",
+            "nl": "incidenten",
+            "de": "Verkehrsstörungen",
+            "fr": "perturbations",
+            "it": "segnalazioni",
+            "sv": "trafikhändelser",
+            "no": "trafikkhendelser",
+            "es": "incidencias",
+            "da": "trafikhændelser",
+            "ru": "происшествия",
+            "pl": "utrudnienia",
+            "ko": "돌발 상황",
+            "ar": "الوقائع المرورية"
           }
         },
         {
           "id": "details",
           "title": {
-            "en": "details"
+            "en": "details",
+            "nl": "details",
+            "de": "Details",
+            "fr": "détails",
+            "it": "dettagli",
+            "sv": "detaljer",
+            "no": "detaljer",
+            "es": "detalles",
+            "da": "detaljer",
+            "ru": "подробности",
+            "pl": "szczegóły",
+            "ko": "상세 정보",
+            "ar": "التفاصيل"
           }
         }
       ]
@@ -39,12 +99,36 @@
       "name": "max_age_minutes",
       "type": "number",
       "title": {
-        "en": "max age minutes"
+        "en": "max age minutes",
+        "nl": "maximale ouderdom (minuten)",
+        "de": "Höchstalter (Minuten)",
+        "fr": "âge maximal (minutes)",
+        "it": "età massima (minuti)",
+        "sv": "högsta ålder (minuter)",
+        "no": "maksimal alder (minutter)",
+        "es": "antigüedad máxima (minutos)",
+        "da": "maksimal alder (minutter)",
+        "ru": "максимальный возраст (минуты)",
+        "pl": "maksymalny wiek (minuty)",
+        "ko": "최대 경과 시간(분)",
+        "ar": "أقصى عمر (دقائق)"
       },
       "min": 0
     }
   ],
   "titleFormatted": {
-    "en": "[[service]] data is fresher than [[max_age_minutes]] minutes"
+    "en": "[[service]] data is fresher than [[max_age_minutes]] minutes",
+    "nl": "Gegevens van [[service]] zijn jonger dan [[max_age_minutes]] minuten",
+    "de": "Daten von [[service]] sind jünger als [[max_age_minutes]] Minuten",
+    "fr": "Les données de [[service]] datent de moins de [[max_age_minutes]] minutes",
+    "it": "I dati di [[service]] risalgono a meno di [[max_age_minutes]] minuti fa",
+    "sv": "Data för [[service]] är nyare än [[max_age_minutes]] minuter",
+    "no": "Data for [[service]] er nyere enn [[max_age_minutes]] minutter",
+    "es": "Los datos de [[service]] tienen menos de [[max_age_minutes]] minutos",
+    "da": "Data for [[service]] er nyere end [[max_age_minutes]] minutter",
+    "ru": "Возраст данных сервиса [[service]] меньше [[max_age_minutes]] мин",
+    "pl": "Dane usługi [[service]] mają mniej niż [[max_age_minutes]] min",
+    "ko": "[[service]] 데이터의 경과 시간이 [[max_age_minutes]]분 미만임",
+    "ar": "عمر بيانات [[service]] أقل من [[max_age_minutes]] دقيقة"
   }
 }

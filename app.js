@@ -1,6 +1,7 @@
 'use strict';
 
 const Homey = require('homey');
+const { language } = require('./lib/language');
 const { RequestManager, CAPS } = require('./lib/request-manager');
 const TomTomClient = require('./lib/tomtom-client');
 const { Locations } = require('./lib/locations');
@@ -42,7 +43,8 @@ module.exports = class TrafficApp extends Homey.App {
   }
 
   language() {
-    return this.homey.settings.get('summary_language') === 'cs' ? 'cs' : 'en';
+    const preference = this.homey.settings.get('summary_language');
+    return language(['cs', 'en'].includes(preference) ? preference : this.homey.i18n.getLanguage());
   }
 
   scheduleTick() {

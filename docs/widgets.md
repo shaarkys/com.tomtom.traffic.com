@@ -7,7 +7,7 @@ In the Homey dashboard editor, add **Route overview** or **Route status** from T
 | Route overview | Map, travel time, distance, traffic delay, arrival, incident count and up to three incident descriptions |
 | Route status | Compact travel time, distance, traffic delay, arrival and incident count |
 
-Travel times below 60 minutes are displayed in minutes; longer journeys use hours and minutes. Values are rounded down to whole minutes, with positive values below one minute shown as `<1 min`. Distance is shown in kilometres. English and Czech follow the app's summary language setting.
+Travel times below 60 minutes are displayed in minutes; longer journeys use hours and minutes. Values are rounded down to whole minutes, with positive values below one minute shown as `<1 min`. Distance is shown in kilometres. Widgets use the Homey language by default and respect an explicit English or Czech selection in app settings.
 
 **Traffic delay** is the delay reported by TomTom. **Without reported delay** subtracts that delay from the journey duration. This is not a learned commute average or a historical comparison. Arrival is TomTom's estimate from the displayed observation and is hidden when that observation becomes stale.
 

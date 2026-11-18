@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "A route incident changed"
+    "en": "A route incident changed",
+    "nl": "Een incident op de route is gewijzigd",
+    "de": "Eine Störung auf der Route hat sich geändert",
+    "fr": "Une perturbation a changé sur l’itinéraire",
+    "it": "È cambiata una segnalazione sul percorso",
+    "sv": "En trafikhändelse på rutten ändrades",
+    "no": "En hendelse på ruten ble endret",
+    "es": "Ha cambiado una incidencia en la ruta",
+    "da": "En hændelse på ruten har ændret sig",
+    "ru": "Изменилось происшествие на маршруте",
+    "pl": "Zmieniło się utrudnienie na trasie",
+    "ko": "경로의 돌발 상황이 변경됨",
+    "ar": "تغيّرت واقعة على المسار"
   },
   "args": [
     {
@@ -12,37 +24,109 @@
       "name": "event",
       "type": "dropdown",
       "title": {
-        "en": "event"
+        "en": "event",
+        "nl": "gebeurtenis",
+        "de": "Ereignis",
+        "fr": "événement",
+        "it": "evento",
+        "sv": "händelse",
+        "no": "hendelse",
+        "es": "evento",
+        "da": "hændelse",
+        "ru": "событие",
+        "pl": "zdarzenie",
+        "ko": "이벤트",
+        "ar": "الحدث"
       },
       "values": [
         {
           "id": "new",
           "title": {
-            "en": "new"
+            "en": "new",
+            "nl": "nieuw",
+            "de": "neu",
+            "fr": "nouveau",
+            "it": "nuovo",
+            "sv": "ny",
+            "no": "ny",
+            "es": "nuevo",
+            "da": "ny",
+            "ru": "новое",
+            "pl": "nowe",
+            "ko": "신규",
+            "ar": "جديد"
           }
         },
         {
           "id": "became_relevant",
           "title": {
-            "en": "became relevant"
+            "en": "became relevant",
+            "nl": "relevant geworden",
+            "de": "relevant geworden",
+            "fr": "devenu pertinent",
+            "it": "diventato rilevante",
+            "sv": "blev relevant",
+            "no": "ble relevant",
+            "es": "pasó a ser relevante",
+            "da": "blev relevant",
+            "ru": "стало актуальным",
+            "pl": "stało się istotne",
+            "ko": "경로에 영향을 주기 시작함",
+            "ar": "أصبح مؤثرًا في المسار"
           }
         },
         {
           "id": "severity_increased",
           "title": {
-            "en": "severity increased"
+            "en": "severity increased",
+            "nl": "ernst toegenomen",
+            "de": "Schweregrad gestiegen",
+            "fr": "gravité accrue",
+            "it": "gravità aumentata",
+            "sv": "ökad allvarlighetsgrad",
+            "no": "økt alvorlighetsgrad",
+            "es": "aumentó la gravedad",
+            "da": "øget alvorlighed",
+            "ru": "серьёзность возросла",
+            "pl": "wzrosła dotkliwość",
+            "ko": "심각도 증가",
+            "ar": "ازدادت الخطورة"
           }
         },
         {
           "id": "no_longer_relevant",
           "title": {
-            "en": "no longer relevant"
+            "en": "no longer relevant",
+            "nl": "niet meer relevant",
+            "de": "nicht mehr relevant",
+            "fr": "n’est plus pertinent",
+            "it": "non più rilevante",
+            "sv": "inte längre relevant",
+            "no": "ikke lenger relevant",
+            "es": "ya no es relevante",
+            "da": "ikke længere relevant",
+            "ru": "больше не актуально",
+            "pl": "przestało być istotne",
+            "ko": "더 이상 경로에 영향을 주지 않음",
+            "ar": "لم يعد مؤثرًا في المسار"
           }
         },
         {
           "id": "no_longer_observed",
           "title": {
-            "en": "no longer observed"
+            "en": "no longer observed",
+            "nl": "niet meer waargenomen",
+            "de": "nicht mehr beobachtet",
+            "fr": "n’est plus observé",
+            "it": "non più rilevato",
+            "sv": "observeras inte längre",
+            "no": "observeres ikke lenger",
+            "es": "ya no se observa",
+            "da": "observeres ikke længere",
+            "ru": "больше не наблюдается",
+            "pl": "nie jest już obserwowane",
+            "ko": "더 이상 감지되지 않음",
+            "ar": "لم يعد مرصودًا"
           }
         }
       ]
@@ -51,73 +135,217 @@
       "name": "category",
       "type": "dropdown",
       "title": {
-        "en": "category"
+        "en": "category",
+        "nl": "categorie",
+        "de": "Kategorie",
+        "fr": "catégorie",
+        "it": "categoria",
+        "sv": "kategori",
+        "no": "kategori",
+        "es": "categoría",
+        "da": "kategori",
+        "ru": "категория",
+        "pl": "kategoria",
+        "ko": "유형",
+        "ar": "الفئة"
       },
       "values": [
         {
           "id": "all",
           "title": {
-            "en": "all"
+            "en": "all",
+            "nl": "alle",
+            "de": "alle",
+            "fr": "toutes",
+            "it": "tutte",
+            "sv": "alla",
+            "no": "alle",
+            "es": "todas",
+            "da": "alle",
+            "ru": "все",
+            "pl": "wszystkie",
+            "ko": "전체",
+            "ar": "الكل"
           }
         },
         {
           "id": "accident",
           "title": {
-            "en": "accident"
+            "en": "accident",
+            "nl": "ongeval",
+            "de": "Unfall",
+            "fr": "accident",
+            "it": "incidente",
+            "sv": "olycka",
+            "no": "ulykke",
+            "es": "accidente",
+            "da": "ulykke",
+            "ru": "ДТП",
+            "pl": "wypadek",
+            "ko": "사고",
+            "ar": "حادث"
           }
         },
         {
           "id": "congestion",
           "title": {
-            "en": "congestion"
+            "en": "congestion",
+            "nl": "file",
+            "de": "Stau",
+            "fr": "embouteillage",
+            "it": "ingorgo",
+            "sv": "kö",
+            "no": "kø",
+            "es": "atasco",
+            "da": "kø",
+            "ru": "пробка",
+            "pl": "korek",
+            "ko": "정체",
+            "ar": "ازدحام"
           }
         },
         {
           "id": "road_closure",
           "title": {
-            "en": "road closure"
+            "en": "road closure",
+            "nl": "wegafsluiting",
+            "de": "Straßensperrung",
+            "fr": "route fermée",
+            "it": "strada chiusa",
+            "sv": "avstängd väg",
+            "no": "stengt vei",
+            "es": "carretera cerrada",
+            "da": "lukket vej",
+            "ru": "перекрытие дороги",
+            "pl": "zamknięcie drogi",
+            "ko": "도로 통제",
+            "ar": "إغلاق طريق"
           }
         },
         {
           "id": "lane_closure",
           "title": {
-            "en": "lane closure"
+            "en": "lane closure",
+            "nl": "afgesloten rijstrook",
+            "de": "Fahrstreifensperrung",
+            "fr": "voie fermée",
+            "it": "corsia chiusa",
+            "sv": "avstängt körfält",
+            "no": "stengt kjørefelt",
+            "es": "carril cerrado",
+            "da": "lukket vognbane",
+            "ru": "перекрытие полосы",
+            "pl": "zamknięcie pasa",
+            "ko": "차로 통제",
+            "ar": "إغلاق مسار مروري"
           }
         },
         {
           "id": "roadworks",
           "title": {
-            "en": "roadworks"
+            "en": "roadworks",
+            "nl": "wegwerkzaamheden",
+            "de": "Baustelle",
+            "fr": "travaux",
+            "it": "lavori stradali",
+            "sv": "vägarbete",
+            "no": "veiarbeid",
+            "es": "obras",
+            "da": "vejarbejde",
+            "ru": "дорожные работы",
+            "pl": "roboty drogowe",
+            "ko": "도로 공사",
+            "ar": "أعمال طرق"
           }
         },
         {
           "id": "breakdown",
           "title": {
-            "en": "breakdown"
+            "en": "breakdown",
+            "nl": "pechgeval",
+            "de": "Panne",
+            "fr": "panne",
+            "it": "veicolo in panne",
+            "sv": "fordonshaveri",
+            "no": "motorstopp",
+            "es": "avería",
+            "da": "motorstop",
+            "ru": "поломка автомобиля",
+            "pl": "awaria pojazdu",
+            "ko": "차량 고장",
+            "ar": "تعطل مركبة"
           }
         },
         {
           "id": "dangerous_conditions",
           "title": {
-            "en": "dangerous conditions"
+            "en": "dangerous conditions",
+            "nl": "gevaarlijke omstandigheden",
+            "de": "Gefahrenstelle",
+            "fr": "conditions dangereuses",
+            "it": "condizioni pericolose",
+            "sv": "farliga förhållanden",
+            "no": "farlige forhold",
+            "es": "condiciones peligrosas",
+            "da": "farlige forhold",
+            "ru": "опасные условия",
+            "pl": "niebezpieczne warunki",
+            "ko": "위험한 도로 상황",
+            "ar": "ظروف خطرة"
           }
         },
         {
           "id": "flooding",
           "title": {
-            "en": "flooding"
+            "en": "flooding",
+            "nl": "wateroverlast",
+            "de": "Überschwemmung",
+            "fr": "inondation",
+            "it": "allagamento",
+            "sv": "översvämning",
+            "no": "oversvømmelse",
+            "es": "inundación",
+            "da": "oversvømmelse",
+            "ru": "затопление",
+            "pl": "zalanie",
+            "ko": "침수",
+            "ar": "فيضانات"
           }
         },
         {
           "id": "weather",
           "title": {
-            "en": "weather"
+            "en": "weather",
+            "nl": "weer",
+            "de": "Wetter",
+            "fr": "météo",
+            "it": "meteo",
+            "sv": "väder",
+            "no": "vær",
+            "es": "tiempo",
+            "da": "vejr",
+            "ru": "погодные условия",
+            "pl": "pogoda",
+            "ko": "기상 상황",
+            "ar": "الطقس"
           }
         },
         {
           "id": "unknown",
           "title": {
-            "en": "unknown"
+            "en": "unknown",
+            "nl": "onbekend",
+            "de": "unbekannt",
+            "fr": "inconnu",
+            "it": "sconosciuto",
+            "sv": "okänd",
+            "no": "ukjent",
+            "es": "desconocido",
+            "da": "ukendt",
+            "ru": "неизвестно",
+            "pl": "nieznane",
+            "ko": "알 수 없음",
+            "ar": "غير معروف"
           }
         }
       ]
@@ -128,60 +356,168 @@
       "name": "incident_id",
       "type": "string",
       "title": {
-        "en": "incident id"
+        "en": "incident id",
+        "nl": "incident-ID",
+        "de": "Störungs-ID",
+        "fr": "identifiant de la perturbation",
+        "it": "ID segnalazione",
+        "sv": "händelse-ID",
+        "no": "hendelses-ID",
+        "es": "ID de incidencia",
+        "da": "hændelses-id",
+        "ru": "идентификатор происшествия",
+        "pl": "identyfikator utrudnienia",
+        "ko": "돌발 상황 ID",
+        "ar": "معرّف الواقعة"
       }
     },
     {
       "name": "incident_type",
       "type": "string",
       "title": {
-        "en": "incident type"
+        "en": "incident type",
+        "nl": "soort incident",
+        "de": "Art der Störung",
+        "fr": "type de perturbation",
+        "it": "tipo di segnalazione",
+        "sv": "händelsetyp",
+        "no": "hendelsestype",
+        "es": "tipo de incidencia",
+        "da": "hændelsestype",
+        "ru": "тип происшествия",
+        "pl": "typ utrudnienia",
+        "ko": "돌발 상황 유형",
+        "ar": "نوع الواقعة"
       }
     },
     {
       "name": "incident_severity",
       "type": "string",
       "title": {
-        "en": "incident severity"
+        "en": "incident severity",
+        "nl": "ernst van het incident",
+        "de": "Schweregrad der Störung",
+        "fr": "gravité de la perturbation",
+        "it": "gravità della segnalazione",
+        "sv": "händelsens allvarlighetsgrad",
+        "no": "hendelsens alvorlighetsgrad",
+        "es": "gravedad de la incidencia",
+        "da": "hændelsens alvorlighed",
+        "ru": "серьёзность происшествия",
+        "pl": "dotkliwość utrudnienia",
+        "ko": "돌발 상황 심각도",
+        "ar": "خطورة الواقعة"
       }
     },
     {
       "name": "incident_relevance",
       "type": "string",
       "title": {
-        "en": "incident relevance"
+        "en": "incident relevance",
+        "nl": "relevantie van het incident",
+        "de": "Relevanz der Störung",
+        "fr": "pertinence de la perturbation",
+        "it": "rilevanza della segnalazione",
+        "sv": "händelsens relevans",
+        "no": "hendelsens relevans",
+        "es": "relevancia de la incidencia",
+        "da": "hændelsens relevans",
+        "ru": "актуальность происшествия",
+        "pl": "znaczenie utrudnienia",
+        "ko": "돌발 상황 관련성",
+        "ar": "صلة الواقعة بالمسار"
       }
     },
     {
       "name": "incident_event",
       "type": "string",
       "title": {
-        "en": "incident event"
+        "en": "incident event",
+        "nl": "incidentgebeurtenis",
+        "de": "Störungsereignis",
+        "fr": "événement lié à la perturbation",
+        "it": "evento della segnalazione",
+        "sv": "händelseändring",
+        "no": "hendelsesendring",
+        "es": "evento de incidencia",
+        "da": "ændring i hændelsen",
+        "ru": "событие происшествия",
+        "pl": "zdarzenie dotyczące utrudnienia",
+        "ko": "돌발 상황 이벤트",
+        "ar": "تغيّر حالة الواقعة"
       }
     },
     {
       "name": "incident_summary",
       "type": "string",
       "title": {
-        "en": "incident summary"
+        "en": "incident summary",
+        "nl": "incidentoverzicht",
+        "de": "Störungsübersicht",
+        "fr": "résumé des perturbations",
+        "it": "riepilogo delle segnalazioni",
+        "sv": "händelsesammanfattning",
+        "no": "hendelsessammendrag",
+        "es": "resumen de incidencias",
+        "da": "hændelsesoversigt",
+        "ru": "сводка происшествий",
+        "pl": "podsumowanie utrudnień",
+        "ko": "돌발 상황 요약",
+        "ar": "ملخص الوقائع"
       }
     },
     {
       "name": "route_name",
       "type": "string",
       "title": {
-        "en": "route name"
+        "en": "route name",
+        "nl": "routenaam",
+        "de": "Routenname",
+        "fr": "nom de l’itinéraire",
+        "it": "nome del percorso",
+        "sv": "ruttnamn",
+        "no": "rutenavn",
+        "es": "nombre de la ruta",
+        "da": "rutenavn",
+        "ru": "название маршрута",
+        "pl": "nazwa trasy",
+        "ko": "경로 이름",
+        "ar": "اسم المسار"
       }
     },
     {
       "name": "observed_at",
       "type": "string",
       "title": {
-        "en": "observed at"
+        "en": "observed at",
+        "nl": "waargenomen op",
+        "de": "Beobachtungszeitpunkt",
+        "fr": "heure du relevé",
+        "it": "ora del rilevamento",
+        "sv": "observationstid",
+        "no": "observasjonstid",
+        "es": "hora de observación",
+        "da": "observationstidspunkt",
+        "ru": "время наблюдения",
+        "pl": "czas obserwacji",
+        "ko": "관측 시각",
+        "ar": "وقت الرصد"
       }
     }
   ],
   "titleFormatted": {
-    "en": "Incident [[event]] in category [[category]]"
+    "en": "Incident [[event]] in category [[category]]",
+    "nl": "Incident [[event]] in categorie [[category]]",
+    "de": "Störung [[event]] in Kategorie [[category]]",
+    "fr": "Perturbation [[event]], catégorie [[category]]",
+    "it": "Segnalazione [[event]] nella categoria [[category]]",
+    "sv": "Händelse [[event]] i kategorin [[category]]",
+    "no": "Hendelse [[event]] i kategorien [[category]]",
+    "es": "Incidencia [[event]] en la categoría [[category]]",
+    "da": "Hændelse [[event]] i kategorien [[category]]",
+    "ru": "Происшествие [[event]] в категории [[category]]",
+    "pl": "Zdarzenie [[event]] w kategorii [[category]]",
+    "ko": "[[category]] 유형의 돌발 상황 [[event]]",
+    "ar": "واقعة [[event]] ضمن فئة [[category]]"
   }
 }

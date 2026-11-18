@@ -8,6 +8,10 @@ const vm = require('node:vm');
 const { createRequire } = require('node:module');
 const { RequestManager, CAPS } = require('../lib/request-manager');
 
+const english = require('../locales/en.json');
+
+const translate = (key, tokens = {}) => key.split('.').reduce((value, part) => value[part], english)
+  .replace(/__(\w+)__/g, (_, token) => tokens[token]);
 const root = path.resolve(__dirname, '..');
 const json = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const settings = (initial = {}) => ({
@@ -37,8 +41,11 @@ function deviceHarness(requests) {
   const values = {};
   const listeners = {};
   const writes = [];
+  const store = new Map();
   Object.assign(device, {
-    homey: { app: { requests, usageDevices: new Set() } },
+    homey: { __: translate, app: { requests, usageDevices: new Set() } },
+    getStoreValue: (key) => store.get(key),
+    setStoreValue: async (key, value) => store.set(key, value),
     hasCapability: () => true,
     addCapability: async () => {},
     setCapabilityOptions: async () => {},
@@ -108,6 +115,7 @@ test('usage includes retries and rejects malformed accounting or budgets', async
 test('account pairing has stable identity and counter capabilities expose Insights', async () => {
   const Driver = homeyClass('drivers/tomtom/driver.js');
   const driver = new Driver();
+  driver.homey = { __: translate };
   assert.deepEqual(await driver.onPairListDevices(), await driver.onPairListDevices());
   const manifest = json('drivers/tomtom/driver.compose.json');
   assert.equal(manifest.capabilities.length, 14);
@@ -148,7 +156,7 @@ test('invalid account ledger clears numbers instead of reporting full quota, the
   await assert.rejects(device.refresh(), /BUDGET_LEDGER_INVALID/);
   assert.equal(values['measure_api_remaining.total'], null);
   assert.equal(values['measure_api_calls.routing'], null);
-  assert.equal(device.warning, 'BUDGET_LEDGER_INVALID');
+  assert.match(device.warning, /BUDGET_LEDGER_INVALID/);
   device.homey.app.requests = new RequestManager({ settings: settings() });
   await device.refresh();
   assert.equal(values['measure_api_calls.total'], 0);
@@ -227,4 +235,38 @@ test('existing account devices gain map counters once without resetting the ledg
   assert.equal(additions, 2);
   assert.equal(values['measure_api_calls.maps'], 1);
   assert.equal(values['measure_api_remaining.maps'], CAPS.maps - 1);
+});
+
+test('an existing map counter retries a failed title update on restart without interrupting accounting', async () => {
+  const requests = new RequestManager({ settings: settings() });
+  const { device, values } = deviceHarness(requests);
+  const titles = [];
+  device.setCapabilityOptions = async (id, options) => {
+    titles.push(options.title.ar);
+    if (titles.length === 1) throw new Error('Temporarily unavailable');
+  };
+  await device.onInit();
+  assert.equal(values['measure_api_calls.maps'], 0);
+  assert.equal(device.getStoreValue('localized_map_counter_titles'), undefined);
+  await device.onUninit();
+  await device.onInit();
+  assert.equal(device.getStoreValue('localized_map_counter_titles'), true);
+  await device.onUninit();
+  await device.onInit();
+  assert.equal(titles.length, 4);
+  assert.ok(titles.every(Boolean));
+});
+
+test('summary language follows Homey unless an existing override was selected', () => {
+  const App = homeyClass('app.js');
+  const app = new App();
+  const store = settings();
+  app.homey = { settings: store, i18n: { getLanguage: () => 'ar' } };
+  assert.equal(app.language(), 'ar');
+  for (const explicit of ['cs', 'en']) {
+    store.set('summary_language', explicit);
+    assert.equal(app.language(), explicit);
+  }
+  store.set('summary_language', 'auto');
+  assert.equal(app.language(), 'ar');
 });

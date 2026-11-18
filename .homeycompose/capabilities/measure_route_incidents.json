@@ -1,7 +1,19 @@
 {
   "type": "number",
   "title": {
-    "en": "Reported route incidents"
+    "en": "Reported route incidents",
+    "nl": "Gemelde incidenten op de route",
+    "de": "Gemeldete Störungen auf der Route",
+    "fr": "Perturbations signalées sur l’itinéraire",
+    "it": "Segnalazioni sul percorso",
+    "sv": "Rapporterade händelser på rutten",
+    "no": "Meldte hendelser på ruten",
+    "es": "Incidencias notificadas en la ruta",
+    "da": "Meldte hændelser på ruten",
+    "ru": "Происшествия на маршруте",
+    "pl": "Zgłoszone utrudnienia na trasie",
+    "ko": "보고된 경로 돌발 상황",
+    "ar": "الوقائع المبلّغ عنها على المسار"
   },
   "getable": true,
   "setable": false,

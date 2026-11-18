@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "Route monitoring is enabled"
+    "en": "Route monitoring is enabled",
+    "nl": "Routebewaking is ingeschakeld",
+    "de": "Die Routenüberwachung ist aktiviert",
+    "fr": "Le suivi de l’itinéraire est activé",
+    "it": "Il monitoraggio del percorso è attivo",
+    "sv": "Ruttövervakning är aktiverad",
+    "no": "Ruteovervåking er aktivert",
+    "es": "La supervisión de la ruta está activada",
+    "da": "Ruteovervågning er aktiveret",
+    "ru": "Мониторинг маршрута включён",
+    "pl": "Monitorowanie trasy jest włączone",
+    "ko": "경로 모니터링이 켜져 있음",
+    "ar": "مراقبة المسار مفعّلة"
   },
   "args": [
     {

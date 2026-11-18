@@ -1,7 +1,19 @@
 {
   "type": "string",
   "title": {
-    "en": "Usage scope"
+    "en": "Usage scope",
+    "nl": "Bereik van de telling",
+    "de": "Umfang der Erfassung",
+    "fr": "Périmètre du suivi",
+    "it": "Ambito del conteggio",
+    "sv": "Vad som räknas",
+    "no": "Hva som telles",
+    "es": "Alcance del recuento",
+    "da": "Hvad der tælles",
+    "ru": "Область учёта",
+    "pl": "Zakres pomiaru",
+    "ko": "집계 범위",
+    "ar": "نطاق الاستخدام"
   },
   "getable": true,
   "setable": false,

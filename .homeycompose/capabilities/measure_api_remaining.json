@@ -1,13 +1,37 @@
 {
   "type": "number",
   "title": {
-    "en": "Remaining app budget"
+    "en": "Remaining app budget",
+    "nl": "Resterend appbudget",
+    "de": "Verbleibendes App-Kontingent",
+    "fr": "Quota restant de l’app",
+    "it": "Quota residua dell’app",
+    "sv": "Återstående appkvot",
+    "no": "Gjenværende appkvote",
+    "es": "Cuota restante de la app",
+    "da": "Resterende appkvote",
+    "ru": "Остаток лимита приложения",
+    "pl": "Pozostały limit aplikacji",
+    "ko": "남은 앱 할당량",
+    "ar": "حصة التطبيق المتبقية"
   },
   "getable": true,
   "setable": false,
   "uiComponent": "sensor",
   "units": {
-    "en": "calls"
+    "en": "calls",
+    "nl": "aanroepen",
+    "de": "Aufrufe",
+    "fr": "appels",
+    "it": "chiamate",
+    "sv": "anrop",
+    "no": "kall",
+    "es": "llamadas",
+    "da": "kald",
+    "ru": "запросы",
+    "pl": "wywołania",
+    "ko": "호출",
+    "ar": "طلبات"
   },
   "decimals": 0,
   "min": 0,

@@ -3,116 +3,42 @@
 
 'use strict';
 
-function duration(seconds) {
+function duration(seconds, locale = 'en-GB') {
   if (!Number.isFinite(seconds) || seconds < 0) return '—';
-  if (seconds === 0) return '0 min';
-  if (seconds < 60) return '<1 min';
+  const unit = (n, name) => {
+    if (locale === 'en-GB' || locale === 'en') return `${n} ${name === 'hour' ? 'h' : 'min'}`;
+    return new Intl.NumberFormat(locale, { style: 'unit', unit: name }).format(n);
+  };
+  if (seconds > 0 && seconds < 60) return `<${unit(1, 'minute')}`;
   const minutes = Math.floor(seconds / 60);
-  if (seconds < 3600) return `${minutes} min`;
+  if (minutes < 60) return unit(minutes, 'minute');
   const remainder = minutes % 60;
-  return `${Math.floor(minutes / 60)} h${remainder ? ` ${remainder} min` : ''}`;
+  return [unit(Math.floor(minutes / 60), 'hour'), remainder && unit(remainder, 'minute')].filter(Boolean).join(' ');
 }
-
-const WORDS = {
-  en: {
-    waiting: 'Waiting',
-    fresh: 'Current',
-    stale: 'Last known',
-    partial: 'Partial',
-    offline: 'Disconnected',
-    travel: 'Travel time',
-    distance: 'Distance',
-    delay: 'Traffic delay',
-    incidents: 'Incidents',
-    baseline: 'Without reported delay',
-    arrival: 'Arrival',
-    updated: 'Updated',
-    noObservation: 'No observation yet',
-    paused: 'Scheduled monitoring off',
-    refresh: 'Refresh route',
-    refreshing: 'Refreshing…',
-    waitingMap: 'Refresh the route to generate its map',
-    loadingMap: 'Updating route map…',
-    disabledMap: 'Route map disabled in device settings',
-    unavailableMap: 'Route map unavailable',
-    noIncidents: 'No reported incidents',
-    unknownIncidents: 'Incident information unavailable',
-    partialIncidents: 'Some incident details are unavailable',
-    select: 'Select a route in widget settings.',
-    removed: 'Route unavailable. Select a route in widget settings.',
-    connection: 'Cannot read route data. Retrying shortly.',
-    failed: 'Route refresh failed. Last-known data may be stale.',
-    quota: 'Request limit reached. Try again later.',
-    key: 'Check the TomTom API key in app settings.',
-    more: 'more reported',
-    unknownSeverity: 'Severity unknown',
-    categories: {
-      accident: 'Accident',
-      congestion: 'Congestion',
-      road_closure: 'Road closure',
-      lane_closure: 'Lane closure',
-      roadworks: 'Roadworks',
-      breakdown: 'Breakdown',
-      dangerous_conditions: 'Dangerous conditions',
-      flooding: 'Flooding',
-      weather: 'Weather',
-      unknown: 'Incident',
-    },
-    severity: { minor: 'Minor', moderate: 'Moderate', major: 'Major' },
-  },
-  cs: {
-    waiting: 'Čeká na data',
-    fresh: 'Aktuální',
-    stale: 'Poslední známé',
-    partial: 'Částečná data',
-    offline: 'Bez spojení',
-    travel: 'Doba cesty',
-    distance: 'Vzdálenost',
-    delay: 'Zdržení',
-    incidents: 'Události',
-    baseline: 'Bez hlášeného zdržení',
-    arrival: 'Příjezd',
-    updated: 'Aktualizováno',
-    noObservation: 'Zatím bez dat',
-    paused: 'Automatické sledování vypnuto',
-    refresh: 'Obnovit trasu',
-    refreshing: 'Obnovování…',
-    waitingMap: 'Obnovte trasu pro vytvoření mapy',
-    loadingMap: 'Aktualizace mapy…',
-    disabledMap: 'Mapa je vypnutá v nastavení zařízení',
-    unavailableMap: 'Mapa není dostupná',
-    noIncidents: 'Žádné hlášené události',
-    unknownIncidents: 'Informace o událostech nejsou dostupné',
-    partialIncidents: 'Některé podrobnosti událostí nejsou dostupné',
-    select: 'Vyberte trasu v nastavení widgetu.',
-    removed: 'Trasa není dostupná. Vyberte trasu v nastavení widgetu.',
-    connection: 'Data trasy nelze načíst. Zkusíme to znovu.',
-    failed: 'Obnovení selhalo. Poslední data nemusí být aktuální.',
-    quota: 'Byl dosažen limit požadavků. Zkuste to později.',
-    key: 'Zkontrolujte API klíč TomTom v nastavení aplikace.',
-    more: 'dalších hlášených',
-    unknownSeverity: 'Neznámá závažnost',
-    categories: {
-      accident: 'Nehoda',
-      congestion: 'Kolona',
-      road_closure: 'Uzavírka',
-      lane_closure: 'Uzavřený pruh',
-      roadworks: 'Práce na silnici',
-      breakdown: 'Porucha vozidla',
-      dangerous_conditions: 'Nebezpečné podmínky',
-      flooding: 'Záplavy',
-      weather: 'Počasí',
-      unknown: 'Událost',
-    },
-    severity: { minor: 'Malá', moderate: 'Střední', major: 'Velká' },
-  },
-};
 
 function startWidget(Homey) {
   const el = (id) => document.getElementById(id);
   const overview = document.body.dataset.layout === 'overview';
-  let words = WORDS.en;
-  let locale = 'en-GB';
+  let override;
+  let locale;
+  const t = (key) => (override ? key.split('.').reduce((value, part) => value?.[part], override) : Homey.__(`widget.${key}`));
+  function labels(language, dictionary) {
+    if (locale === language && Boolean(override) === Boolean(dictionary)) return;
+    locale = language;
+    override = dictionary;
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      node.textContent = t(node.dataset.i18n.slice(7));
+    });
+    el('map-panel').setAttribute('aria-label', t('map'));
+    el('map').alt = t('mapAlt');
+    document.querySelector('.journey').setAttribute('aria-label', t('travel'));
+    el('delay-label').title = t('delayHint');
+    el('arrival').textContent = `${t('arrival')}: —`;
+    el('baseline').textContent = `${t('baseline')}: —`;
+  }
+  labels(Homey.__('locale'), null);
   let timer;
   let busy = false;
   let stopped = false;
@@ -130,10 +56,10 @@ function startWidget(Homey) {
 
   function errorText(error) {
     const message = error?.message || String(error || '');
-    if (/ROUTE_DEVICE_NOT_FOUND/.test(message)) return words.removed;
-    if (/QUOTA|BUDGET|RATE/.test(message)) return words.quota;
-    if (/API_KEY|PRODUCT_ACCESS/.test(message)) return words.key;
-    return words.failed;
+    if (/ROUTE_DEVICE_NOT_FOUND/.test(message)) return t('removed');
+    if (/QUOTA|BUDGET|RATE/.test(message)) return t('quota');
+    if (/API_KEY|PRODUCT_ACCESS/.test(message)) return t('key');
+    return t('failed');
   }
 
   function setError(message) {
@@ -159,46 +85,45 @@ function startWidget(Homey) {
   }
 
   function render(data) {
-    words = data.language === 'cs' ? WORDS.cs : WORDS.en;
-    locale = data.language === 'cs' ? 'cs-CZ' : 'en-GB';
-    document.documentElement.lang = data.language === 'cs' ? 'cs' : 'en';
+    labels(data.words ? data.language : Homey.__('locale'), data.words);
     el('name').textContent = data.name;
     el('name').title = data.name;
-    el('endpoints').textContent = data.origin && data.destination ? `${data.origin} → ${data.destination}` : '';
+    el('endpoints').textContent = data.origin && data.destination ? `${data.origin} ${locale === 'ar' ? '←' : '→'} ${data.destination}` : '';
     el('endpoints').title = el('endpoints').textContent;
-    el('status').textContent = words[data.status] || words.waiting;
+    el('status').textContent = t(data.status);
     el('status').className = `badge ${data.status}`;
-    el('duration-label').textContent = words.travel;
-    el('duration').textContent = duration(data.travelSeconds);
-    el('baseline').textContent = `${words.baseline}: ${duration(data.withoutDelaySeconds)}`;
-    el('arrival').textContent = `${words.arrival}: ${clock(data.arrivalAt, data.timeZone)}`;
-    el('distance-label').textContent = words.distance;
-    el('delay-label').textContent = words.delay;
-    el('incidents-label').textContent = words.incidents;
-    el('distance').textContent = Number.isFinite(data.distanceMeters) ? `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(data.distanceMeters / 1000)} km` : '—';
-    el('delay').textContent = `${data.delaySeconds > 0 ? '+' : ''}${duration(data.delaySeconds)}`;
+    el('duration-label').textContent = t('travel');
+    el('duration').textContent = duration(data.travelSeconds, locale);
+    el('baseline').textContent = `${t('baseline')}: ${duration(data.withoutDelaySeconds, locale)}`;
+    el('arrival').textContent = `${t('arrival')}: ${clock(data.arrivalAt, data.timeZone)}`;
+    el('distance-label').textContent = t('distance');
+    el('delay-label').textContent = t('delay');
+    el('incidents-label').textContent = t('incidents');
+    const distanceFormat = new Intl.NumberFormat(locale, { style: 'unit', unit: 'kilometer', maximumFractionDigits: 2 });
+    el('distance').textContent = Number.isFinite(data.distanceMeters) ? distanceFormat.format(data.distanceMeters / 1000) : '—';
+    el('delay').textContent = `${data.delaySeconds > 0 ? '+' : ''}${duration(data.delaySeconds, locale)}`;
     el('delay').className = data.delaySeconds > 0 ? 'delayed' : '';
-    el('incident-count').textContent = data.incidentCount ?? '—';
-    let incidentNote = data.incidentCount === 0 ? words.noIncidents : '';
-    if (data.incidentDetailsPartial) incidentNote = words.partialIncidents;
-    if (data.incidentCount === null) incidentNote = words.unknownIncidents;
+    el('incident-count').textContent = data.incidentCount === null ? '—' : new Intl.NumberFormat(locale).format(data.incidentCount);
+    let incidentNote = data.incidentCount === 0 ? t('noIncidents') : '';
+    if (data.incidentDetailsPartial) incidentNote = t('partialIncidents');
+    if (data.incidentCount === null) incidentNote = t('unknownIncidents');
     el('incident-note').textContent = incidentNote;
     el('incidents').replaceChildren();
     for (const incident of data.incidents) {
       const li = document.createElement('li');
       const dot = document.createElement('span'); dot.className = 'dot'; dot.setAttribute('aria-hidden', 'true');
       const content = document.createElement('p');
-      content.textContent = incident.description || words.categories[incident.category] || words.categories.unknown;
-      const severity = document.createElement('small'); severity.textContent = words.severity[incident.severity] || words.unknownSeverity;
+      content.textContent = incident.description || t(`categories.${incident.category}`);
+      const severity = document.createElement('small'); severity.textContent = ['minor', 'moderate', 'major'].includes(incident.severity) ? t(`severity.${incident.severity}`) : t('unknownSeverity');
       content.append(severity); li.append(dot, content); el('incidents').append(li);
     }
     if (data.incidentCount > data.incidents.length) {
-      const li = document.createElement('li'); li.textContent = `+${data.incidentCount - data.incidents.length} ${words.more}`; el('incidents').append(li);
+      const li = document.createElement('li'); li.textContent = `+${data.incidentCount - data.incidents.length} ${t('more')}`; el('incidents').append(li);
     }
-    el('updated').textContent = data.observedAt ? `${words.updated} ${clock(data.observedAt, data.timeZone)}` : words.noObservation;
+    el('updated').textContent = data.observedAt ? `${t('updated')} ${clock(data.observedAt, data.timeZone)}` : t('noObservation');
     el('updated').title = data.observedAt ? new Date(data.observedAt).toLocaleString(locale, { timeZone: data.timeZone }) : '';
-    el('monitoring').textContent = data.monitoring ? '' : words.paused;
-    el('refresh').textContent = words.refresh;
+    el('monitoring').textContent = data.monitoring ? '' : t('paused');
+    el('refresh').textContent = t('refresh');
     lastMapState = data.map.state;
   }
 
@@ -206,23 +131,23 @@ function startWidget(Homey) {
     if (!overview) return;
     const { state } = data.map;
     if (state !== 'ready') {
-      clearMap({ disabled: words.disabledMap, loading: words.loadingMap, waiting: words.waitingMap }[state] || words.unavailableMap);
+      clearMap({ disabled: t('disabledMap'), loading: t('loadingMap'), waiting: t('waitingMap') }[state] || t('unavailableMap'));
       return;
     }
     if (imageRevision === data.map.revision) return;
-    clearMap(words.loadingMap);
+    clearMap(t('loadingMap'));
     try {
       const map = await Homey.api('GET', `/route/${encodeURIComponent(id)}/map?revision=${encodeURIComponent(data.map.revision)}`, {});
       if (stopped) return;
       if (!map.image?.startsWith('data:image/png;base64,') || map.revision !== data.map.revision) {
-        clearMap(words.unavailableMap); return;
+        clearMap(t('unavailableMap')); return;
       }
       imageRevision = map.revision;
       el('map').src = map.image;
       el('map').hidden = false;
       el('map-message').hidden = true;
     } catch {
-      clearMap(words.unavailableMap);
+      clearMap(t('unavailableMap'));
     }
   }
 
@@ -231,7 +156,7 @@ function startWidget(Homey) {
     if (!stopped && !document.hidden && id) {
       // Browser timer: cleared on pagehide and when the dashboard is hidden.
       timer = window.setTimeout(() => {
-        load(false).catch(() => setError(words.connection));
+        load(false).catch(() => setError(t('connection')));
       }, overview && lastMapState === 'loading' ? 3000 : 30000);
     }
   }
@@ -240,7 +165,7 @@ function startWidget(Homey) {
     if (busy || stopped || !id) return;
     clearTimeout(timer);
     busy = true; el('refresh').disabled = true;
-    if (refresh) el('refresh').textContent = words.refreshing;
+    if (refresh) el('refresh').textContent = t('refreshing');
     try {
       const data = await Homey.api(refresh ? 'POST' : 'GET', `/route/${encodeURIComponent(id)}${refresh ? '/refresh' : ''}`, {});
       if (stopped) return;
@@ -257,45 +182,45 @@ function startWidget(Homey) {
         } catch { /* Show the error below. */ }
       }
       const removed = /ROUTE_DEVICE_NOT_FOUND/.test(error?.message || '');
-      el('status').textContent = removed ? words.waiting : words.offline;
+      el('status').textContent = removed ? t('waiting') : t('offline');
       el('status').className = 'badge offline';
-      el('arrival').textContent = `${words.arrival}: —`;
-      clearMap(removed ? words.removed : words.unavailableMap);
+      el('arrival').textContent = `${t('arrival')}: —`;
+      clearMap(removed ? t('removed') : t('unavailableMap'));
       if (removed) {
         for (const key of ['duration', 'distance', 'delay', 'incident-count']) el(key).textContent = '—';
         for (const key of ['endpoints', 'baseline', 'incident-note', 'updated', 'monitoring']) el(key).textContent = '';
         el('incidents').replaceChildren();
       }
-      setError(refresh || removed ? errorText(error) : words.connection);
+      setError(refresh || removed ? errorText(error) : t('connection'));
     } finally {
       busy = false;
       if (!stopped) {
-        el('refresh').disabled = !id; el('refresh').textContent = words.refresh; schedule();
+        el('refresh').disabled = !id; el('refresh').textContent = t('refresh'); schedule();
       }
     }
   }
 
-  el('map').addEventListener('error', () => clearMap(words.unavailableMap));
+  el('map').addEventListener('error', () => clearMap(t('unavailableMap')));
   el('refresh').addEventListener('click', () => {
-    load(true).catch(() => setError(words.connection));
+    load(true).catch(() => setError(t('connection')));
   });
   document.addEventListener('visibilitychange', () => {
     clearTimeout(timer);
-    if (!document.hidden && !stopped) load(false).catch(() => setError(words.connection));
+    if (!document.hidden && !stopped) load(false).catch(() => setError(t('connection')));
   });
   window.addEventListener('pagehide', () => {
     stopped = true; clearTimeout(timer); observer.disconnect();
   });
   window.addEventListener('pageshow', () => {
     if (stopped) {
-      stopped = false; observer.observe(content); load(false).catch(() => setError(words.connection));
+      stopped = false; observer.observe(content); load(false).catch(() => setError(t('connection')));
     }
   });
   const ids = Homey.getDeviceIds();
   if (Array.isArray(ids) && ids.length === 1 && typeof ids[0] === 'string') [id] = ids;
-  if (id) load(false).catch(() => setError(words.connection));
+  if (id) load(false).catch(() => setError(t('connection')));
   else {
-    setError(words.select); clearMap(words.waitingMap);
+    setError(t('select')); clearMap(t('waitingMap'));
   }
   height = Math.ceil(content.getBoundingClientRect().height);
   Homey.ready({ height });

@@ -1,7 +1,19 @@
 {
   "type": "enum",
   "title": {
-    "en": "Data status"
+    "en": "Data status",
+    "nl": "Gegevensstatus",
+    "de": "Datenstatus",
+    "fr": "État des données",
+    "it": "Stato dei dati",
+    "sv": "Datastatus",
+    "no": "Datastatus",
+    "es": "Estado de los datos",
+    "da": "Datastatus",
+    "ru": "Состояние данных",
+    "pl": "Stan danych",
+    "ko": "데이터 상태",
+    "ar": "حالة البيانات"
   },
   "getable": true,
   "setable": false,
@@ -10,43 +22,127 @@
     {
       "id": "initializing",
       "title": {
-        "en": "initializing"
+        "en": "initializing",
+        "nl": "initialiseren",
+        "de": "wird initialisiert",
+        "fr": "initialisation",
+        "it": "inizializzazione",
+        "sv": "startar",
+        "no": "starter",
+        "es": "inicializando",
+        "da": "starter",
+        "ru": "инициализация",
+        "pl": "inicjalizacja",
+        "ko": "초기화 중",
+        "ar": "جارٍ التهيئة"
       }
     },
     {
       "id": "fresh",
       "title": {
-        "en": "fresh"
+        "en": "fresh",
+        "nl": "actueel",
+        "de": "aktuell",
+        "fr": "à jour",
+        "it": "aggiornato",
+        "sv": "aktuella",
+        "no": "oppdatert",
+        "es": "actualizado",
+        "da": "aktuel",
+        "ru": "актуальны",
+        "pl": "aktualne",
+        "ko": "최신",
+        "ar": "حديثة"
       }
     },
     {
       "id": "partial",
       "title": {
-        "en": "partial"
+        "en": "partial",
+        "nl": "gedeeltelijk",
+        "de": "unvollständig",
+        "fr": "partiel",
+        "it": "parziale",
+        "sv": "ofullständiga",
+        "no": "ufullstendig",
+        "es": "parcial",
+        "da": "delvis",
+        "ru": "неполные",
+        "pl": "częściowe",
+        "ko": "일부만 제공",
+        "ar": "جزئية"
       }
     },
     {
       "id": "stale",
       "title": {
-        "en": "stale"
+        "en": "stale",
+        "nl": "verouderd",
+        "de": "veraltet",
+        "fr": "périmé",
+        "it": "non aggiornato",
+        "sv": "inaktuella",
+        "no": "utdatert",
+        "es": "desactualizado",
+        "da": "forældet",
+        "ru": "устарели",
+        "pl": "nieaktualne",
+        "ko": "오래됨",
+        "ar": "قديمة"
       }
     },
     {
       "id": "paused",
       "title": {
-        "en": "paused"
+        "en": "paused",
+        "nl": "gepauzeerd",
+        "de": "pausiert",
+        "fr": "en pause",
+        "it": "in pausa",
+        "sv": "pausad",
+        "no": "satt på pause",
+        "es": "en pausa",
+        "da": "på pause",
+        "ru": "приостановлено",
+        "pl": "wstrzymano",
+        "ko": "일시 정지",
+        "ar": "متوقفة مؤقتًا"
       }
     },
     {
       "id": "quota_limited",
       "title": {
-        "en": "quota limited"
+        "en": "quota limited",
+        "nl": "quotum bereikt",
+        "de": "Kontingent erreicht",
+        "fr": "quota atteint",
+        "it": "quota raggiunta",
+        "sv": "kvot uppnådd",
+        "no": "kvote nådd",
+        "es": "cuota alcanzada",
+        "da": "kvote nået",
+        "ru": "достигнут лимит",
+        "pl": "osiągnięto limit",
+        "ko": "할당량 소진",
+        "ar": "تم بلوغ الحصة"
       }
     },
     {
       "id": "unavailable",
       "title": {
-        "en": "unavailable"
+        "en": "unavailable",
+        "nl": "niet beschikbaar",
+        "de": "nicht verfügbar",
+        "fr": "indisponible",
+        "it": "non disponibile",
+        "sv": "ej tillgängliga",
+        "no": "utilgjengelig",
+        "es": "no disponible",
+        "da": "utilgængelig",
+        "ru": "недоступны",
+        "pl": "niedostępne",
+        "ko": "사용 불가",
+        "ar": "غير متاحة"
       }
     }
   ],

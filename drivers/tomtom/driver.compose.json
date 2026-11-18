@@ -1,6 +1,18 @@
 {
   "name": {
-    "en": "TomTom API"
+    "en": "TomTom API",
+    "nl": "TomTom API",
+    "de": "TomTom API",
+    "fr": "TomTom API",
+    "it": "TomTom API",
+    "sv": "TomTom API",
+    "no": "TomTom API",
+    "es": "TomTom API",
+    "da": "TomTom API",
+    "ru": "TomTom API",
+    "pl": "TomTom API",
+    "ko": "TomTom API",
+    "ar": "TomTom API"
   },
   "class": "sensor",
   "connectivity": [
@@ -23,61 +35,225 @@
     "button.refresh"
   ],
   "capabilitiesOptions": {
-    "measure_api_calls.maps": { "title": { "en": "Map calls" } },
-    "measure_api_remaining.maps": { "title": { "en": "Maps remaining" } },
+    "measure_api_calls.maps": {
+      "title": {
+        "en": "Map calls",
+        "nl": "Kaartweergave (aanroepen)",
+        "de": "Kartenanzeige (Aufrufe)",
+        "fr": "Affichage de cartes (appels)",
+        "it": "Visualizzazione mappe (chiamate)",
+        "sv": "Kartvisning (anrop)",
+        "no": "Kartvisning (kall)",
+        "es": "Visualización de mapas (llamadas)",
+        "da": "Kortvisning (kald)",
+        "ru": "Отображение карт (запросы)",
+        "pl": "Wyświetlanie map (wywołania)",
+        "ko": "지도 표시 (호출)",
+        "ar": "عرض الخرائط (طلبات)"
+      }
+    },
+    "measure_api_remaining.maps": {
+      "title": {
+        "en": "Maps remaining",
+        "nl": "Kaartweergave (resterend)",
+        "de": "Kartenanzeige (verbleibend)",
+        "fr": "Affichage de cartes (restants)",
+        "it": "Visualizzazione mappe (rimanenti)",
+        "sv": "Kartvisning (återstående)",
+        "no": "Kartvisning (gjenstående)",
+        "es": "Visualización de mapas (restantes)",
+        "da": "Kortvisning (resterende)",
+        "ru": "Отображение карт (осталось)",
+        "pl": "Wyświetlanie map (pozostało)",
+        "ko": "지도 표시 (남은 호출)",
+        "ar": "عرض الخرائط (المتبقي)"
+      }
+    },
     "measure_api_calls.total": {
       "title": {
-        "en": "Total calls"
+        "en": "Total calls",
+        "nl": "Totaal (aanroepen)",
+        "de": "Gesamt (Aufrufe)",
+        "fr": "Total (appels)",
+        "it": "Totale (chiamate)",
+        "sv": "Totalt (anrop)",
+        "no": "Totalt (kall)",
+        "es": "Total (llamadas)",
+        "da": "I alt (kald)",
+        "ru": "Всего (запросы)",
+        "pl": "Łącznie (wywołania)",
+        "ko": "전체 (호출)",
+        "ar": "الإجمالي (طلبات)"
       }
     },
     "measure_api_remaining.total": {
       "title": {
-        "en": "Total remaining"
+        "en": "Total remaining",
+        "nl": "Totaal (resterend)",
+        "de": "Gesamt (verbleibend)",
+        "fr": "Total (restants)",
+        "it": "Totale (rimanenti)",
+        "sv": "Totalt (återstående)",
+        "no": "Totalt (gjenstående)",
+        "es": "Total (restantes)",
+        "da": "I alt (resterende)",
+        "ru": "Всего (осталось)",
+        "pl": "Łącznie (pozostało)",
+        "ko": "전체 (남은 호출)",
+        "ar": "الإجمالي (المتبقي)"
       }
     },
     "measure_api_calls.routing": {
       "title": {
-        "en": "Routing calls"
+        "en": "Routing calls",
+        "nl": "routeberekening (aanroepen)",
+        "de": "Routenberechnung (Aufrufe)",
+        "fr": "calcul d’itinéraire (appels)",
+        "it": "calcolo del percorso (chiamate)",
+        "sv": "ruttberäkning (anrop)",
+        "no": "ruteberegning (kall)",
+        "es": "cálculo de rutas (llamadas)",
+        "da": "ruteberegning (kald)",
+        "ru": "расчёт маршрута (запросы)",
+        "pl": "wyznaczanie trasy (wywołania)",
+        "ko": "경로 계산 (호출)",
+        "ar": "حساب المسار (طلبات)"
       }
     },
     "measure_api_remaining.routing": {
       "title": {
-        "en": "Routing remaining"
+        "en": "Routing remaining",
+        "nl": "routeberekening (resterend)",
+        "de": "Routenberechnung (verbleibend)",
+        "fr": "calcul d’itinéraire (restants)",
+        "it": "calcolo del percorso (rimanenti)",
+        "sv": "ruttberäkning (återstående)",
+        "no": "ruteberegning (gjenstående)",
+        "es": "cálculo de rutas (restantes)",
+        "da": "ruteberegning (resterende)",
+        "ru": "расчёт маршрута (осталось)",
+        "pl": "wyznaczanie trasy (pozostało)",
+        "ko": "경로 계산 (남은 호출)",
+        "ar": "حساب المسار (المتبقي)"
       }
     },
     "measure_api_calls.incidents": {
       "title": {
-        "en": "Incidents calls"
+        "en": "Incidents calls",
+        "nl": "incidenten (aanroepen)",
+        "de": "Verkehrsstörungen (Aufrufe)",
+        "fr": "perturbations (appels)",
+        "it": "segnalazioni (chiamate)",
+        "sv": "trafikhändelser (anrop)",
+        "no": "trafikkhendelser (kall)",
+        "es": "incidencias (llamadas)",
+        "da": "trafikhændelser (kald)",
+        "ru": "происшествия (запросы)",
+        "pl": "utrudnienia (wywołania)",
+        "ko": "돌발 상황 (호출)",
+        "ar": "الوقائع المرورية (طلبات)"
       }
     },
     "measure_api_remaining.incidents": {
       "title": {
-        "en": "Incidents remaining"
+        "en": "Incidents remaining",
+        "nl": "incidenten (resterend)",
+        "de": "Verkehrsstörungen (verbleibend)",
+        "fr": "perturbations (restants)",
+        "it": "segnalazioni (rimanenti)",
+        "sv": "trafikhändelser (återstående)",
+        "no": "trafikkhendelser (gjenstående)",
+        "es": "incidencias (restantes)",
+        "da": "trafikhændelser (resterende)",
+        "ru": "происшествия (осталось)",
+        "pl": "utrudnienia (pozostało)",
+        "ko": "돌발 상황 (남은 호출)",
+        "ar": "الوقائع المرورية (المتبقي)"
       }
     },
     "measure_api_calls.geocoding": {
       "title": {
-        "en": "Geocoding calls"
+        "en": "Geocoding calls",
+        "nl": "Geocodering (aanroepen)",
+        "de": "Geokodierung (Aufrufe)",
+        "fr": "Géocodage (appels)",
+        "it": "Geocodifica (chiamate)",
+        "sv": "Geokodning (anrop)",
+        "no": "Geokoding (kall)",
+        "es": "Geocodificación (llamadas)",
+        "da": "Geokodning (kald)",
+        "ru": "Геокодирование (запросы)",
+        "pl": "Geokodowanie (wywołania)",
+        "ko": "지오코딩 (호출)",
+        "ar": "الترميز الجغرافي (طلبات)"
       }
     },
     "measure_api_remaining.geocoding": {
       "title": {
-        "en": "Geocoding remaining"
+        "en": "Geocoding remaining",
+        "nl": "Geocodering (resterend)",
+        "de": "Geokodierung (verbleibend)",
+        "fr": "Géocodage (restants)",
+        "it": "Geocodifica (rimanenti)",
+        "sv": "Geokodning (återstående)",
+        "no": "Geokoding (gjenstående)",
+        "es": "Geocodificación (restantes)",
+        "da": "Geokodning (resterende)",
+        "ru": "Геокодирование (осталось)",
+        "pl": "Geokodowanie (pozostało)",
+        "ko": "지오코딩 (남은 호출)",
+        "ar": "الترميز الجغرافي (المتبقي)"
       }
     },
     "measure_api_calls.discover": {
       "title": {
-        "en": "Discovery calls"
+        "en": "Discovery calls",
+        "nl": "Locaties zoeken (aanroepen)",
+        "de": "Ortssuche (Aufrufe)",
+        "fr": "Recherche de lieux (appels)",
+        "it": "Ricerca luoghi (chiamate)",
+        "sv": "Platssökning (anrop)",
+        "no": "Stedssøk (kall)",
+        "es": "Búsqueda de lugares (llamadas)",
+        "da": "Stedsøgning (kald)",
+        "ru": "Поиск мест (запросы)",
+        "pl": "Wyszukiwanie miejsc (wywołania)",
+        "ko": "장소 검색 (호출)",
+        "ar": "البحث عن الأماكن (طلبات)"
       }
     },
     "measure_api_remaining.discover": {
       "title": {
-        "en": "Discovery remaining"
+        "en": "Discovery remaining",
+        "nl": "Locaties zoeken (resterend)",
+        "de": "Ortssuche (verbleibend)",
+        "fr": "Recherche de lieux (restants)",
+        "it": "Ricerca luoghi (rimanenti)",
+        "sv": "Platssökning (återstående)",
+        "no": "Stedssøk (gjenstående)",
+        "es": "Búsqueda de lugares (restantes)",
+        "da": "Stedsøgning (resterende)",
+        "ru": "Поиск мест (осталось)",
+        "pl": "Wyszukiwanie miejsc (pozostało)",
+        "ko": "장소 검색 (남은 호출)",
+        "ar": "البحث عن الأماكن (المتبقي)"
       }
     },
     "button.refresh": {
       "title": {
-        "en": "Refresh counters"
+        "en": "Refresh counters",
+        "nl": "Tellers vernieuwen",
+        "de": "Zähler aktualisieren",
+        "fr": "Actualiser les compteurs",
+        "it": "Aggiorna contatori",
+        "sv": "Uppdatera räknare",
+        "no": "Oppdater tellere",
+        "es": "Actualizar contadores",
+        "da": "Opdater tællere",
+        "ru": "Обновить счётчики",
+        "pl": "Odśwież liczniki",
+        "ko": "카운터 새로 고침",
+        "ar": "تحديث العدادات"
       },
       "preventInsights": true,
       "preventTag": true

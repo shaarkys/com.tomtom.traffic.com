@@ -1,6 +1,18 @@
 {
   "title": {
-    "en": "Set route monitoring"
+    "en": "Set route monitoring",
+    "nl": "Stel routebewaking in",
+    "de": "Routenüberwachung einstellen",
+    "fr": "Régler le suivi de l’itinéraire",
+    "it": "Imposta il monitoraggio del percorso",
+    "sv": "Ställ in ruttövervakning",
+    "no": "Angi ruteovervåking",
+    "es": "Configurar supervisión de la ruta",
+    "da": "Indstil ruteovervågning",
+    "ru": "Настроить мониторинг маршрута",
+    "pl": "Ustaw monitorowanie trasy",
+    "ko": "경로 모니터링 설정",
+    "ar": "اضبط مراقبة المسار"
   },
   "args": [
     {
@@ -12,25 +24,73 @@
       "name": "enabled",
       "type": "dropdown",
       "title": {
-        "en": "enabled"
+        "en": "enabled",
+        "nl": "ingeschakeld",
+        "de": "aktiviert",
+        "fr": "activé",
+        "it": "attivo",
+        "sv": "på",
+        "no": "på",
+        "es": "activado",
+        "da": "aktiveret",
+        "ru": "включён",
+        "pl": "włączone",
+        "ko": "켜짐",
+        "ar": "مفعّل"
       },
       "values": [
         {
           "id": "enabled",
           "title": {
-            "en": "enabled"
+            "en": "enabled",
+            "nl": "ingeschakeld",
+            "de": "aktiviert",
+            "fr": "activé",
+            "it": "attivo",
+            "sv": "på",
+            "no": "på",
+            "es": "activado",
+            "da": "aktiveret",
+            "ru": "включён",
+            "pl": "włączone",
+            "ko": "켜짐",
+            "ar": "مفعّل"
           }
         },
         {
           "id": "disabled",
           "title": {
-            "en": "disabled"
+            "en": "disabled",
+            "nl": "uitgeschakeld",
+            "de": "deaktiviert",
+            "fr": "désactivé",
+            "it": "disattivato",
+            "sv": "av",
+            "no": "av",
+            "es": "desactivado",
+            "da": "deaktiveret",
+            "ru": "выключен",
+            "pl": "wyłączone",
+            "ko": "꺼짐",
+            "ar": "معطّل"
           }
         }
       ]
     }
   ],
   "titleFormatted": {
-    "en": "Set monitoring to [[enabled]]"
+    "en": "Set monitoring to [[enabled]]",
+    "nl": "Zet bewaking op [[enabled]]",
+    "de": "Überwachung auf [[enabled]] setzen",
+    "fr": "Régler le suivi sur [[enabled]]",
+    "it": "Imposta il monitoraggio su [[enabled]]",
+    "sv": "Ställ in övervakning på [[enabled]]",
+    "no": "Sett overvåking til [[enabled]]",
+    "es": "Configurar supervisión como [[enabled]]",
+    "da": "Sæt overvågning til [[enabled]]",
+    "ru": "Установить режим мониторинга: [[enabled]]",
+    "pl": "Ustaw monitorowanie na [[enabled]]",
+    "ko": "모니터링을 [[enabled]] 상태로 설정",
+    "ar": "اضبط المراقبة على [[enabled]]"
   }
 }

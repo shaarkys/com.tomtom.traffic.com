@@ -11,6 +11,10 @@ const { localSlot, forecast } = require('../lib/schedule');
 const { incidentTokens } = require('../lib/summary');
 const TrafficError = require('../lib/errors');
 
+const english = require('../locales/en.json');
+
+const translate = (key, tokens = {}) => key.split('.').reduce((value, part) => value[part], english)
+  .replace(/__(\w+)__/g, (_, token) => tokens[token]);
 const root = path.resolve(__dirname, '..');
 const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
 const settings = Object.fromEntries(readJson('drivers/route/driver.settings.compose.json').map((s) => [s.id, s.value]));
@@ -44,6 +48,7 @@ function harness(calculate = async () => snapshot()) {
   const listeners = {};
   Object.assign(device, {
     homey: {
+      __: translate,
       app: {
         routeDevices: new Set(), language: () => 'en', routes: { calculate }, checkSchedule: () => {},
       },
@@ -157,7 +162,7 @@ test('all Flow registrations match Compose cards and dynamic results stay execut
     return cards.get(id);
   };
   const app = {
-    homey: { flow: { getDeviceTriggerCard: get, getConditionCard: get, getActionCard: get } },
+    homey: { __: translate, flow: { getDeviceTriggerCard: get, getConditionCard: get, getActionCard: get } },
     language: () => 'en',
     locations: { resolve: async (input) => ({ label: input }), saved: () => [] },
     routes: { calculate: async (from, to) => ({ ...snapshot(), origin: from.label, destination: to.label }) },
