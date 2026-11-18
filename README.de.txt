@@ -1,9 +1,3 @@
-Verfolge mit TomTom aktuelle Fahrzeiten, Verzögerungen und Verkehrsstörungen auf deinen regelmäßigen Strecken. Vergleiche Alternativrouten und verwende Verkehrsmeldungen in deinen Flows.
+Behalte mit TomTom aktuelle Fahrzeiten, Verzögerungen und Verkehrsstörungen auf deinen üblichen Strecken im Blick. Vergleiche Alternativrouten, sieh die Verkehrslage auf deinem Homey-Dashboard und richte Meldungen per Flow ein.
 
-Für jede Route lässt sich ein Kamerabild mit Start und Ziel anzeigen. Orange und rote Abschnitte kennzeichnen Staus, Warndreiecke Verkehrsstörungen und gestreifte Kegel Baustellen. Beim Aktualisieren der Route werden geänderte Markierungen auf der gespeicherten Karte lokal nachgeführt. Das Betrachten verbraucht keine TomTom-Anfragen. Die Bilder liegen im Arbeitsspeicher und werden nach einem Neustart neu erzeugt. Aktiviere die Map Display API für deinen TomTom-Schlüssel und schalte „Routenkarte anzeigen“ in den Geräteeinstellungen ein.
-
-Füge deinem Homey-Dashboard die Routenübersicht oder den Routenstatus hinzu und wähle ein Routengerät. Die Übersicht zeigt Karte, Fahrzeit, Entfernung, Verzögerung, Ankunft und bis zu drei Störungen. Die kompakte Ansicht zeigt die Fahrwerte und die Anzahl der Störungen. Mit mehreren Widgets kannst du mehrere Routen verfolgen. Fahrzeiten unter einer Stunde erscheinen in Minuten, längere in Stunden und Minuten.
-
-Sichtbare Widgets lesen alle 30 Sekunden gespeicherte Daten ohne TomTom-Anfragen. Manuelles Aktualisieren ruft neue Daten innerhalb der eingestellten Limits ab. Eine geänderte Karte kann zusätzlich Kartenkontingent verbrauchen. Veraltete und unvollständige Daten sind gekennzeichnet. Die Fahrzeit ohne gemeldete Verzögerung ergibt sich aus der Fahrzeit abzüglich des von TomTom gemeldeten Zeitverlusts. Widgets verwenden standardmäßig die Homey-Sprache. Englisch oder Tschechisch lassen sich separat einstellen.
-
-Das Gerät zur TomTom-API-Nutzung zählt ausschließlich Anfragen dieser App und zeigt die verbleibenden lokalen Kontingente an. Bilder und Urheberrechtsabfragen zählen zum Kartenkontingent in den App-Einstellungen.
+Du brauchst einen eigenen TomTom-API-Schlüssel. Für Routenkarten ist zusätzlich Zugriff auf die Map Display API nötig.

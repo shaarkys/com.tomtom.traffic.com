@@ -1,9 +1,3 @@
-Suivez avec TomTom les temps de trajet, les retards et les perturbations sur vos itinéraires habituels. Consultez les variantes et utilisez les alertes de circulation dans vos Flows.
+Suivez avec TomTom les temps de trajet, les retards et les incidents en temps réel sur vos itinéraires habituels. Comparez les itinéraires, consultez le trafic sur votre tableau de bord Homey et configurez des alertes avec Flow.
 
-Chaque itinéraire peut afficher une image de carte avec les points de départ et d’arrivée. Les tronçons orange et rouges signalent les bouchons, les triangles les perturbations et les cônes rayés les travaux. L’actualisation de l’itinéraire met à jour les repères localement sur le fond de carte en mémoire. Consulter l’image ne consomme aucune requête TomTom. Elle est régénérée après le redémarrage de l’app. Activez l’API Map Display pour votre clé TomTom et l’option « Afficher la carte de l’itinéraire » dans les réglages de l’appareil.
-
-Ajoutez « Aperçu de l’itinéraire » ou « État de l’itinéraire » au tableau de bord Homey et sélectionnez un appareil d’itinéraire. L’aperçu affiche la carte, la durée, la distance, le retard, l’heure d’arrivée et jusqu’à trois perturbations. La vue compacte affiche les mesures du trajet et le nombre de perturbations. Ajoutez plusieurs widgets pour suivre plusieurs itinéraires. Les durées inférieures à une heure sont exprimées en minutes, les autres en heures et minutes.
-
-Les widgets visibles lisent les données en mémoire toutes les 30 secondes, sans requête TomTom. L’actualisation manuelle demande un nouveau relevé dans les limites configurées. Une carte modifiée peut aussi consommer le quota des cartes. Les données anciennes ou incomplètes sont signalées. Le temps de trajet hors retard correspond à la durée du trajet moins le retard signalé par TomTom. Les widgets suivent par défaut la langue de Homey. L’anglais et le tchèque peuvent être sélectionnés séparément.
-
-L’appareil de suivi de l’API TomTom compte uniquement les requêtes de cette app et indique ses quotas locaux restants. Le quota des cartes, réglable dans l’app, comprend les images et les requêtes d’attribution.
+Votre propre clé API TomTom est nécessaire. Les cartes d’itinéraire nécessitent aussi l’accès à l’API Map Display.
