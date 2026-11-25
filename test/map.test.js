@@ -124,6 +124,47 @@ test('unchanged geometry, changed travel times and repeated Homey reads make no 
   assert.equal(calls.maps, 2);
 });
 
+test('an early calculation shares camera registration and deletion cleans up the pending image', async () => {
+  const {
+    map, device, image, calls,
+  } = harness();
+  const gate = Promise.withResolvers();
+  let created = 0;
+  device.homey.images.createImage = () => {
+    created += 1;
+    return gate.promise;
+  };
+  const registering = map.init();
+  const generating = map.update(snap());
+  const closing = map.close();
+  gate.resolve(image);
+  await Promise.all([registering, generating, closing]);
+  assert.equal(created, 1);
+  assert.equal(calls.unregister, 1);
+  assert.equal(calls.maps, 0);
+});
+
+test('EV camera paints the charger at its leg endpoint and removes it on the same basemap', async () => {
+  const route = [[[0, 0], [1, 0]], [[1, 0], [2, 0]], [[2, 0], [3, 0]]];
+  const snapshot = {
+    geometryRevision: 'path', geometry: route, mapRevision: 'with-charger', chargingLegs: [1],
+  };
+  const { map, image, calls } = harness();
+  await map.update(snapshot);
+  const frame = PNG.sync.read(await read(image));
+  const { lines } = plan(route);
+  function markerColor(leg) {
+    const [x, y] = lines[leg].at(-1);
+    const offset = ((Math.round(y) - 22) * WIDTH + Math.round(x) - 5) * 4;
+    return [...frame.data.subarray(offset, offset + 3)];
+  }
+  assert.deepEqual(markerColor(0), [255, 255, 255]);
+  assert.deepEqual(markerColor(1), [0, 105, 85]);
+  await map.update({ ...snapshot, mapRevision: 'without-charger', chargingLegs: [] });
+  assert.deepEqual(await read(image), render(bytes, plan(route), '©TomTom'));
+  assert.equal(calls.maps, 1);
+});
+
 test('concurrent observations share map work and only the latest route is published', async () => {
   let release;
   let requests = 0;

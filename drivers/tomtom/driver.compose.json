@@ -31,6 +31,8 @@
     "measure_api_remaining.discover",
     "measure_api_calls.maps",
     "measure_api_remaining.maps",
+    "measure_api_calls.evrouting",
+    "measure_api_remaining.evrouting",
     "api_usage_scope",
     "button.refresh"
   ],
@@ -257,6 +259,42 @@
       },
       "preventInsights": true,
       "preventTag": true
+    },
+    "measure_api_calls.evrouting": {
+      "title": {
+        "en": "EV routing calls",
+        "cs": "Požadavky na trasy elektromobilů",
+        "nl": "Aanroepen voor EV-routes",
+        "de": "Anfragen für E-Auto-Routen",
+        "fr": "Requêtes d’itinéraire électrique",
+        "it": "Richieste di percorsi per auto elettriche",
+        "sv": "Anrop för elbilsrutter",
+        "no": "Kall for elbilruter",
+        "es": "Solicitudes de rutas eléctricas",
+        "da": "Kald til elbilruter",
+        "ru": "Запросы маршрутов для электромобилей",
+        "pl": "Zapytania o trasy dla aut elektrycznych",
+        "ko": "전기차 경로 요청 수",
+        "ar": "طلبات مسارات السيارات الكهربائية"
+      }
+    },
+    "measure_api_remaining.evrouting": {
+      "title": {
+        "en": "EV routing calls remaining",
+        "cs": "Zbývající požadavky na trasy elektromobilů",
+        "nl": "Resterende aanroepen voor EV-routes",
+        "de": "Verbleibende Anfragen für E-Auto-Routen",
+        "fr": "Requêtes d’itinéraire électrique restantes",
+        "it": "Richieste di percorsi per auto elettriche rimaste",
+        "sv": "Återstående anrop för elbilsrutter",
+        "no": "Gjenværende kall for elbilruter",
+        "es": "Solicitudes de rutas eléctricas restantes",
+        "da": "Resterende kald til elbilruter",
+        "ru": "Осталось запросов маршрутов для электромобилей",
+        "pl": "Pozostałe zapytania o trasy dla aut elektrycznych",
+        "ko": "남은 전기차 경로 요청 수",
+        "ar": "طلبات مسارات السيارات الكهربائية المتبقية"
+      }
     }
   },
   "pair": [

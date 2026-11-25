@@ -1,0 +1,39 @@
+[
+  {
+    "id": "route_map_enabled",
+    "type": "checkbox",
+    "value": true,
+    "label": {
+      "en": "Show route map",
+      "nl": "Routekaart tonen",
+      "de": "Routenkarte anzeigen",
+      "fr": "Afficher la carte de l’itinéraire",
+      "it": "Mostra la mappa del percorso",
+      "sv": "Visa ruttkarta",
+      "no": "Vis rutekart",
+      "es": "Mostrar mapa de la ruta",
+      "da": "Vis rutekort",
+      "ru": "Показывать карту маршрута",
+      "pl": "Pokaż mapę trasy",
+      "ko": "경로 지도 표시",
+      "ar": "إظهار خريطة المسار",
+      "cs": "Zobrazit mapu trasy"
+    },
+    "hint": {
+      "en": "Show the EV itinerary and charging stops. Loading the background uses the Map Display API.",
+      "cs": "Zobrazí trasu elektromobilu a zastávky pro nabíjení. Načtení mapového podkladu využívá Map Display API.",
+      "nl": "Toon de EV-route en laadstops. De achtergrondkaart wordt via de Map Display API geladen.",
+      "de": "Zeigt die Fahrtroute und Ladestopps des Elektroautos. Die Hintergrundkarte wird über die Map Display API geladen.",
+      "fr": "Affiche le trajet du véhicule électrique et ses arrêts de recharge. Le fond de carte utilise la Map Display API.",
+      "it": "Mostra il percorso del veicolo elettrico e le soste di ricarica. La mappa di base usa la Map Display API.",
+      "sv": "Visar elbilens rutt och laddstopp. Bakgrundskartan hämtas via Map Display API.",
+      "no": "Viser elbilens rute og ladestopp. Bakgrunnskartet hentes via Map Display API.",
+      "es": "Muestra la ruta del vehículo eléctrico y las paradas de carga. El mapa base se obtiene mediante la Map Display API.",
+      "da": "Viser elbilens rute og ladestop. Baggrundskortet hentes via Map Display API.",
+      "ru": "Показывает маршрут электромобиля и остановки для зарядки. Для загрузки карты используется Map Display API.",
+      "pl": "Pokazuje trasę samochodu elektrycznego i postoje na ładowanie. Mapa bazowa jest pobierana przez Map Display API.",
+      "ko": "전기차 경로와 충전 정차 지점을 표시합니다. 배경 지도는 Map Display API로 불러옵니다.",
+      "ar": "يعرض مسار السيارة الكهربائية ومحطات الشحن. تُحمَّل خريطة الخلفية عبر Map Display API."
+    }
+  }
+]

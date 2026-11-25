@@ -1,0 +1,23 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Last calculation",
+    "nl": "Laatste berekening",
+    "de": "Letzte Berechnung",
+    "fr": "Dernier calcul",
+    "it": "Ultimo calcolo",
+    "sv": "Senaste beräkning",
+    "no": "Siste beregning",
+    "es": "Último cálculo",
+    "da": "Seneste beregning",
+    "ru": "Последний расчёт",
+    "pl": "Ostatnie obliczenie",
+    "ko": "마지막 계산",
+    "ar": "آخر حساب",
+    "cs": "Poslední výpočet"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/traffic_last_update.svg"
+}

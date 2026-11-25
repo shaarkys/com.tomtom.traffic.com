@@ -1,0 +1,64 @@
+{
+  "title": {
+    "en": "Set current EV battery charge",
+    "nl": "Stel de actuele acculading in",
+    "de": "Aktuellen Akkustand setzen",
+    "fr": "Définir la charge actuelle de la batterie",
+    "it": "Imposta la carica attuale della batteria",
+    "sv": "Ställ in aktuell batterinivå",
+    "no": "Angi nåværende batterinivå",
+    "es": "Establecer la carga actual de la batería",
+    "da": "Angiv aktuel batteriladning",
+    "ru": "Задать текущий заряд батареи",
+    "pl": "Ustaw aktualny poziom naładowania",
+    "ko": "현재 배터리 잔량 설정",
+    "ar": "حدّد شحن البطارية الحالي",
+    "cs": "Nastav aktuální nabití baterie"
+  },
+  "titleFormatted": {
+    "en": "Set current battery charge to [[soc]]%",
+    "nl": "Stel de actuele acculading in op [[soc]]%",
+    "de": "Aktuellen Akkustand auf [[soc]] % setzen",
+    "fr": "Définir la charge actuelle de la batterie à [[soc]] %",
+    "it": "Imposta la carica attuale della batteria al [[soc]]%",
+    "sv": "Ställ in aktuell batterinivå på [[soc]] %",
+    "no": "Sett nåværende batterinivå til [[soc]] %",
+    "es": "Establecer la carga actual de la batería en [[soc]] %",
+    "da": "Angiv den aktuelle batteriladning til [[soc]] %",
+    "ru": "Задать текущий заряд батареи [[soc]] %",
+    "pl": "Ustaw aktualny poziom naładowania na [[soc]]%",
+    "ko": "현재 배터리 잔량을 [[soc]]%로 설정",
+    "ar": "اضبط شحن البطارية الحالي على [[soc]]٪",
+    "cs": "Nastav aktuální nabití baterie na [[soc]] %"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    },
+    {
+      "name": "soc",
+      "type": "number",
+      "title": {
+        "en": "Battery charge (%)",
+        "nl": "Acculading (%)",
+        "de": "Akkustand (%)",
+        "fr": "Charge (%)",
+        "it": "Carica (%)",
+        "sv": "Laddnivå (%)",
+        "no": "Ladenivå (%)",
+        "es": "Carga (%)",
+        "da": "Ladeniveau (%)",
+        "ru": "Заряд (%)",
+        "pl": "Naładowanie (%)",
+        "ko": "배터리 잔량 (%)",
+        "ar": "شحن البطارية (%)",
+        "cs": "Nabití baterie (%)"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 0.1
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Battery charge status",
+    "nl": "Acculaadstatus",
+    "de": "Status des Akkustands",
+    "fr": "État de la charge",
+    "it": "Stato della carica",
+    "sv": "Laddnivåstatus",
+    "no": "Status for ladenivå",
+    "es": "Estado del nivel de carga",
+    "da": "Status for ladeniveau",
+    "ru": "Состояние заряда",
+    "pl": "Stan danych o naładowaniu",
+    "ko": "배터리 잔량 상태",
+    "ar": "حالة شحن البطارية",
+    "cs": "Stav údaje o nabití"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "values": [
+    {
+      "id": "manual",
+      "title": {
+        "en": "Manual input",
+        "nl": "Handmatige invoer",
+        "de": "Manuelle Eingabe",
+        "fr": "Saisie manuelle",
+        "it": "Input manuale",
+        "sv": "Manuell inmatning",
+        "no": "Manuell inndata",
+        "es": "Entrada manual",
+        "da": "Manuel indtastning",
+        "ru": "Ручной ввод",
+        "pl": "Dane ręczne",
+        "ko": "수동 입력",
+        "ar": "إدخال يدوي",
+        "cs": "Ruční zadání"
+      }
+    },
+    {
+      "id": "external",
+      "title": {
+        "en": "Flow input",
+        "nl": "Invoer via Flow",
+        "de": "Eingabe per Flow",
+        "fr": "Saisie via un Flow",
+        "it": "Input da Flow",
+        "sv": "Indata från Flow",
+        "no": "Inndata fra Flow",
+        "es": "Entrada desde un Flow",
+        "da": "Input fra Flow",
+        "ru": "Данные из Flow",
+        "pl": "Dane z Flow",
+        "ko": "Flow 입력",
+        "ar": "إدخال من Flow",
+        "cs": "Vstup z Flow"
+      }
+    },
+    {
+      "id": "stale",
+      "title": {
+        "en": "Outdated",
+        "nl": "Verouderd",
+        "de": "Veraltet",
+        "fr": "Périmé",
+        "it": "Non aggiornato",
+        "sv": "Inaktuellt",
+        "no": "Utdatert",
+        "es": "Desactualizado",
+        "da": "Forældet",
+        "ru": "Устарело",
+        "pl": "Nieaktualne",
+        "ko": "오래된 데이터",
+        "ar": "قديم",
+        "cs": "Zastaralé"
+      }
+    }
+  ],
+  "insights": false,
+  "icon": "/assets/capabilities/ev_battery.svg"
+}

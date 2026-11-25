@@ -1,0 +1,42 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Estimated total time",
+    "nl": "Geschatte totale reistijd",
+    "de": "Geschätzte Gesamtreisezeit",
+    "fr": "Temps de trajet total estimé",
+    "it": "Tempo totale di viaggio stimato",
+    "sv": "Beräknad total restid",
+    "no": "Anslått total reisetid",
+    "es": "Duración total estimada",
+    "da": "Anslået samlet rejsetid",
+    "ru": "Расчётное общее время поездки",
+    "pl": "Szacowany łączny czas podróży",
+    "ko": "예상 총 소요 시간",
+    "ar": "مدة الرحلة الإجمالية المقدّرة",
+    "cs": "Odhad celkové doby cesty"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "min",
+    "nl": "min",
+    "de": "Min.",
+    "fr": "min",
+    "it": "min",
+    "sv": "min",
+    "no": "min",
+    "es": "min",
+    "da": "min",
+    "ru": "мин",
+    "pl": "min",
+    "ko": "분",
+    "ar": "دقيقة",
+    "cs": "min"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/measure_travel_time.svg"
+}

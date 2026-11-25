@@ -1,0 +1,42 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Estimated charging time",
+    "nl": "Geschatte laadtijd",
+    "de": "Geschätzte Ladezeit",
+    "fr": "Temps de recharge estimé",
+    "it": "Tempo di ricarica stimato",
+    "sv": "Beräknad laddtid",
+    "no": "Anslått ladetid",
+    "es": "Tiempo de recarga estimado",
+    "da": "Anslået ladetid",
+    "ru": "Расчётное время зарядки",
+    "pl": "Szacowany czas ładowania",
+    "ko": "예상 충전 시간",
+    "ar": "وقت الشحن المقدّر",
+    "cs": "Odhad doby nabíjení"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "min",
+    "nl": "min",
+    "de": "Min.",
+    "fr": "min",
+    "it": "min",
+    "sv": "min",
+    "no": "min",
+    "es": "min",
+    "da": "min",
+    "ru": "мин",
+    "pl": "min",
+    "ko": "분",
+    "ar": "دقيقة",
+    "cs": "min"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/measure_travel_time.svg"
+}

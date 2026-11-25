@@ -1,0 +1,107 @@
+{
+  "title": {
+    "en": "EV journey became infeasible",
+    "nl": "De EV-reis is onhaalbaar geworden",
+    "de": "Die E-Auto-Fahrt ist nicht mehr durchführbar",
+    "fr": "Le trajet électrique est devenu irréalisable",
+    "it": "Il viaggio non è più fattibile",
+    "sv": "Elbilsresan är inte längre genomförbar",
+    "no": "Elbilreisen er ikke lenger gjennomførbar",
+    "es": "El viaje eléctrico ya no es viable",
+    "da": "Elbilturen kan ikke længere gennemføres",
+    "ru": "Поездка на электромобиле стала невозможной",
+    "pl": "Podróż samochodem elektrycznym stała się niewykonalna",
+    "ko": "전기차 여정이 불가능해짐",
+    "ar": "أصبحت الرحلة الكهربائية غير ممكنة",
+    "cs": "Cesta elektromobilem se stala neproveditelnou"
+  },
+  "tokens": [
+    {
+      "name": "current_soc_percent",
+      "type": "number",
+      "title": {
+        "en": "Current battery charge (%)",
+        "nl": "Huidige acculading (%)",
+        "de": "Aktueller Akkustand (%)",
+        "fr": "Charge actuelle (%)",
+        "it": "Carica attuale (%)",
+        "sv": "Aktuell batterinivå (%)",
+        "no": "Nåværende batterinivå (%)",
+        "es": "Carga actual (%)",
+        "da": "Aktuel batteriladning (%)",
+        "ru": "Текущий заряд (%)",
+        "pl": "Aktualny poziom naładowania (%)",
+        "ko": "현재 배터리 잔량 (%)",
+        "ar": "شحن البطارية الحالي (%)",
+        "cs": "Aktuální nabití baterie (%)"
+      }
+    },
+    {
+      "name": "required_departure_soc_percent",
+      "type": "number",
+      "title": {
+        "en": "Required departure charge (%)",
+        "nl": "Benodigde vertreklading (%)",
+        "de": "Nötiger Akkustand bei Abfahrt (%)",
+        "fr": "Charge requise au départ (%)",
+        "it": "Carica necessaria alla partenza (%)",
+        "sv": "Laddnivå som krävs vid avfärd (%)",
+        "no": "Nødvendig ladenivå ved avreise (%)",
+        "es": "Carga necesaria al salir (%)",
+        "da": "Påkrævet ladning ved afgang (%)",
+        "ru": "Требуемый заряд при выезде (%)",
+        "pl": "Wymagane naładowanie przed wyjazdem (%)",
+        "ko": "출발에 필요한 충전량 (%)",
+        "ar": "الشحن المطلوب عند الانطلاق (%)",
+        "cs": "Potřebné nabití při odjezdu (%)"
+      }
+    },
+    {
+      "name": "calculation_status",
+      "type": "string",
+      "title": {
+        "en": "Planning status",
+        "nl": "Planningsstatus",
+        "de": "Planungsstatus",
+        "fr": "État de la planification",
+        "it": "Stato della pianificazione",
+        "sv": "Planeringsstatus",
+        "no": "Planleggingsstatus",
+        "es": "Estado de la planificación",
+        "da": "Planlægningsstatus",
+        "ru": "Состояние планирования",
+        "pl": "Stan planowania",
+        "ko": "계획 상태",
+        "ar": "حالة التخطيط",
+        "cs": "Stav plánování"
+      }
+    },
+    {
+      "name": "calculated_at",
+      "type": "string",
+      "title": {
+        "en": "Last calculation",
+        "nl": "Laatste berekening",
+        "de": "Letzte Berechnung",
+        "fr": "Dernier calcul",
+        "it": "Ultimo calcolo",
+        "sv": "Senaste beräkning",
+        "no": "Siste beregning",
+        "es": "Último cálculo",
+        "da": "Seneste beregning",
+        "ru": "Последний расчёт",
+        "pl": "Ostatnie obliczenie",
+        "ko": "마지막 계산",
+        "ar": "آخر حساب",
+        "cs": "Poslední výpočet"
+      }
+    }
+  ],
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    }
+  ]
+}

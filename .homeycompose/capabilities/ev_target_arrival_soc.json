@@ -1,0 +1,43 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Target arrival charge",
+    "nl": "Gewenste aankomstlading",
+    "de": "Ziel-Akkustand bei Ankunft",
+    "fr": "Charge cible à l’arrivée",
+    "it": "Carica obiettivo all’arrivo",
+    "sv": "Önskad laddnivå vid ankomst",
+    "no": "Ønsket ladenivå ved ankomst",
+    "es": "Carga objetivo al llegar",
+    "da": "Ønsket ladning ved ankomst",
+    "ru": "Целевой заряд по прибытии",
+    "pl": "Docelowe naładowanie na miejscu",
+    "ko": "목표 도착 시 배터리 잔량",
+    "ar": "الشحن المستهدف عند الوصول",
+    "cs": "Cílové nabití při příjezdu"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "de": "%",
+    "fr": "%",
+    "it": "%",
+    "sv": "%",
+    "no": "%",
+    "es": "%",
+    "da": "%",
+    "ru": "%",
+    "pl": "%",
+    "ko": "%",
+    "ar": "%",
+    "cs": "%"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": false,
+  "max": 100,
+  "icon": "/assets/capabilities/ev_battery.svg"
+}

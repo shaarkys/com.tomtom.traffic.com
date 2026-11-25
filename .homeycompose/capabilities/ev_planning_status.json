@@ -1,0 +1,216 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Planning status",
+    "nl": "Planningsstatus",
+    "de": "Planungsstatus",
+    "fr": "État de la planification",
+    "it": "Stato della pianificazione",
+    "sv": "Planeringsstatus",
+    "no": "Planleggingsstatus",
+    "es": "Estado de la planificación",
+    "da": "Planlægningsstatus",
+    "ru": "Состояние планирования",
+    "pl": "Stan planowania",
+    "ko": "계획 상태",
+    "ar": "حالة التخطيط",
+    "cs": "Stav plánování"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "values": [
+    {
+      "id": "pending",
+      "title": {
+        "en": "Awaiting calculation",
+        "nl": "Wacht op berekening",
+        "de": "Wartet auf Berechnung",
+        "fr": "En attente de calcul",
+        "it": "In attesa del calcolo",
+        "sv": "Väntar på beräkning",
+        "no": "Venter på beregning",
+        "es": "Pendiente de cálculo",
+        "da": "Afventer beregning",
+        "ru": "Ожидает расчёта",
+        "pl": "Oczekuje na obliczenie",
+        "ko": "계산 대기 중",
+        "ar": "بانتظار الحساب",
+        "cs": "Čeká na výpočet"
+      }
+    },
+    {
+      "id": "feasible",
+      "title": {
+        "en": "No charging needed",
+        "nl": "Geen laden nodig",
+        "de": "Kein Laden nötig",
+        "fr": "Aucune recharge nécessaire",
+        "it": "Nessuna ricarica necessaria",
+        "sv": "Ingen laddning krävs",
+        "no": "Ingen lading nødvendig",
+        "es": "No se necesita recargar",
+        "da": "Ingen opladning påkrævet",
+        "ru": "Зарядка не требуется",
+        "pl": "Ładowanie zbędne",
+        "ko": "충전 불필요",
+        "ar": "لا حاجة إلى الشحن",
+        "cs": "Bez nutnosti nabíjení"
+      }
+    },
+    {
+      "id": "needs_departure_charge",
+      "title": {
+        "en": "Charge before departure",
+        "nl": "Laden vóór vertrek",
+        "de": "Vor Abfahrt laden",
+        "fr": "Recharger avant le départ",
+        "it": "Ricaricare prima della partenza",
+        "sv": "Ladda före avfärd",
+        "no": "Lad før avreise",
+        "es": "Recargar antes de salir",
+        "da": "Oplad før afgang",
+        "ru": "Зарядите перед выездом",
+        "pl": "Naładuj przed wyjazdem",
+        "ko": "출발 전 충전 필요",
+        "ar": "الشحن قبل الانطلاق",
+        "cs": "Dobít před odjezdem"
+      }
+    },
+    {
+      "id": "charging_planned",
+      "title": {
+        "en": "Charging stops planned",
+        "nl": "Laadstops gepland",
+        "de": "Ladestopps geplant",
+        "fr": "Arrêts de recharge planifiés",
+        "it": "Soste di ricarica pianificate",
+        "sv": "Laddstopp planerade",
+        "no": "Ladestopp planlagt",
+        "es": "Paradas de recarga planificadas",
+        "da": "Ladestop planlagt",
+        "ru": "Запланированы остановки для зарядки",
+        "pl": "Zaplanowano postoje na ładowanie",
+        "ko": "충전 정차 계획됨",
+        "ar": "تم التخطيط لمحطات الشحن",
+        "cs": "Naplánovány zastávky na nabíjení"
+      }
+    },
+    {
+      "id": "infeasible",
+      "title": {
+        "en": "Infeasible journey",
+        "nl": "Reis niet haalbaar",
+        "de": "Fahrt nicht durchführbar",
+        "fr": "Trajet irréalisable",
+        "it": "Viaggio non fattibile",
+        "sv": "Resan är inte genomförbar",
+        "no": "Reisen er ikke gjennomførbar",
+        "es": "Viaje inviable",
+        "da": "Rejsen kan ikke gennemføres",
+        "ru": "Поездка невозможна",
+        "pl": "Podróż niewykonalna",
+        "ko": "운행 불가능",
+        "ar": "الرحلة غير ممكنة",
+        "cs": "Cesta neproveditelná"
+      }
+    },
+    {
+      "id": "unknown",
+      "title": {
+        "en": "Insufficient data",
+        "nl": "Onvoldoende gegevens",
+        "de": "Unzureichende Daten",
+        "fr": "Données insuffisantes",
+        "it": "Dati insufficienti",
+        "sv": "Otillräckliga data",
+        "no": "Utilstrekkelige data",
+        "es": "Datos insuficientes",
+        "da": "Utilstrækkelige data",
+        "ru": "Недостаточно данных",
+        "pl": "Za mało danych",
+        "ko": "데이터 부족",
+        "ar": "بيانات غير كافية",
+        "cs": "Nedostatek údajů"
+      }
+    },
+    {
+      "id": "stale",
+      "title": {
+        "en": "Outdated",
+        "nl": "Verouderd",
+        "de": "Veraltet",
+        "fr": "Périmé",
+        "it": "Non aggiornato",
+        "sv": "Inaktuellt",
+        "no": "Utdatert",
+        "es": "Desactualizado",
+        "da": "Forældet",
+        "ru": "Устарело",
+        "pl": "Nieaktualne",
+        "ko": "오래된 데이터",
+        "ar": "قديم",
+        "cs": "Zastaralé"
+      }
+    },
+    {
+      "id": "error",
+      "title": {
+        "en": "Calculation failed",
+        "nl": "Berekening mislukt",
+        "de": "Berechnung fehlgeschlagen",
+        "fr": "Échec du calcul",
+        "it": "Calcolo non riuscito",
+        "sv": "Beräkningen misslyckades",
+        "no": "Beregningen mislyktes",
+        "es": "Error de cálculo",
+        "da": "Beregningen mislykkedes",
+        "ru": "Ошибка расчёта",
+        "pl": "Błąd obliczenia",
+        "ko": "계산 실패",
+        "ar": "تعذّر الحساب",
+        "cs": "Výpočet se nezdařil"
+      }
+    },
+    {
+      "id": "critical_reserve_only",
+      "title": {
+        "en": "Only critical arrival reserve met",
+        "cs": "Dosažena pouze kritická rezerva v cíli",
+        "nl": "Alleen kritieke aankomstreserve gehaald",
+        "de": "Nur kritische Ankunftsreserve erreicht",
+        "fr": "Seule la réserve critique à l’arrivée est atteinte",
+        "it": "Raggiunta solo la riserva critica all’arrivo",
+        "sv": "Endast kritisk reserv vid ankomst uppnås",
+        "no": "Bare kritisk reserve ved ankomst er nådd",
+        "es": "Solo se alcanza la reserva crítica a la llegada",
+        "da": "Kun kritisk reserve ved ankomst opnået",
+        "ru": "При прибытии достигнут только критический резерв",
+        "pl": "Osiągnięto tylko krytyczną rezerwę na mecie",
+        "ko": "도착 시 최소 비상 잔량만 충족",
+        "ar": "لم يتحقق عند الوصول سوى الاحتياطي الحرج"
+      }
+    },
+    {
+      "id": "automatic_unavailable",
+      "title": {
+        "en": "No-stop estimate only, charger search failed",
+        "cs": "Pouze odhad bez zastávky, vyhledání nabíjení selhalo",
+        "nl": "Alleen schatting zonder laadstop, zoeken naar laadstops mislukt",
+        "de": "Nur Schätzung ohne Ladestopp, Ladesuche fehlgeschlagen",
+        "fr": "Estimation sans arrêt uniquement, recherche de bornes en échec",
+        "it": "Solo stima senza soste, ricerca di ricarica non riuscita",
+        "sv": "Endast prognos utan laddstopp, sökning efter laddare misslyckades",
+        "no": "Kun estimat uten ladestopp, søk etter ladere mislyktes",
+        "es": "Solo estimación sin paradas, falló la búsqueda de cargadores",
+        "da": "Kun estimat uden ladestop, søgning efter ladere mislykkedes",
+        "ru": "Только расчёт без остановок, ошибка поиска зарядных станций",
+        "pl": "Tylko szacunek bez ładowania, wyszukiwanie ładowarek nie powiodło się",
+        "ko": "충전소 검색 실패, 무충전 경로 추정치만 제공",
+        "ar": "تقدير الرحلة دون توقف فقط، تعذّر البحث عن الشواحن"
+      }
+    }
+  ],
+  "insights": false,
+  "icon": "/assets/capabilities/traffic_data_status.svg"
+}

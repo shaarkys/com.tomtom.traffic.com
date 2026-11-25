@@ -1,0 +1,561 @@
+<style>
+  #ev-journey{max-width:42rem;margin:0 auto;line-height:1.45;color:inherit}
+  #ev-journey [hidden]{display:none!important}
+  #ev-journey fieldset{min-width:0;margin:0 0 1rem;padding:.85rem;border:1px solid rgba(127,127,127,.45);border-radius:.7rem}
+  #ev-journey legend{padding:0 .3rem;font-weight:700}
+  #ev-journey label:not(.ev-check){display:block;margin-top:.65rem}
+  #ev-journey input:not([type=checkbox]),#ev-journey select,#ev-journey textarea{display:block;width:100%;margin:.2rem 0 .45rem}
+  #ev-journey input,#ev-journey select,#ev-journey textarea,#ev-journey button{box-sizing:border-box;font:inherit;padding:.55rem}
+  #ev-journey textarea{min-height:4.5rem;resize:vertical}
+  #ev-journey button{margin:.3rem .2rem .35rem 0;cursor:pointer}
+  #ev-journey button:disabled{cursor:default}
+  #ev-journey details{margin:.65rem 0}
+  #ev-journey summary{cursor:pointer;font-weight:600}
+  #ev-journey .ev-hint{font-size:.9em;margin:.45rem 0}
+  #ev-journey .ev-check{display:block;margin:.45rem 0}
+  #ev-journey .ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:0 .8rem}
+  #ev-journey .ev-location{margin:.5rem 0 .8rem}
+  #ev-journey #ev-message{white-space:pre-wrap;overflow-wrap:anywhere}
+  #ev-journey dl{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(0,1fr);gap:.2rem .75rem}
+  #ev-journey dt{font-weight:600}
+  #ev-journey dd{margin:0;overflow-wrap:anywhere}
+  #ev-journey li{padding:.3rem 0}
+</style>
+
+<main id="ev-journey">
+  <p id="ev-message" role="status" aria-live="polite"></p>
+  <form id="ev-config" hidden>
+    <p data-ev="intro"></p>
+    <fieldset>
+      <legend data-ev="journey"></legend>
+      <div id="ev-name-field"><label for="ev-name" data-ev="name"></label><input id="ev-name" dir="auto" maxlength="80" required></div>
+      <div id="ev-locations"></div>
+      <button id="ev-add-waypoint" type="button" data-ev="addWaypoint"></button>
+      <datalist id="ev-saved-locations"></datalist>
+    </fieldset>
+    <fieldset>
+      <legend data-ev="vehicle"></legend>
+      <label for="ev-profile" data-ev="profile"></label><select id="ev-profile" required></select>
+      <p id="ev-profile-summary" class="ev-hint"></p>
+      <button id="ev-new-profile" type="button" data-ev="newProfile"></button>
+      <button id="ev-edit-profile" type="button" data-ev="editProfile"></button>
+    </fieldset>
+    <fieldset>
+      <legend data-ev="planning"></legend>
+      <div class="ev-grid">
+        <div><label for="ev-target" data-ev="targetSoc"></label><input id="ev-target" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+        <div><label for="ev-strategy" data-ev="strategy"></label><select id="ev-strategy"><option value="automaticFastest" data-ev="automatic"></option><option value="manualFastest" data-ev="manual"></option></select></div>
+      </div>
+      <p class="ev-hint" data-ev="targetHint"></p>
+      <label class="ev-check"><input id="ev-now" type="checkbox" checked> <span data-ev="departNow"></span></label>
+      <div id="ev-depart-field" hidden><label for="ev-depart" data-ev="departAt"></label><input id="ev-depart" type="datetime-local" disabled></div>
+      <details>
+        <summary data-ev="routeOptions"></summary>
+        <div class="ev-grid">
+          <div><label for="ev-critical" data-ev="criticalSoc"></label><input id="ev-critical" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+          <div><label for="ev-first-stop" data-ev="firstStopSoc"></label><input id="ev-first-stop" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+          <div><label for="ev-overhead" data-ev="overhead"></label><input id="ev-overhead" type="number" min="0" max="86400" step="1" inputmode="numeric" placeholder="60"></div>
+        </div>
+        <div id="ev-avoid"></div>
+      </details>
+    </fieldset>
+    <fieldset>
+      <legend data-ev="weather"></legend>
+      <label for="ev-weather-mode" data-ev="weatherMode"></label>
+      <select id="ev-weather-mode"><option value="none" data-ev="weather_none"></option><option value="manual" data-ev="weather_manual"></option><option value="external" data-ev="weather_external"></option></select>
+      <div id="ev-weather-fields" hidden>
+        <p class="ev-hint" data-ev="weatherHint"></p>
+        <p class="ev-hint" data-ev="manualValidity"></p>
+        <div id="ev-weather-numbers" class="ev-grid"></div>
+        <div class="ev-grid">
+          <div><label for="ev-valid-from" data-ev="validFrom"></label><input id="ev-valid-from" type="datetime-local"></div>
+          <div><label for="ev-valid-until" data-ev="validUntil"></label><input id="ev-valid-until" type="datetime-local"></div>
+        </div>
+      </div>
+    </fieldset>
+    <button id="ev-save" type="submit" data-ev="save"></button>
+    <button id="ev-test" type="button" data-ev="test"></button>
+    <section id="ev-test-result" aria-live="polite" hidden></section>
+    <section id="ev-last-result" hidden></section>
+    <p id="ev-no-result" class="ev-hint" data-ev="noResult" hidden></p>
+  </form>
+
+  <form id="ev-editor" hidden>
+    <fieldset>
+      <legend data-ev="profile"></legend>
+      <p class="ev-hint" data-ev="profileHint"></p>
+      <label for="ev-profile-name" data-ev="profile"></label><input id="ev-profile-name" dir="auto" required maxlength="120">
+      <div class="ev-grid">
+        <div><label for="ev-manufacturer" data-ev="manufacturer"></label><input id="ev-manufacturer" dir="auto" maxlength="120"></div>
+        <div><label for="ev-model" data-ev="model"></label><input id="ev-model" dir="auto" maxlength="120"></div>
+      </div>
+      <div id="ev-profile-basic" class="ev-grid"></div>
+      <label class="ev-check" id="ev-confirm-soc-field" hidden><input id="ev-confirm-soc" type="checkbox"> <span data-ev="confirmSoc"></span></label>
+      <fieldset>
+        <legend data-ev="connectors"></legend>
+        <div id="ev-simple-connectors"></div>
+        <div id="ev-ac-power-field" hidden><label for="ev-ac-power" data-ev="acPower"></label><input id="ev-ac-power" type="number" min="0.001" max="1000" step="any" inputmode="decimal" placeholder="11"></div>
+        <label class="ev-check"><input id="ev-use-connector-json" type="checkbox"> <span data-ev="customConnectors"></span></label>
+        <div id="ev-connector-json-field" hidden><label for="ev-connector-json" data-ev="connectorJson"></label><textarea id="ev-connector-json" dir="ltr" spellcheck="false" maxlength="12000"></textarea></div>
+      </fieldset>
+      <label for="ev-consumption-curve" data-ev="consumptionCurve"></label><textarea id="ev-consumption-curve" dir="ltr" spellcheck="false" maxlength="3000" required></textarea>
+      <p class="ev-hint" data-ev="consumptionFormat"></p>
+      <button id="ev-sample-curves" type="button" data-ev="sampleCurves"></button>
+      <p class="ev-hint" data-ev="sampleHint"></p>
+      <details id="ev-profile-expert">
+        <summary data-ev="advanced"></summary>
+        <div id="ev-profile-advanced" class="ev-grid"></div>
+        <label for="ev-charging-curve" data-ev="chargingCurve"></label><textarea id="ev-charging-curve" dir="ltr" spellcheck="false" maxlength="3000"></textarea>
+        <p class="ev-hint" data-ev="chargingFormat"></p>
+      </details>
+      <button type="submit" data-ev="saveProfile"></button>
+      <button id="ev-cancel-profile" type="button" data-ev="cancel"></button>
+    </fieldset>
+  </form>
+</main>
+
+<script>
+(() => {
+  const el = id => document.getElementById(`ev-${id}`);
+  const root = el('journey');
+  const endpoints = new Map();
+  const basic = [
+    ['capacityKwh', 0.1, 2000, true], ['currentSoc', 0, 100, true],
+    ['targetSoc', 0, 100, true], ['stopSoc', 0, 100, true], ['maxDcKw', 0, 2000, true],
+  ];
+  const advanced = [
+    ['auxiliaryKw', 0, 100], ['safetyMargin', 0, 100], ['vehicleWeight', 1, 100000],
+    ['accelerationEfficiency', 0.01, 1], ['decelerationEfficiency', 0.01, 100],
+    ['uphillEfficiency', 0.01, 1], ['downhillEfficiency', 0.01, 100],
+    ['rainPercentPerMmH', 0, 5], ['headwindPercentPerKmh', 0, 2],
+    ['heatingKwPerDegree', 0, 2], ['heatingReferenceC', -20, 35],
+  ];
+  const weatherFields = [
+    ['temperatureC', -80, 65], ['windKmh', 0, 250], ['windDegrees', 0, 360],
+    ['rainMmH', 0, 300], ['hvacKw', 0, 15], ['correctionPercent', -30, 75],
+  ];
+  const standardConnectors = [
+    ['DC', ['Combo_to_IEC_62196_Type_2_Base'], 'CCS Combo 2 (DC)'],
+    ['DC', ['Combo_to_IEC_62196_Type_1_Base'], 'CCS Combo 1 (DC)'],
+    ['DC', ['CHAdeMO'], 'CHAdeMO (DC)'],
+    ['AC3', ['IEC_62196_Type_2_Outlet', 'IEC_62196_Type_2_Connector_Cable_Attached'], 'Type 2 (AC3)'],
+    ['AC1', ['IEC_62196_Type_2_Outlet', 'IEC_62196_Type_2_Connector_Cable_Attached'], 'Type 2 (AC1)'],
+    ['AC1', ['IEC_62196_Type_1_Connector_Cable_Attached'], 'Type 1 (AC1)'],
+  ];
+  const avoid = ['tollRoads', 'motorways', 'ferries', 'unpavedRoads'];
+  let state;
+  let editing;
+  let waypoints = [];
+  let busy = false;
+  const t = key => state?.text[key] || Homey.__(`evPair.${key}`);
+  const value = id => el(id).value;
+  const numeric = id => el(id).valueAsNumber;
+  const show = (node, visible) => { node.hidden = !visible; };
+  const message = text => { el('message').textContent = text; };
+  const append = (parent, tag, text) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  };
+  function option(select, key, label) {
+    append(select, 'option', label).value = key;
+  }
+  function checkbox(container, id, title) {
+    const label = append(container, 'label');
+    label.className = 'ev-check';
+    const input = append(label, 'input');
+    input.type = 'checkbox';
+    input.id = `ev-${id}`;
+    append(label, 'span', ` ${title}`);
+  }
+  function numberFields(container, prefix, fields) {
+    for (const [key, min, max, required] of fields) {
+      const item = append(el(container), 'div');
+      const id = `ev-${prefix}${key}`;
+      append(item, 'label', t(key)).htmlFor = id;
+      const field = append(item, 'input');
+      Object.assign(field, { id, type: 'number', min, max, step: key === 'vehicleWeight' ? '1' : 'any', required: !!required, inputMode: 'decimal' });
+    }
+  }
+  function valuesFromForm(prefix, fields) {
+    return Object.fromEntries(fields.filter(([key]) => value(`${prefix}${key}`) !== '')
+      .map(([key]) => [key, numeric(`${prefix}${key}`)]));
+  }
+  function updateLocation(entry, locations, confirmed) {
+    entry.choices.replaceChildren();
+    option(entry.choices, '', t('selectLocation'));
+    locations.forEach((location, index) => {
+      option(entry.choices, String(index), `${location.label} (${location.latitude}, ${location.longitude})`);
+    });
+    if (confirmed) entry.choices.value = '0';
+    show(entry.choices, locations.length > 0);
+  }
+  function locationField(endpoint, label, location) {
+    const block = append(el('locations'), 'div');
+    block.className = 'ev-location';
+    const id = `ev-input-${endpoint}`;
+    append(block, 'label', label).htmlFor = id;
+    const input = append(block, 'input');
+    Object.assign(input, { id, dir: 'auto', maxLength: 512, placeholder: t('placeholder') });
+    input.setAttribute('list', 'ev-saved-locations');
+    const search = append(block, 'button', t('search'));
+    search.type = 'button';
+    search.setAttribute('aria-label', `${t('search')} · ${label}`);
+    const choices = append(block, 'select');
+    choices.setAttribute('aria-label', `${t('selectLocation')} · ${label}`);
+    const entry = { block, choices };
+    endpoints.set(endpoint, entry);
+    input.oninput = () => updateLocation(entry, []);
+    search.onclick = () => run(async () => {
+      updateLocation(entry, []);
+      const searchInput = input.value.trim() === state.text.home ? 'home' : input.value;
+      const options = await Homey.emit('search', { endpoint, input: searchInput });
+      updateLocation(entry, options);
+      message(state.text[options.length ? 'choose' : 'empty']);
+    });
+    if (endpoint.startsWith('waypoint')) {
+      const remove = append(block, 'button', t('removeWaypoint'));
+      remove.type = 'button';
+      remove.onclick = () => {
+        waypoints = waypoints.filter(item => item !== endpoint);
+        endpoints.delete(endpoint);
+        block.remove();
+        el('add-waypoint').disabled = false;
+      };
+    }
+    input.value = location?.label || (endpoint === 'origin' ? state.text.home : '');
+    updateLocation(entry, location ? [location] : [], !!location);
+  }
+  function addWaypoint(location) {
+    const endpoint = Array.from({length: state.waypointLimit}, (_, i) => `waypoint${i + 1}`)
+      .find(key => !endpoints.has(key));
+    if (!endpoint) return;
+    waypoints.push(endpoint);
+    locationField(endpoint, t('waypoint'), location);
+    el('add-waypoint').disabled = waypoints.length >= state.waypointLimit;
+  }
+
+  function syncConnectorControls() {
+    const custom = el('use-connector-json').checked;
+    const hasAc = standardConnectors.some(([type], i) => type !== 'DC' && el(`connector-${i}`).checked);
+    show(el('simple-connectors'), !custom);
+    show(el('ac-power-field'), !custom && hasAc);
+    show(el('connector-json-field'), custom);
+    el('ac-power').disabled = custom || !hasAc;
+    el('ac-power').required = !custom && hasAc;
+    el('connector-json').disabled = !custom;
+    el('connector-json').required = custom;
+  }
+  const profileById = id => state.profiles.find(profile => profile.id === id);
+  function profileMeta() {
+    const profile = profileById(value('profile'));
+    el('edit-profile').disabled = !profile;
+    el('profile-summary').textContent = profile
+      ? [profile.manufacturer, profile.model, `${t('currentSoc')} ${formatNumber(profile.currentSoc)}`].filter(Boolean).join(' · ')
+      : '';
+    el('target').placeholder = profile?.targetSoc ?? '';
+  }
+  function loadProfiles(selectedId) {
+    const select = el('profile');
+    select.replaceChildren();
+    option(select, '', t('selectProfile'));
+    for (const profile of state.profiles) option(select, profile.id, profile.name);
+    select.value = profileById(selectedId) ? selectedId : '';
+    profileMeta();
+  }
+  function openProfile(profile) {
+    editing = profile;
+    el('editor').reset();
+    el('profile-name').value = profile?.name || '';
+    el('manufacturer').value = profile?.manufacturer || '';
+    el('model').value = profile?.model || '';
+    for (const [key] of [...basic, ...advanced]) el(`profile-${key}`).value = profile?.[key] ?? '';
+    el('consumption-curve').value = profile ? JSON.stringify(profile.consumptionCurve) : '';
+    el('charging-curve').value = profile?.chargingCurve?.length ? JSON.stringify(profile.chargingCurve) : '';
+    el('connector-json').value = profile?.connectors ? JSON.stringify(profile.connectors, null, 2) : '';
+    const connectors = profile?.connectors || [];
+    const acPowers = new Set(connectors.filter(connector => connector.currentType !== 'DC').map(connector => connector.maxPowerInkW));
+    const simple = connectors.every(connector => {
+      const index = standardConnectors.findIndex(([type, plugs]) => type === connector.currentType && plugs.length === connector.plugTypes.length
+        && plugs.every(plug => connector.plugTypes.includes(plug)));
+      if (index === -1 || Object.keys(connector).length > 3 || (connector.currentType === 'DC' && connector.maxPowerInkW !== profile.maxDcKw)) return false;
+      el(`connector-${index}`).checked = true;
+      return true;
+    }) && acPowers.size <= 1;
+    el('ac-power').value = [...acPowers][0] ?? '';
+    el('use-connector-json').checked = !simple;
+    el('profile-expert').open = false;
+    show(el('confirm-soc-field'), !!profile);
+    syncConnectorControls();
+    show(el('config'), false);
+    show(el('editor'), true);
+    message('');
+    el('profile-name').focus();
+  }
+  function closeProfile() {
+    show(el('editor'), false);
+    show(el('config'), true);
+    el('profile').focus();
+  }
+  function parse(id, code) {
+    try { return JSON.parse(value(id)); }
+    catch { throw new Error(code); }
+  }
+  function profileDraft() {
+    const connectors = el('use-connector-json').checked
+      ? parse('connector-json', 'INVALID_EV_CONNECTORS')
+      : standardConnectors.flatMap(([currentType, plugTypes], i) => {
+        if (!el(`connector-${i}`).checked) return [];
+        const maxPowerInkW = currentType === 'DC' ? numeric('profile-maxDcKw') : numeric('ac-power');
+        return [{currentType, plugTypes, maxPowerInkW}];
+      });
+    const draft = {
+      ...valuesFromForm('profile-', basic), ...valuesFromForm('profile-', advanced),
+      id: editing?.id, name: value('profile-name'), manufacturer: value('manufacturer'), model: value('model'),
+      connectors, consumptionCurve: parse('consumption-curve', 'INVALID_EV_CONSUMPTION_CURVE'),
+      chargingCurve: value('charging-curve').trim() ? parse('charging-curve', 'INVALID_EV_CHARGING_CURVE') : [],
+    };
+    return { draft, confirmSoc: el('confirm-soc').checked || draft.currentSoc !== editing?.currentSoc };
+  }
+
+  const formatNumber = number => new Intl.NumberFormat(state.locale, {maximumFractionDigits: 2}).format(number);
+  function formatDate(value) {
+    const date = new Date(value);
+    return Number.isFinite(date.getTime()) && value ? date.toLocaleString(state.locale) : null;
+  }
+  function resultRow(container, title, value, format = String) {
+    if (value !== null && value !== undefined && value !== '') {
+      append(container, 'dt', t(title));
+      append(container, 'dd', format(value));
+    }
+  }
+  function renderResult(containerId, label, result, { stale = false } = {}) {
+    const container = el(containerId);
+    container.replaceChildren();
+    if (!result) return;
+    append(container, 'h3', t(label));
+    if (stale) append(container, 'p', t('status_stale'));
+    if (result.departure_estimate_error) append(container, 'p', t(result.departure_estimate_error === 'EV_REGENERATION_CAPPED' ? 'cappedEnergy' : 'unknownMinimum'));
+    if (result.automatic_error) append(container, 'p', errorMessage({code: result.automatic_error}));
+    const summary = append(container, 'dl');
+    resultRow(summary, 'status', result.calculation_status, status => t(`status_${status}`));
+    resultRow(summary, 'lastCalculation', formatDate(result.calculated_at));
+    resultRow(summary, 'vehicle', result.profile_name);
+    resultRow(summary, 'currentSoc', result.current_soc_percent, formatNumber);
+    resultRow(summary, 'targetSoc', result.target_arrival_soc_percent, formatNumber);
+    resultRow(summary, 'requiredSoc', result.required_departure_soc_percent, formatNumber);
+    resultRow(summary, 'arrivalSoc', result.arrival_soc_percent, formatNumber);
+    resultRow(summary, 'distance', result.distance_km, formatNumber);
+    resultRow(summary, 'drivingTime', result.driving_time_minutes, formatNumber);
+    resultRow(summary, 'chargingTime', result.charging_time_minutes, formatNumber);
+    resultRow(summary, 'totalTime', result.total_time_minutes, formatNumber);
+    resultRow(summary, 'energy', result.energy_consumption_kwh, formatNumber);
+    resultRow(summary, 'arrivalEnergy', result.arrival_energy_kwh, formatNumber);
+    resultRow(summary, 'additionalCharge', result.additional_charge_kwh, formatNumber);
+    resultRow(summary, 'departAt', formatDate(result.departure_time));
+    resultRow(summary, 'estimatedArrival', formatDate(result.estimated_arrival_time));
+    resultRow(summary, 'weather', result.weather_status, status => [t(`weather_${status}`), result.weather_adjusted ? t('weatherEstimate') : ''].filter(Boolean).join(' · '));
+    resultRow(summary, 'stops', result.charging_stops_count, formatNumber);
+    if (result.stops?.length) {
+      const list = append(container, 'ol');
+      for (const stop of result.stops) {
+        const item = append(list, 'li');
+        append(item, 'strong', stop.name || t('unnamedStop'));
+        if (stop.operator) append(item, 'div', stop.operator);
+        if (stop.coordinates) append(item, 'div', `${stop.coordinates.latitude}, ${stop.coordinates.longitude}`);
+        const details = append(item, 'dl');
+        resultRow(details, 'arrivalSoc', stop.arrivalSoc, formatNumber);
+        resultRow(details, 'afterChargeSoc', stop.targetSoc, formatNumber);
+        resultRow(details, 'chargingTime', stop.durationMinutes, formatNumber);
+        const plug = stop.plugType || stop.connections?.map(connection => connection.plugType).filter(Boolean).join(', ');
+        resultRow(details, 'connectors', [stop.currentType, plug].filter(Boolean).join(' · '));
+        resultRow(details, 'chargingPower', stop.powerKw ?? stop.parkPowerKw, formatNumber);
+      }
+    }
+    show(container, true);
+  }
+
+  function errorMessage(error) {
+    const code = String(error?.code || error?.message || '');
+    const keys = {
+      INVALID_EV_PROFILE: 'invalidProfile', EV_PROFILE_MISSING: 'invalidProfile', INVALID_EV_TARGET_SOC: 'invalidTarget',
+      INVALID_EV_CONSUMPTION_CURVE: 'invalidConsumption',
+      INVALID_EV_CHARGING_CURVE: 'invalidCharging', INVALID_EV_CONNECTORS: 'invalidConnectors',
+      INVALID_EV_EFFICIENCY: 'invalidEfficiency', INVALID_EV_DEPARTURE: 'invalidDeparture',
+      INVALID_EV_WEATHER: 'invalidWeather', INVALID_EV_JOURNEY: 'invalidJourney', INVALID_EV_NAME: 'invalidJourney',
+      EV_SOC_STALE: 'socStale',
+      CONFIRM_LOCATIONS: 'confirm', INVALID_COORDINATES: 'invalid', INVALID_LOCATION: 'invalid',
+      SAVED_LOCATION_MISSING: 'invalid', NO_ROUTE: 'noRoute',
+    };
+    if (/API_KEY|PRODUCT_ACCESS/.test(code)) return t('key');
+    if (/QUOTA|BUDGET|RATE/.test(code)) return t('quota');
+    if (/^(NETWORK|TIMEOUT|DEADLINE)$/.test(code)) return t('network');
+    if (keys[code]) return t(keys[code]);
+    return t('failed').replace('__reason__', /^[A-Z][A-Z_0-9]{2,80}$/.test(code) ? code : 'EV');
+  }
+  async function run(task) {
+    if (busy) return;
+    busy = true;
+    message('');
+    const controls = [...root.querySelectorAll('button, input, select, textarea')].filter(control => !control.disabled);
+    controls.forEach(control => { control.disabled = true; });
+    try { await task(); }
+    catch (error) { message(errorMessage(error)); }
+    finally {
+      controls.forEach(control => { control.disabled = false; });
+      busy = false;
+      if (state) {
+        el('add-waypoint').disabled = waypoints.length >= state.waypointLimit;
+        profileMeta();
+        syncConnectorControls();
+      }
+    }
+  }
+
+  function localDateTime(value) {
+    const date = new Date(value);
+    if (!value || !Number.isFinite(date.getTime())) return '';
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+  }
+  function iso(id, previous) {
+    const local = value(id);
+    if (!local) return undefined;
+    return local === localDateTime(previous) ? previous : new Date(local).toISOString();
+  }
+  function selection(endpoint) {
+    const selected = endpoints.get(endpoint)?.choices.value;
+    if (!selected) throw new Error('CONFIRM_LOCATIONS');
+    return Number(selected);
+  }
+  function journeyPayload() {
+    const weatherMode = value('weather-mode');
+    const weather = weatherMode === 'manual' ? {
+      ...valuesFromForm('weather-', weatherFields),
+      validFrom: iso('valid-from', state.config?.weather?.validFrom),
+      validUntil: iso('valid-until', state.config?.weather?.validUntil),
+    } : undefined;
+    const departAt = el('now').checked ? 'now' : iso('depart', state.config?.departAt);
+    if (!departAt) throw new Error('INVALID_EV_DEPARTURE');
+    return {
+      name: value('name'),
+      options: {
+        profileId: value('profile'), strategy: value('strategy'), departAt, weatherMode, weather,
+        targetSoc: value('target') === '' ? undefined : numeric('target'),
+        criticalTargetSoc: value('critical') === '' ? undefined : numeric('critical'),
+        firstStopSoc: value('first-stop') === '' ? undefined : numeric('first-stop'),
+        chargingTimeOffsetInSec: value('overhead') === '' ? undefined : numeric('overhead'),
+        avoid: [...avoid.filter(key => el(`avoid-${key}`).checked), ...(state.config?.avoid || []).filter(key => !avoid.includes(key))],
+      },
+      selections: {
+        origin: selection('origin'), destination: selection('destination'),
+        waypoints: waypoints.map(endpoint => ({endpoint, index: selection(endpoint)})),
+      },
+    };
+  }
+  function bindControls() {
+    el('new-profile').onclick = () => openProfile();
+    el('edit-profile').onclick = () => openProfile(profileById(value('profile')));
+    el('cancel-profile').onclick = closeProfile;
+    el('profile').onchange = profileMeta;
+    el('use-connector-json').onchange = syncConnectorControls;
+    el('simple-connectors').onchange = syncConnectorControls;
+    el('add-waypoint').onclick = () => addWaypoint();
+    el('now').onchange = () => {
+      const scheduled = !el('now').checked;
+      show(el('depart-field'), scheduled);
+      el('depart').disabled = !scheduled;
+      el('depart').required = scheduled;
+    };
+    el('weather-mode').onchange = () => {
+      const manual = value('weather-mode') === 'manual';
+      show(el('weather-fields'), manual);
+      el('weather-fields').querySelectorAll('input').forEach(input => { input.disabled = !manual; });
+    };
+    el('sample-curves').onclick = () => {
+      el('consumption-curve').value = '[[0,18],[10,16],[20,14],[30,13],[40,13],[50,14],[60,14.5],[70,15],[80,16.5],[90,18],[100,20],[110,22],[120,24.5],[130,27],[140,30],[150,33]]';
+      const max = numeric('profile-maxDcKw') || numeric('ac-power');
+      if (max > 0) {
+        el('charging-curve').value = JSON.stringify([[0, max * .6], [10, max], [45, max * .8], [70, max * .5], [90, max * .25], [100, max * .1]]);
+        el('profile-expert').open = true;
+      }
+    };
+    el('editor').onsubmit = event => {
+      event.preventDefault();
+      run(async () => {
+        const profile = await Homey.emit('save_profile', profileDraft());
+        state.profiles = [...state.profiles.filter(entry => entry.id !== profile.id), profile];
+        loadProfiles(profile.id);
+        show(el('test-result'), false);
+        closeProfile();
+      });
+    };
+    el('config').onsubmit = event => {
+      event.preventDefault();
+      run(async () => {
+        const entry = await Homey.emit('save', journeyPayload());
+        if (!entry.repaired) await Homey.createDevice(entry);
+        Homey.done();
+      });
+    };
+    el('test').onclick = () => {
+      if (!el('config').reportValidity()) return;
+      run(async () => {
+        show(el('test-result'), false);
+        const result = await Homey.emit('test', journeyPayload());
+        renderResult('test-result', 'testResult', result);
+      });
+    };
+    el('config').oninput = () => show(el('test-result'), false);
+  }
+
+  Homey.emit('initialize').then(data => {
+    state = data;
+    document.documentElement.lang = state.language;
+    document.documentElement.dir = state.language === 'ar' ? 'rtl' : 'ltr';
+    Homey.setTitle(t('title'));
+    root.querySelectorAll('[data-ev]').forEach(node => { node.textContent = t(node.dataset.ev); });
+    const config = state.config || {};
+    const names = el('saved-locations');
+    option(names, state.text.home, state.text.home);
+    for (const location of state.locations) option(names, `saved:${location.id}`, location.label);
+    locationField('origin', state.text.origin, config.origin);
+    locationField('destination', state.text.destination, config.destination);
+    (config.waypoints || []).forEach(addWaypoint);
+    show(el('name-field'), !state.repair);
+    el('name').required = !state.repair;
+    el('name').value = state.name || t('journey');
+    el('target').value = config.targetSoc ?? '';
+    el('strategy').value = config.strategy || 'automaticFastest';
+    el('critical').value = config.criticalTargetSoc ?? '';
+    el('first-stop').value = config.firstStopSoc ?? '';
+    el('overhead').value = config.chargingTimeOffsetInSec ?? '';
+    el('now').checked = !config.departAt || config.departAt === 'now';
+    el('depart').value = localDateTime(config.departAt);
+    for (const key of avoid) {
+      checkbox(el('avoid'), `avoid-${key}`, t(key));
+      el(`avoid-${key}`).checked = config.avoid?.includes(key) || false;
+    }
+    numberFields('profile-basic', 'profile-', basic);
+    numberFields('profile-advanced', 'profile-', advanced);
+    numberFields('weather-numbers', 'weather-', weatherFields);
+    standardConnectors.forEach((connector, i) => checkbox(el('simple-connectors'), `connector-${i}`, connector[2]));
+    el('weather-mode').value = config.weatherMode || 'none';
+    if (config.weatherMode === 'manual') {
+      for (const [key] of weatherFields) el(`weather-${key}`).value = config.weather?.[key] ?? '';
+      el('valid-from').value = localDateTime(config.weather?.validFrom);
+      el('valid-until').value = localDateTime(config.weather?.validUntil);
+    }
+    bindControls();
+    el('weather-mode').onchange();
+    el('now').onchange();
+    loadProfiles(config.profileId);
+    if (state.lastResult?.result) {
+      renderResult('last-result', 'lastResult', state.lastResult.result, {stale: !state.lastResult.fresh});
+    } else show(el('no-result'), state.repair);
+    show(el('config'), true);
+  }).catch(error => {
+    message(state ? errorMessage(error) : Homey.__('evPair.unavailable'));
+  });
+})();
+</script>

@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Additional charging !{{is|is not}} required",
+    "nl": "Extra laden !{{is|is niet}} nodig",
+    "de": "Zusätzliches Laden !{{ist|ist nicht}} nötig",
+    "fr": "Une recharge supplémentaire !{{est|n’est pas}} nécessaire",
+    "it": "Una ricarica aggiuntiva !{{è|non è}} necessaria",
+    "sv": "Extra laddning !{{krävs|krävs inte}}",
+    "no": "Ekstra lading !{{er|er ikke}} nødvendig",
+    "es": "!{{Se necesita|No se necesita}} recarga adicional",
+    "da": "Ekstra opladning !{{er|er ikke}} påkrævet",
+    "ru": "Дополнительная зарядка !{{нужна|не нужна}}",
+    "pl": "Dodatkowe ładowanie !{{jest|nie jest}} wymagane",
+    "ko": "추가 충전 !{{필요|불필요}}",
+    "ar": "الشحن الإضافي !{{مطلوب|غير مطلوب}}",
+    "cs": "Další nabíjení !{{je|není}} nutné"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    }
+  ]
+}

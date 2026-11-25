@@ -33,6 +33,7 @@ module.exports = class TomTomDevice extends Homey.Device {
         this.error('Could not save map counter title migration', error.message);
       }
     }
+    await this.migrateEvCounters();
     this.registerCapabilityListener('button.refresh', async () => {
       try {
         await this.refresh();
@@ -43,6 +44,32 @@ module.exports = class TomTomDevice extends Homey.Device {
     this.homey.app.usageDevices.add(this);
     // Invalid accounting is shown as unknown, never as unused quota.
     await this.refresh().catch((error) => this.error('API usage unavailable', error.code || 'UPDATE_FAILED'));
+  }
+
+  async migrateEvCounters() {
+    const localized = this.getStoreValue('ev_counter_titles') === true;
+    let complete = true;
+    for (const id of ['measure_api_calls.evrouting', 'measure_api_remaining.evrouting']) {
+      try {
+        const missing = !this.hasCapability(id);
+        if (missing) {
+          this.log('Adding EV usage counter', id);
+          await this.addCapability(id);
+        }
+        if (missing || !localized) await this.setCapabilityOptions(id, capabilitiesOptions[id]);
+      } catch (error) {
+        complete = false;
+        this.error('Could not migrate EV usage counter', id, error.message);
+      }
+    }
+    if (complete && !localized) {
+      try {
+        await this.setStoreValue('ev_counter_titles', true);
+        this.log('EV usage counters ready');
+      } catch (error) {
+        this.error('Could not save EV usage counter migration', error.message);
+      }
+    }
   }
 
   refresh() {
@@ -57,6 +84,7 @@ module.exports = class TomTomDevice extends Homey.Device {
   }
 
   async write(id, value) {
+    if (id.endsWith('.evrouting') && !this.hasCapability(id)) return;
     if (!this.stopped && this.getCapabilityValue(id) !== value) await this.setCapabilityValue(id, value);
   }
 

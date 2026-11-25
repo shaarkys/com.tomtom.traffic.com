@@ -1,0 +1,41 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Estimated average consumption",
+    "nl": "Geschat gemiddeld verbruik",
+    "de": "Geschätzter Durchschnittsverbrauch",
+    "fr": "Consommation moyenne estimée",
+    "it": "Consumo medio stimato",
+    "sv": "Beräknad genomsnittsförbrukning",
+    "no": "Anslått gjennomsnittsforbruk",
+    "es": "Consumo medio estimado",
+    "da": "Anslået gennemsnitsforbrug",
+    "ru": "Расчётный средний расход",
+    "pl": "Szacowane średnie zużycie",
+    "ko": "예상 평균 소비량",
+    "ar": "متوسط الاستهلاك المقدّر",
+    "cs": "Odhad průměrné spotřeby"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "kWh/100 km",
+    "nl": "kWh/100 km",
+    "de": "kWh/100 km",
+    "fr": "kWh/100 km",
+    "it": "kWh/100 km",
+    "sv": "kWh/100 km",
+    "no": "kWh/100 km",
+    "es": "kWh/100 km",
+    "da": "kWh/100 km",
+    "ru": "kWh/100 km",
+    "pl": "kWh/100 km",
+    "ko": "kWh/100 km",
+    "ar": "kWh/100 km",
+    "cs": "kWh/100 km"
+  },
+  "decimals": 1,
+  "insights": true,
+  "icon": "/assets/capabilities/ev_energy.svg"
+}

@@ -1,0 +1,127 @@
+{
+  "title": {
+    "en": "Additional charging became necessary",
+    "nl": "Extra laden is nodig geworden",
+    "de": "Zusätzliches Laden ist nötig geworden",
+    "fr": "Une recharge supplémentaire est devenue nécessaire",
+    "it": "È diventata necessaria una ricarica aggiuntiva",
+    "sv": "Extra laddning har blivit nödvändig",
+    "no": "Ekstra lading er blitt nødvendig",
+    "es": "Ahora se necesita recarga adicional",
+    "da": "Ekstra opladning er blevet påkrævet",
+    "ru": "Потребовалась дополнительная зарядка",
+    "pl": "Konieczne stało się dodatkowe ładowanie",
+    "ko": "추가 충전이 필요해짐",
+    "ar": "أصبح الشحن الإضافي ضروريًا",
+    "cs": "Další nabíjení se stalo nutným"
+  },
+  "tokens": [
+    {
+      "name": "current_soc_percent",
+      "type": "number",
+      "title": {
+        "en": "Current battery charge (%)",
+        "nl": "Huidige acculading (%)",
+        "de": "Aktueller Akkustand (%)",
+        "fr": "Charge actuelle (%)",
+        "it": "Carica attuale (%)",
+        "sv": "Aktuell batterinivå (%)",
+        "no": "Nåværende batterinivå (%)",
+        "es": "Carga actual (%)",
+        "da": "Aktuel batteriladning (%)",
+        "ru": "Текущий заряд (%)",
+        "pl": "Aktualny poziom naładowania (%)",
+        "ko": "현재 배터리 잔량 (%)",
+        "ar": "شحن البطارية الحالي (%)",
+        "cs": "Aktuální nabití baterie (%)"
+      }
+    },
+    {
+      "name": "required_departure_soc_percent",
+      "type": "number",
+      "title": {
+        "en": "Required departure charge (%)",
+        "nl": "Benodigde vertreklading (%)",
+        "de": "Nötiger Akkustand bei Abfahrt (%)",
+        "fr": "Charge requise au départ (%)",
+        "it": "Carica necessaria alla partenza (%)",
+        "sv": "Laddnivå som krävs vid avfärd (%)",
+        "no": "Nødvendig ladenivå ved avreise (%)",
+        "es": "Carga necesaria al salir (%)",
+        "da": "Påkrævet ladning ved afgang (%)",
+        "ru": "Требуемый заряд при выезде (%)",
+        "pl": "Wymagane naładowanie przed wyjazdem (%)",
+        "ko": "출발에 필요한 충전량 (%)",
+        "ar": "الشحن المطلوب عند الانطلاق (%)",
+        "cs": "Potřebné nabití při odjezdu (%)"
+      }
+    },
+    {
+      "name": "additional_charge_kwh",
+      "type": "number",
+      "title": {
+        "en": "Extra charge before departure (kWh)",
+        "nl": "Extra lading vóór vertrek (kWh)",
+        "de": "Zusätzliche Ladung vor Abfahrt (kWh)",
+        "fr": "Recharge supplémentaire avant le départ (kWh)",
+        "it": "Ricarica aggiuntiva prima della partenza (kWh)",
+        "sv": "Extra laddning före avfärd (kWh)",
+        "no": "Ekstra lading før avreise (kWh)",
+        "es": "Recarga adicional antes de salir (kWh)",
+        "da": "Ekstra opladning før afgang (kWh)",
+        "ru": "Дополнительная зарядка перед выездом (kWh)",
+        "pl": "Dodatkowe ładowanie przed wyjazdem (kWh)",
+        "ko": "출발 전 추가 충전량 (kWh)",
+        "ar": "الشحن الإضافي قبل الانطلاق (kWh)",
+        "cs": "Energie k dobití před odjezdem (kWh)"
+      }
+    },
+    {
+      "name": "calculation_status",
+      "type": "string",
+      "title": {
+        "en": "Planning status",
+        "nl": "Planningsstatus",
+        "de": "Planungsstatus",
+        "fr": "État de la planification",
+        "it": "Stato della pianificazione",
+        "sv": "Planeringsstatus",
+        "no": "Planleggingsstatus",
+        "es": "Estado de la planificación",
+        "da": "Planlægningsstatus",
+        "ru": "Состояние планирования",
+        "pl": "Stan planowania",
+        "ko": "계획 상태",
+        "ar": "حالة التخطيط",
+        "cs": "Stav plánování"
+      }
+    },
+    {
+      "name": "calculated_at",
+      "type": "string",
+      "title": {
+        "en": "Last calculation",
+        "nl": "Laatste berekening",
+        "de": "Letzte Berechnung",
+        "fr": "Dernier calcul",
+        "it": "Ultimo calcolo",
+        "sv": "Senaste beräkning",
+        "no": "Siste beregning",
+        "es": "Último cálculo",
+        "da": "Seneste beregning",
+        "ru": "Последний расчёт",
+        "pl": "Ostatnie obliczenie",
+        "ko": "마지막 계산",
+        "ar": "آخر حساب",
+        "cs": "Poslední výpočet"
+      }
+    }
+  ],
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    }
+  ]
+}

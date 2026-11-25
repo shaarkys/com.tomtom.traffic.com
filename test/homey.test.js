@@ -7,6 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { createRequire } = require('node:module');
 const registerFlows = require('../lib/flow');
+const { registerEvFlows } = require('../lib/ev-flow');
 const { localSlot, forecast } = require('../lib/schedule');
 const { incidentTokens } = require('../lib/summary');
 const TrafficError = require('../lib/errors');
@@ -168,10 +169,12 @@ test('all Flow registrations match Compose cards and dynamic results stay execut
     routes: { calculate: async (from, to) => ({ ...snapshot(), origin: from.label, destination: to.label }) },
   };
   registerFlows(app);
+  registerEvFlows(app);
   for (const kind of ['actions', 'conditions', 'triggers']) {
     for (const filename of fs.readdirSync(path.join(root, '.homeycompose/flow', kind))) {
       const id = filename.replace('.json', '');
-      if (id !== 'route_updated') assert.ok(cards.has(id), id);
+      const definition = readJson(`.homeycompose/flow/${kind}/${filename}`);
+      if (kind !== 'triggers' || definition.args?.some((arg) => arg.name !== 'device')) assert.ok(cards.has(id), id);
     }
   }
   const args = {

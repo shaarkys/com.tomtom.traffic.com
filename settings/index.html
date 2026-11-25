@@ -7,7 +7,7 @@
 <p id="routingHelp" data-i18n="settings.routingHelp"></p>
 <p id="mapHelp" data-i18n="settings.mapHelp"></p>
 <label><input id="diagnostics" type="checkbox"> <span id="diagnosticsLabel" data-i18n="settings.diagnostics"></span></label>
-<div id="limits"></div><button id="save" data-i18n="settings.save"></button><p id="status" role="status"></p>
+<div id="limits"></div><button id="save" disabled data-i18n="settings.save"></button><p id="status" role="status"></p>
 <h2 id="usageLabel" data-i18n="settings.usage"></h2><pre id="usage"></pre>
 <h2 id="locationsLabel" data-i18n="settings.locations"></h2><div id="locations"></div>
 <p><a href="https://my.tomtom.com/" target="_blank" rel="noopener">MyTomTom</a> · <a href="https://docs.tomtom.com/legal/terms-and-conditions" target="_blank" rel="noopener" data-i18n="settings.terms"></a></p>
@@ -15,7 +15,7 @@
 function onHomeyReady(Homey) {
   Homey.ready();
   const el = id => document.getElementById(id);
-  const defaults = { routing: 18000, incidents: 2000, geocoding: 2000, discover: 1000, maps: 1000 };
+  const defaults = { routing: 18000, incidents: 2000, geocoding: 2000, discover: 1000, maps: 1000, evrouting: 500 };
   const get = key => new Promise((resolve, reject) => Homey.get(key, (error, value) => error ? reject(error) : resolve(value)));
   const set = (key, value) => new Promise((resolve, reject) => Homey.set(key, value, error => error ? reject(error) : resolve()));
   let overrides = {};
@@ -68,6 +68,7 @@ function onHomeyReady(Homey) {
     (locations || []).forEach(location => {
       const p = document.createElement('p'); p.textContent = `${location.label} — saved:${location.id}`; el('locations').appendChild(p);
     });
+    el('save').disabled = false;
   }).catch(error => { el('status').textContent = error.message; });
 }
 </script></body></html>

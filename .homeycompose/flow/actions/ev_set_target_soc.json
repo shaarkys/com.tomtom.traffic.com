@@ -1,0 +1,64 @@
+{
+  "title": {
+    "en": "Set target arrival charge",
+    "nl": "Stel de gewenste aankomstlading in",
+    "de": "Ziel-Akkustand bei Ankunft setzen",
+    "fr": "Définir la charge cible à l’arrivée",
+    "it": "Imposta la carica obiettivo all’arrivo",
+    "sv": "Ställ in önskad laddnivå vid ankomst",
+    "no": "Angi ønsket ladenivå ved ankomst",
+    "es": "Establecer la carga objetivo al llegar",
+    "da": "Angiv ønsket ladeniveau ved ankomst",
+    "ru": "Задать целевой заряд по прибытии",
+    "pl": "Ustaw docelowe naładowanie na miejscu",
+    "ko": "목표 도착 시 배터리 잔량 설정",
+    "ar": "حدّد الشحن المستهدف عند الوصول",
+    "cs": "Nastav cílové nabití při příjezdu"
+  },
+  "titleFormatted": {
+    "en": "Set target arrival charge to [[soc]]%",
+    "nl": "Stel de gewenste aankomstlading in op [[soc]]%",
+    "de": "Ziel-Akkustand bei Ankunft auf [[soc]] % setzen",
+    "fr": "Définir la charge cible à l’arrivée à [[soc]] %",
+    "it": "Imposta la carica obiettivo all’arrivo al [[soc]]%",
+    "sv": "Ställ in önskad laddnivå vid ankomst på [[soc]] %",
+    "no": "Sett ønsket ladenivå ved ankomst til [[soc]] %",
+    "es": "Establecer la carga objetivo al llegar en [[soc]] %",
+    "da": "Angiv det ønskede ladeniveau ved ankomst til [[soc]] %",
+    "ru": "Задать целевой заряд по прибытии [[soc]] %",
+    "pl": "Ustaw docelowe naładowanie na miejscu na [[soc]]%",
+    "ko": "목표 도착 시 배터리 잔량을 [[soc]]%로 설정",
+    "ar": "اضبط الشحن المستهدف عند الوصول على [[soc]]٪",
+    "cs": "Nastav cílové nabití při příjezdu na [[soc]] %"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    },
+    {
+      "name": "soc",
+      "type": "number",
+      "title": {
+        "en": "Battery charge (%)",
+        "nl": "Acculading (%)",
+        "de": "Akkustand (%)",
+        "fr": "Charge (%)",
+        "it": "Carica (%)",
+        "sv": "Laddnivå (%)",
+        "no": "Ladenivå (%)",
+        "es": "Carga (%)",
+        "da": "Ladeniveau (%)",
+        "ru": "Заряд (%)",
+        "pl": "Naładowanie (%)",
+        "ko": "배터리 잔량 (%)",
+        "ar": "شحن البطارية (%)",
+        "cs": "Nabití baterie (%)"
+      },
+      "min": 0,
+      "max": 99.9,
+      "step": 0.1
+    }
+  ]
+}

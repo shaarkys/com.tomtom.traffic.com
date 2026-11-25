@@ -1,0 +1,42 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Required departure charge",
+    "nl": "Benodigde vertreklading",
+    "de": "Nötiger Akkustand bei Abfahrt",
+    "fr": "Charge requise au départ",
+    "it": "Carica necessaria alla partenza",
+    "sv": "Laddnivå som krävs vid avfärd",
+    "no": "Nødvendig ladenivå ved avreise",
+    "es": "Carga necesaria al salir",
+    "da": "Påkrævet ladning ved afgang",
+    "ru": "Требуемый заряд при выезде",
+    "pl": "Wymagane naładowanie przed wyjazdem",
+    "ko": "출발에 필요한 충전량",
+    "ar": "الشحن المطلوب عند الانطلاق",
+    "cs": "Potřebné nabití při odjezdu"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "de": "%",
+    "fr": "%",
+    "it": "%",
+    "sv": "%",
+    "no": "%",
+    "es": "%",
+    "da": "%",
+    "ru": "%",
+    "pl": "%",
+    "ko": "%",
+    "ar": "%",
+    "cs": "%"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/ev_battery.svg"
+}

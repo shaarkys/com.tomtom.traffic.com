@@ -1,0 +1,121 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Weather model",
+    "nl": "Weermodel",
+    "de": "Wettermodell",
+    "fr": "Modèle météo",
+    "it": "Modello meteo",
+    "sv": "Vädermodell",
+    "no": "Værmodell",
+    "es": "Modelo meteorológico",
+    "da": "Vejrmodel",
+    "ru": "Модель учёта погоды",
+    "pl": "Model pogody",
+    "ko": "날씨 모델",
+    "ar": "نموذج الطقس",
+    "cs": "Model počasí"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "values": [
+    {
+      "id": "none",
+      "title": {
+        "en": "Base model",
+        "nl": "Basismodel",
+        "de": "Basismodell",
+        "fr": "Modèle de base",
+        "it": "Modello base",
+        "sv": "Grundmodell",
+        "no": "Basismodell",
+        "es": "Modelo base",
+        "da": "Grundmodel",
+        "ru": "Базовая модель",
+        "pl": "Model bazowy",
+        "ko": "기본 모델",
+        "ar": "النموذج الأساسي",
+        "cs": "Základní model"
+      }
+    },
+    {
+      "id": "manual",
+      "title": {
+        "en": "Manual input",
+        "nl": "Handmatige invoer",
+        "de": "Manuelle Eingabe",
+        "fr": "Saisie manuelle",
+        "it": "Input manuale",
+        "sv": "Manuell inmatning",
+        "no": "Manuell inndata",
+        "es": "Entrada manual",
+        "da": "Manuel indtastning",
+        "ru": "Ручной ввод",
+        "pl": "Dane ręczne",
+        "ko": "수동 입력",
+        "ar": "إدخال يدوي",
+        "cs": "Ruční zadání"
+      }
+    },
+    {
+      "id": "external",
+      "title": {
+        "en": "Flow input",
+        "nl": "Invoer via Flow",
+        "de": "Eingabe per Flow",
+        "fr": "Saisie via un Flow",
+        "it": "Input da Flow",
+        "sv": "Indata från Flow",
+        "no": "Inndata fra Flow",
+        "es": "Entrada desde un Flow",
+        "da": "Input fra Flow",
+        "ru": "Данные из Flow",
+        "pl": "Dane z Flow",
+        "ko": "Flow 입력",
+        "ar": "إدخال من Flow",
+        "cs": "Vstup z Flow"
+      }
+    },
+    {
+      "id": "missing",
+      "title": {
+        "en": "Base model · weather missing",
+        "nl": "Basismodel · weer ontbreekt",
+        "de": "Basismodell · Wetterdaten fehlen",
+        "fr": "Modèle de base · météo manquante",
+        "it": "Modello base · meteo assente",
+        "sv": "Grundmodell · väderdata saknas",
+        "no": "Basismodell · værdata mangler",
+        "es": "Modelo base · sin datos del tiempo",
+        "da": "Grundmodel · vejrdata mangler",
+        "ru": "Базовая модель · нет данных о погоде",
+        "pl": "Model bazowy · brak danych o pogodzie",
+        "ko": "기본 모델 · 날씨 데이터 없음",
+        "ar": "النموذج الأساسي · بيانات الطقس مفقودة",
+        "cs": "Základní model · chybí údaje o počasí"
+      }
+    },
+    {
+      "id": "stale",
+      "title": {
+        "en": "Base model · weather expired",
+        "nl": "Basismodel · weer verlopen",
+        "de": "Basismodell · Wetterdaten abgelaufen",
+        "fr": "Modèle de base · météo périmée",
+        "it": "Modello base · meteo scaduto",
+        "sv": "Grundmodell · väderdata för gamla",
+        "no": "Basismodell · værdata utløpt",
+        "es": "Modelo base · datos meteorológicos caducados",
+        "da": "Grundmodel · vejrdata udløbet",
+        "ru": "Базовая модель · данные о погоде устарели",
+        "pl": "Model bazowy · dane pogodowe wygasły",
+        "ko": "기본 모델 · 날씨 데이터 만료",
+        "ar": "النموذج الأساسي · انتهت صلاحية بيانات الطقس",
+        "cs": "Základní model · údaje o počasí vypršely"
+      }
+    }
+  ],
+  "insights": false,
+  "icon": "/assets/capabilities/ev_weather.svg"
+}

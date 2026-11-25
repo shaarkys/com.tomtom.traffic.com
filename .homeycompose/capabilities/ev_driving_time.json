@@ -1,0 +1,42 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Estimated driving time",
+    "nl": "Geschatte rijtijd",
+    "de": "Geschätzte Fahrzeit",
+    "fr": "Temps de conduite estimé",
+    "it": "Tempo di guida stimato",
+    "sv": "Beräknad körtid",
+    "no": "Anslått kjøretid",
+    "es": "Tiempo de conducción estimado",
+    "da": "Anslået køretid",
+    "ru": "Расчётное время вождения",
+    "pl": "Szacowany czas jazdy",
+    "ko": "예상 주행 시간",
+    "ar": "وقت القيادة المقدّر",
+    "cs": "Odhad doby jízdy"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "min",
+    "nl": "min",
+    "de": "Min.",
+    "fr": "min",
+    "it": "min",
+    "sv": "min",
+    "no": "min",
+    "es": "min",
+    "da": "min",
+    "ru": "мин",
+    "pl": "min",
+    "ko": "분",
+    "ar": "دقيقة",
+    "cs": "min"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/measure_travel_time.svg"
+}

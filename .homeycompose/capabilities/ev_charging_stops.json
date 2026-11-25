@@ -1,0 +1,26 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Charging stops",
+    "nl": "Laadstops",
+    "de": "Ladestopps",
+    "fr": "Arrêts de recharge",
+    "it": "Soste di ricarica",
+    "sv": "Laddstopp",
+    "no": "Ladestopp",
+    "es": "Paradas de recarga",
+    "da": "Ladestop",
+    "ru": "Остановки для зарядки",
+    "pl": "Postoje na ładowanie",
+    "ko": "충전 정차 횟수",
+    "ar": "محطات التوقف للشحن",
+    "cs": "Zastávky na nabíjení"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "decimals": 0,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/ev_charging_stop.svg"
+}

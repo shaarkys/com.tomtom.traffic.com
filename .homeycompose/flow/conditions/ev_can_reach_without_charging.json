@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Destination !{{is|is not}} reachable without charging",
+    "nl": "Bestemming !{{is|is niet}} bereikbaar zonder laden",
+    "de": "Das Ziel !{{ist|ist nicht}} ohne Laden erreichbar",
+    "fr": "La destination !{{est|n’est pas}} accessible sans recharge",
+    "it": "La destinazione !{{è|non è}} raggiungibile senza ricarica",
+    "sv": "Målet !{{kan|kan inte}} nås utan laddning",
+    "no": "Målet !{{kan|kan ikke}} nås uten lading",
+    "es": "El destino !{{es|no es}} alcanzable sin recargar",
+    "da": "Målet !{{kan|kan ikke}} nås uden opladning",
+    "ru": "Пункт назначения !{{достижим|недостижим}} без зарядки",
+    "pl": "Cel !{{jest|nie jest}} osiągalny bez ładowania",
+    "ko": "충전 없이 목적지에 !{{갈 수 있음|갈 수 없음}}",
+    "ar": "!{{يمكن|لا يمكن}} الوصول إلى الوجهة دون شحن",
+    "cs": "Do cíle !{{lze|nelze}} dojet bez nabíjení"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    }
+  ]
+}

@@ -20,7 +20,8 @@
       "incidents": "Incidents",
       "geocoding": "Geocoding",
       "discover": "Places search",
-      "maps": "Map display"
+      "maps": "Map display",
+      "evrouting": "EV routing"
     }
   },
   "cs": {
@@ -44,7 +45,8 @@
       "incidents": "Dopravní události",
       "geocoding": "Geokódování",
       "discover": "Vyhledávání míst",
-      "maps": "Zobrazení map"
+      "maps": "Zobrazení map",
+      "evrouting": "Výpočet tras pro elektromobily"
     }
   }
 }

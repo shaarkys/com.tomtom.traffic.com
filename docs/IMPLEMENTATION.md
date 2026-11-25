@@ -1,5 +1,9 @@
 # Implementation and verification — 2026-11-17
 
+## Unreleased — EV Journey Planner
+
+Add an on-demand EV Journey device with reusable vehicle profiles, battery and weather input from Advanced Flow, estimated departure charge, charging stops and separate EV request counters. Pair or repair a journey to configure it and view individual stops. The EV device camera and dedicated dashboard widget display the selected itinerary and its charging stops. [Setup, calculation rules and example Flows](EV_JOURNEYS.md).
+
 The architecture was approved, API testing was authorized, and Insights was explicitly enabled by the user. This document supersedes the proposal's deferred alternatives/profiles, disabled Insights, strict optional-incident-field rejection and direct incident-ID lookup assumptions. App/package identity and version remain `com.tomtom.traffic.com` / `1.0.0`. No new production dependencies were added.
 
 ## Current implementation
@@ -72,7 +76,7 @@ The former client explicitly sent `maxPathAlternativeRoutes: 0` and parsed only 
 
 These map to Orbis `routeType`, `vehicleEngineType` and `maxPathAlternativeRoutes`. Existing missing settings/arguments use the original defaults. Device avoid-tolls/motorways/ferries settings combine with these options in the same request. Preference changes invalidate old route state without changing device identity. Request-sharing keys include all preferences and avoid values.
 
-Electric mode sends the provider's documented engine preference; it is labeled **basic electric routing**, not battery-aware or charging-optimized routing. No SOC, charging stops, energy-consumption model or station selection is implemented. No additional vehicle fields are required for this basic documented preference. A different route is not guaranteed merely because the engine parameter changed. `short` can take longer or time out for long journeys; the client does not silently switch it to `fast`.
+The Route driver's **basic electric routing** sends the provider's engine preference. It requires no additional vehicle fields. Battery-aware calculations and charging stops are available through the separate EV Journey driver. A different route is not guaranteed merely because the engine parameter changed. `short` can take longer or time out for long journeys; the client does not silently switch it to `fast`.
 
 Alternatives are returned in the same routing request. Fewer than requested, including none, is valid. Device capabilities and normal incident triggers remain tied to the primary route. Each alternative is normalized from its own summary/geometry/sections; incidents are not mixed across routes.
 

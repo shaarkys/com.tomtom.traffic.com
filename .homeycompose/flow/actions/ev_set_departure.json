@@ -1,0 +1,93 @@
+{
+  "title": {
+    "en": "Set EV journey departure time",
+    "nl": "Stel de vertrektijd van de EV-reis in",
+    "de": "Abfahrtszeit für die E-Auto-Fahrt setzen",
+    "fr": "Définir l’heure de départ du trajet électrique",
+    "it": "Imposta l’orario di partenza del viaggio",
+    "sv": "Ställ in avgångstid för elbilsresan",
+    "no": "Angi avreisetid for elbilreisen",
+    "es": "Establecer la hora de salida del viaje eléctrico",
+    "da": "Angiv afgangstid for elbilturen",
+    "ru": "Задать время выезда электромобиля",
+    "pl": "Ustaw czas wyjazdu samochodem elektrycznym",
+    "ko": "전기차 여정 출발 시간 설정",
+    "ar": "حدّد وقت انطلاق الرحلة الكهربائية",
+    "cs": "Nastav čas odjezdu elektromobilem"
+  },
+  "titleFormatted": {
+    "en": "Set EV journey departure to [[departure]]",
+    "nl": "Stel het vertrek van de EV-reis in op [[departure]]",
+    "de": "Abfahrt für die E-Auto-Fahrt auf [[departure]] setzen",
+    "fr": "Fixer le départ du trajet électrique à [[departure]]",
+    "it": "Imposta la partenza del viaggio a [[departure]]",
+    "sv": "Ställ in elbilsresans avfärd på [[departure]]",
+    "no": "Sett avreise for elbilreisen til [[departure]]",
+    "es": "Fijar la salida del viaje eléctrico en [[departure]]",
+    "da": "Angiv elbilturens afgang til [[departure]]",
+    "ru": "Задать время выезда [[departure]]",
+    "pl": "Ustaw wyjazd samochodem elektrycznym na [[departure]]",
+    "ko": "전기차 여정 출발 시간을 [[departure]]로 설정",
+    "ar": "حدّد انطلاق الرحلة الكهربائية في [[departure]]",
+    "cs": "Nastav odjezd elektromobilem na [[departure]]"
+  },
+  "hint": {
+    "en": "Enter now or an ISO date and time with a time zone, such as 2027-05-20T09:00:00+02:00.",
+    "nl": "Voer now of een ISO-datum en -tijd met tijdzone in, bijvoorbeeld 2027-05-20T09:00:00+02:00.",
+    "de": "Gib now oder ein ISO-Datum mit Uhrzeit und Zeitzone ein, etwa 2027-05-20T09:00:00+02:00.",
+    "fr": "Saisissez now ou une date et une heure ISO avec fuseau horaire, par exemple 2027-05-20T09:00:00+02:00.",
+    "it": "Inserisci now o una data e un’ora ISO con fuso orario, per esempio 2027-05-20T09:00:00+02:00.",
+    "sv": "Ange now eller ett ISO-datum med tid och tidszon, till exempel 2027-05-20T09:00:00+02:00.",
+    "no": "Skriv inn now eller ISO-dato og klokkeslett med tidssone, for eksempel 2027-05-20T09:00:00+02:00.",
+    "es": "Introduce now o una fecha y hora ISO con zona horaria, como 2027-05-20T09:00:00+02:00.",
+    "da": "Angiv now eller en ISO-dato med klokkeslæt og tidszone, f.eks. 2027-05-20T09:00:00+02:00.",
+    "ru": "Введите now или дату и время ISO с часовым поясом, например 2027-05-20T09:00:00+02:00.",
+    "pl": "Wpisz now lub datę i godzinę ISO ze strefą czasową, np. 2027-05-20T09:00:00+02:00.",
+    "ko": "now 또는 시간대를 포함한 ISO 날짜와 시간을 입력하세요. 예 2027-05-20T09:00:00+02:00.",
+    "ar": "أدخل now أو تاريخًا ووقتًا بتنسيق ISO مع المنطقة الزمنية مثل 2027-05-20T09:00:00+02:00.",
+    "cs": "Zadejte now nebo datum a čas ISO s časovým pásmem, například 2027-05-20T09:00:00+02:00."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    },
+    {
+      "name": "departure",
+      "type": "text",
+      "title": {
+        "en": "Departure time",
+        "nl": "Vertrektijd",
+        "de": "Abfahrtszeit",
+        "fr": "Heure de départ",
+        "it": "Orario di partenza",
+        "sv": "Avgångstid",
+        "no": "Avreisetid",
+        "es": "Hora de salida",
+        "da": "Afgangstid",
+        "ru": "Время выезда",
+        "pl": "Czas wyjazdu",
+        "ko": "출발 시간",
+        "ar": "وقت الانطلاق",
+        "cs": "Čas odjezdu"
+      },
+      "placeholder": {
+        "en": "2027-05-20T09:00:00+02:00",
+        "nl": "2027-05-20T09:00:00+02:00",
+        "de": "2027-05-20T09:00:00+02:00",
+        "fr": "2027-05-20T09:00:00+02:00",
+        "it": "2027-05-20T09:00:00+02:00",
+        "sv": "2027-05-20T09:00:00+02:00",
+        "no": "2027-05-20T09:00:00+02:00",
+        "es": "2027-05-20T09:00:00+02:00",
+        "da": "2027-05-20T09:00:00+02:00",
+        "ru": "2027-05-20T09:00:00+02:00",
+        "pl": "2027-05-20T09:00:00+02:00",
+        "ko": "2027-05-20T09:00:00+02:00",
+        "ar": "2027-05-20T09:00:00+02:00",
+        "cs": "2027-05-20T09:00:00+02:00"
+      }
+    }
+  ]
+}

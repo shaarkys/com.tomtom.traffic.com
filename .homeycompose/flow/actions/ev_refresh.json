@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Refresh EV journey",
+    "nl": "Vernieuw de EV-reis",
+    "de": "E-Auto-Fahrt aktualisieren",
+    "fr": "Actualiser le trajet électrique",
+    "it": "Aggiorna il viaggio in auto elettrica",
+    "sv": "Uppdatera elbilsresan",
+    "no": "Oppdater elbilreisen",
+    "es": "Actualizar el viaje en vehículo eléctrico",
+    "da": "Opdater elbilturen",
+    "ru": "Обновить поездку на электромобиле",
+    "pl": "Odśwież podróż samochodem elektrycznym",
+    "ko": "전기차 여정 새로 고침",
+    "ar": "حدّث رحلة السيارة الكهربائية",
+    "cs": "Přepočítej cestu elektromobilem"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Estimated arrival charge",
+    "nl": "Geschatte aankomstlading",
+    "de": "Geschätzter Akkustand bei Ankunft",
+    "fr": "Charge estimée à l’arrivée",
+    "it": "Carica prevista all’arrivo",
+    "sv": "Beräknad laddnivå vid ankomst",
+    "no": "Anslått ladenivå ved ankomst",
+    "es": "Carga estimada al llegar",
+    "da": "Anslået ladning ved ankomst",
+    "ru": "Ожидаемый заряд по прибытии",
+    "pl": "Szacowane naładowanie na miejscu",
+    "ko": "예상 도착 시 배터리 잔량",
+    "ar": "الشحن المقدّر عند الوصول",
+    "cs": "Odhad nabití při příjezdu"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "de": "%",
+    "fr": "%",
+    "it": "%",
+    "sv": "%",
+    "no": "%",
+    "es": "%",
+    "da": "%",
+    "ru": "%",
+    "pl": "%",
+    "ko": "%",
+    "ar": "%",
+    "cs": "%"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": true,
+  "max": 100,
+  "icon": "/assets/capabilities/ev_battery.svg"
+}

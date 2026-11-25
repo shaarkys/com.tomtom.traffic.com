@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="widget.css">
+  <script src="widget.js" defer></script>
+</head>
+<body class="homey-widget-full">
+  <main>
+    <header>
+      <h1 id="name" data-i18n="title" dir="auto"></h1>
+      <p id="status" class="badge" role="status" hidden></p>
+    </header>
+    <dl id="metrics" class="metrics" hidden>
+      <div><dt data-i18n="currentSoc"></dt><dd id="currentSoc">—</dd></div>
+      <div><dt data-i18n="requiredDepartureSoc"></dt><dd id="requiredDepartureSoc">—</dd></div>
+      <div><dt data-i18n="arrivalSoc"></dt><dd id="arrivalSoc">—</dd></div>
+      <div><dt data-i18n="chargingStops"></dt><dd id="chargingStops">—</dd></div>
+      <div><dt data-i18n="journeyMinutes"></dt><dd id="journeyMinutes">—</dd></div>
+      <div><dt data-i18n="distanceKm"></dt><dd id="distanceKm">—</dd></div>
+    </dl>
+    <section id="map-panel" class="map-panel" hidden>
+      <img alt="" id="map" hidden>
+      <p id="map-message"></p>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <footer id="controls" hidden>
+      <p id="updated"></p>
+      <button id="refresh" type="button" data-i18n="calculate" disabled></button>
+    </footer>
+  </main>
+</body>
+</html>

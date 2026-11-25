@@ -6,7 +6,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { createRequire } = require('node:module');
+const { EventEmitter } = require('node:events');
 const { RequestManager, CAPS } = require('../lib/request-manager');
+const { EvPlanner } = require('../lib/ev-planner');
 
 const english = require('../locales/en.json');
 
@@ -94,7 +96,7 @@ test('usage snapshot follows reservation window, budgets and persistence without
   const usage = manager.getUsage();
   assert.equal(usage.products.routing.remaining, 0);
   assert.equal(usage.products.incidents.remaining, 0);
-  assert.equal(usage.total.remaining, CAPS.geocoding + CAPS.discover + CAPS.maps);
+  assert.equal(usage.total.remaining, CAPS.geocoding + CAPS.discover + CAPS.maps + CAPS.evrouting);
   assert.equal(usage.total.used, 5);
 });
 
@@ -118,7 +120,7 @@ test('account pairing has stable identity and counter capabilities expose Insigh
   driver.homey = { __: translate };
   assert.deepEqual(await driver.onPairListDevices(), await driver.onPairListDevices());
   const manifest = json('drivers/tomtom/driver.compose.json');
-  assert.equal(manifest.capabilities.length, 14);
+  assert.equal(manifest.capabilities.length, 16);
   for (const base of ['measure_api_calls', 'measure_api_remaining']) {
     assert.equal(json(`.homeycompose/capabilities/${base}.json`).insights, true);
     for (const product of ['total', ...Object.keys(CAPS)]) assert.ok(manifest.capabilities.includes(`${base}.${product}`));
@@ -219,7 +221,7 @@ test('app scheduler refreshes usage even if a route tick fails and stops on shut
   assert.equal(timers.length, 2);
 });
 
-test('existing account devices gain map counters once without resetting the ledger', async () => {
+test('existing account devices gain map and EV counters once without resetting the ledger', async () => {
   const requests = new RequestManager({ settings: settings() });
   requests.reserve('maps', false);
   const { device, values } = deviceHarness(requests);
@@ -232,9 +234,10 @@ test('existing account devices gain map counters once without resetting the ledg
   await device.onInit();
   await device.onUninit();
   await device.onInit();
-  assert.equal(additions, 2);
+  assert.equal(additions, 4);
   assert.equal(values['measure_api_calls.maps'], 1);
   assert.equal(values['measure_api_remaining.maps'], CAPS.maps - 1);
+  assert.equal(values['measure_api_remaining.evrouting'], CAPS.evrouting);
 });
 
 test('an existing map counter retries a failed title update on restart without interrupting accounting', async () => {
@@ -253,8 +256,131 @@ test('an existing map counter retries a failed title update on restart without i
   assert.equal(device.getStoreValue('localized_map_counter_titles'), true);
   await device.onUninit();
   await device.onInit();
-  assert.equal(titles.length, 4);
+  assert.equal(titles.length, 6);
   assert.ok(titles.every(Boolean));
+});
+
+test('partial EV counter migration leaves old counters usable and retries the missing capability', async () => {
+  const requests = new RequestManager({ settings: settings({ request_caps: { routing: 9 } }) });
+  requests.reserve('evrouting', false);
+  requests.reserve('routing', false);
+  const { device, values } = deviceHarness(requests);
+  const missing = new Set(['measure_api_calls.evrouting', 'measure_api_remaining.evrouting']);
+  let interrupt = true;
+  device.hasCapability = (id) => !missing.has(id);
+  device.addCapability = async (id) => {
+    if (interrupt && id === 'measure_api_calls.evrouting') throw new Error('Capability temporarily unavailable');
+    missing.delete(id);
+  };
+  await device.onInit();
+  assert.equal(values['measure_api_remaining.routing'], 8);
+  assert.equal(values['measure_api_calls.evrouting'], undefined);
+  assert.equal(device.getStoreValue('ev_counter_titles'), undefined);
+  interrupt = false;
+  await device.onUninit(); await device.onInit();
+  assert.equal(values['measure_api_calls.evrouting'], 1);
+  assert.equal(values['measure_api_remaining.evrouting'], CAPS.evrouting - 1);
+  assert.equal(device.getStoreValue('ev_counter_titles'), true);
+});
+
+test('EV retry and Retry-After share the historical ledger without blocking other products', async () => {
+  let now = Date.now();
+  const requests = new RequestManager({ settings: settings({ request_caps: { evrouting: 3 } }), spacing: 0, now: () => now });
+  const replies = [503, 429, 403];
+  const planner = new EvPlanner(requests, () => 'fixture-only', async () => {
+    const status = replies.shift();
+    return new Response(null, { status, headers: status === 429 ? { 'Retry-After': '2' } : {} });
+  });
+  const journey = { origin: { latitude: 50, longitude: 14 }, destination: { latitude: 51, longitude: 15 } };
+  const profile = {
+    name: 'AC test',
+    capacityKwh: 50,
+    currentSoc: 20,
+    targetSoc: 10,
+    stopSoc: 5,
+    maxDcKw: 0,
+    consumptionCurve: [[50, 15]],
+    connectors: [{ currentType: 'AC1', plugTypes: ['SAE_J1772'], maxPowerInkW: 3 }],
+  };
+  await assert.rejects(planner.calculate(journey, profile), /RATE_OR_QUOTA_LIMIT/);
+  await assert.rejects(planner.calculate(journey, profile), /RATE_OR_QUOTA_LIMIT/);
+  assert.deepEqual(requests.getUsage().products.evrouting, { limit: 3, used: 2, remaining: 1 });
+  await requests.request('routing', async () => {});
+  now += 2000;
+  await assert.rejects(planner.calculate(journey, profile), /PRODUCT_ACCESS_DENIED/);
+  assert.equal(requests.getUsage().products.evrouting.remaining, 0);
+  assert.equal(requests.getUsage().products.routing.used, 1);
+  const restored = new RequestManager({ settings: requests.settings, spacing: 0 });
+  await assert.rejects(restored.request('evrouting', async () => assert.fail('local budget exhausted')), /QUOTA_LIMIT/);
+  requests.close();
+  restored.close();
+});
+
+test('a 35-second EV request leaves an ordinary routing request free to start at the next shared pacing slot', async () => {
+  const start = Date.now();
+  let now = start;
+  const pending = new Map();
+  const timers = {
+    setTimeout(fn, delay) {
+      pending.set(fn, now + delay); return fn;
+    },
+    clearTimeout(fn) {
+      pending.delete(fn);
+    },
+  };
+  const manager = new RequestManager({ settings: settings(), now: () => now, timers });
+  const release = Promise.withResolvers();
+  const ev = manager.request('evrouting', () => release.promise);
+  let trafficStart;
+  const traffic = manager.request('routing', async () => {
+    trafficStart = now;
+  });
+  assert.equal(trafficStart, undefined);
+  now += 1000;
+  for (const [callback, due] of pending) {
+    if (due === now) {
+      pending.delete(callback); callback();
+    }
+  }
+  assert.equal(trafficStart, start + 1000);
+  await traffic;
+  now = start + 35000;
+  release.resolve();
+  await ev;
+  assert.equal(manager.getUsage().products.evrouting.used, 1);
+  assert.equal(manager.getUsage().products.routing.used, 1);
+  manager.close();
+});
+
+test('EV 503 Retry-After defers further attempts until the provider deadline', async () => {
+  let now = Date.now();
+  const requests = new RequestManager({ settings: settings(), spacing: 0, now: () => now });
+  let attempts = 0;
+  const planner = new EvPlanner(requests, () => 'fixture', async () => {
+    attempts += 1;
+    return new Response(null, { status: 503, headers: { 'Retry-After': '120' } });
+  });
+  const journey = { origin: { latitude: 49, longitude: 14 }, destination: { latitude: 50, longitude: 15 } };
+  const profile = {
+    name: 'Test',
+    capacityKwh: 60,
+    currentSoc: 70,
+    targetSoc: 10,
+    stopSoc: 5,
+    maxDcKw: 100,
+    consumptionCurve: [[50, 15]],
+    connectors: [{ currentType: 'DC', plugTypes: ['CHAdeMO'] }],
+  };
+  await assert.rejects(planner.calculate(journey, profile), /HTTP_503/);
+  assert.equal(attempts, 1);
+  now += 119999;
+  await assert.rejects(planner.calculate(journey, profile), /HTTP_503/);
+  assert.equal(attempts, 1);
+  await requests.request('routing', async () => {});
+  now += 1;
+  await assert.rejects(planner.calculate(journey, profile), /HTTP_503/);
+  assert.equal(attempts, 2);
+  requests.close();
 });
 
 test('summary language follows Homey unless an existing override was selected', () => {
@@ -269,4 +395,48 @@ test('summary language follows Homey unless an existing override was selected', 
   }
   store.set('summary_language', 'auto');
   assert.equal(app.language(), 'ar');
+});
+
+test('replacing or removing the API key invalidates EV work and preserves the shared ledger and user caps', async () => {
+  const App = homeyClass('app.js');
+  const app = new App();
+  const bus = Object.assign(new EventEmitter(), settings({ api_key: 'test-first', request_caps: { routing: 12, evrouting: 7 } }));
+  const card = {
+    registerRunListener() {
+      return this;
+    },
+    registerArgumentAutocompleteListener() {},
+  };
+  app.homey = {
+    settings: bus,
+    flow: { getDeviceTriggerCard: () => card, getActionCard: () => card, getConditionCard: () => card },
+    setTimeout: () => 1,
+    clearTimeout: () => {},
+  };
+  app.log = () => {};
+  await app.onInit();
+  app.requests.reserve('evrouting', false);
+  const firstAccount = app.evAccount;
+  const pending = Promise.withResolvers();
+  app.evCalculations.calculate = () => pending.promise;
+  const result = app.evCalculate({}, {});
+  let invalidations = 0;
+  app.evDevices.add({
+    inputsChanged: async () => {
+      invalidations += 1;
+    },
+  });
+  bus.set('api_key', 'test-second');
+  bus.emit('set', 'api_key');
+  pending.resolve({});
+  await assert.rejects(result, /EV_INPUT_CHANGED/);
+  assert.notEqual(app.evAccount, firstAccount);
+  assert.equal(app.requests.getUsage().products.evrouting.used, 1);
+  assert.equal(app.requests.getUsage().products.routing.limit, 12);
+  bus.set('api_key', null);
+  bus.emit('unset', 'api_key');
+  assert.equal(invalidations, 2);
+  await app.onUninit();
+  assert.equal(bus.listenerCount('set'), 0);
+  assert.equal(bus.listenerCount('unset'), 0);
 });

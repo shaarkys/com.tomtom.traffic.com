@@ -1,0 +1,43 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Current battery charge",
+    "nl": "Huidige acculading",
+    "de": "Aktueller Akkustand",
+    "fr": "Charge actuelle",
+    "it": "Carica attuale",
+    "sv": "Aktuell batterinivå",
+    "no": "Nåværende batterinivå",
+    "es": "Carga actual",
+    "da": "Aktuel batteriladning",
+    "ru": "Текущий заряд",
+    "pl": "Aktualny poziom naładowania",
+    "ko": "현재 배터리 잔량",
+    "ar": "شحن البطارية الحالي",
+    "cs": "Aktuální nabití baterie"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "de": "%",
+    "fr": "%",
+    "it": "%",
+    "sv": "%",
+    "no": "%",
+    "es": "%",
+    "da": "%",
+    "ru": "%",
+    "pl": "%",
+    "ko": "%",
+    "ar": "%",
+    "cs": "%"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": true,
+  "max": 100,
+  "icon": "/assets/capabilities/ev_battery.svg"
+}

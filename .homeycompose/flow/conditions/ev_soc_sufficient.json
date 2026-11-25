@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Current charge !{{is|is not}} sufficient for the plan",
+    "nl": "Actuele lading !{{is|is niet}} voldoende voor de geplande reis",
+    "de": "Der aktuelle Akkustand !{{reicht|reicht nicht}} für die geplante Fahrt",
+    "fr": "La charge actuelle !{{suffit|ne suffit pas}} pour le trajet prévu",
+    "it": "La carica attuale !{{è|non è}} sufficiente per il viaggio pianificato",
+    "sv": "Aktuell laddnivå !{{räcker|räcker inte}} för den planerade resan",
+    "no": "Nåværende ladenivå !{{er|er ikke}} tilstrekkelig for den planlagte reisen",
+    "es": "La carga actual !{{es|no es}} suficiente para el viaje previsto",
+    "da": "Den aktuelle ladning !{{rækker|rækker ikke}} til den planlagte tur",
+    "ru": "Текущего заряда !{{достаточно|недостаточно}} для запланированной поездки",
+    "pl": "Aktualne naładowanie !{{wystarcza|nie wystarcza}} na zaplanowaną podróż",
+    "ko": "현재 충전량으로 계획대로 !{{운행 가능|운행 불가}}",
+    "ar": "الشحن الحالي !{{يكفي|لا يكفي}} للرحلة المخططة",
+    "cs": "Aktuální nabití !{{stačí|nestačí}} pro plánovanou cestu"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    }
+  ]
+}

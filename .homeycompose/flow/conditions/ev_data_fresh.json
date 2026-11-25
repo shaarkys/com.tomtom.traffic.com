@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "EV journey data !{{is|is not}} current",
+    "nl": "Gegevens van de EV-reis !{{zijn|zijn niet}} actueel",
+    "de": "Die E-Auto-Fahrtdaten !{{sind|sind nicht}} aktuell",
+    "fr": "Les données du trajet électrique !{{sont|ne sont pas}} à jour",
+    "it": "I dati del viaggio !{{sono|non sono}} aggiornati",
+    "sv": "Elbilsresans data !{{är|är inte}} aktuella",
+    "no": "Data for elbilreisen !{{er|er ikke}} oppdatert",
+    "es": "Los datos del viaje eléctrico !{{están|no están}} actualizados",
+    "da": "Data for elbilturen !{{er|er ikke}} aktuelle",
+    "ru": "Данные поездки !{{актуальны|неактуальны}}",
+    "pl": "Dane podróży !{{są|nie są}} aktualne",
+    "ko": "전기차 여정 데이터가 !{{최신임|오래됨}}",
+    "ar": "بيانات الرحلة الكهربائية !{{حديثة|غير حديثة}}",
+    "cs": "Údaje o cestě elektromobilem !{{jsou|nejsou}} aktuální"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    }
+  ]
+}

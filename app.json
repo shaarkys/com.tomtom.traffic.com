@@ -114,6 +114,1045 @@
     "triggers": [
       {
         "title": {
+          "en": "EV journey became infeasible",
+          "nl": "De EV-reis is onhaalbaar geworden",
+          "de": "Die E-Auto-Fahrt ist nicht mehr durchführbar",
+          "fr": "Le trajet électrique est devenu irréalisable",
+          "it": "Il viaggio non è più fattibile",
+          "sv": "Elbilsresan är inte längre genomförbar",
+          "no": "Elbilreisen er ikke lenger gjennomførbar",
+          "es": "El viaje eléctrico ya no es viable",
+          "da": "Elbilturen kan ikke længere gennemføres",
+          "ru": "Поездка на электромобиле стала невозможной",
+          "pl": "Podróż samochodem elektrycznym stała się niewykonalna",
+          "ko": "전기차 여정이 불가능해짐",
+          "ar": "أصبحت الرحلة الكهربائية غير ممكنة",
+          "cs": "Cesta elektromobilem se stala neproveditelnou"
+        },
+        "tokens": [
+          {
+            "name": "current_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Current battery charge (%)",
+              "nl": "Huidige acculading (%)",
+              "de": "Aktueller Akkustand (%)",
+              "fr": "Charge actuelle (%)",
+              "it": "Carica attuale (%)",
+              "sv": "Aktuell batterinivå (%)",
+              "no": "Nåværende batterinivå (%)",
+              "es": "Carga actual (%)",
+              "da": "Aktuel batteriladning (%)",
+              "ru": "Текущий заряд (%)",
+              "pl": "Aktualny poziom naładowania (%)",
+              "ko": "현재 배터리 잔량 (%)",
+              "ar": "شحن البطارية الحالي (%)",
+              "cs": "Aktuální nabití baterie (%)"
+            }
+          },
+          {
+            "name": "required_departure_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Required departure charge (%)",
+              "nl": "Benodigde vertreklading (%)",
+              "de": "Nötiger Akkustand bei Abfahrt (%)",
+              "fr": "Charge requise au départ (%)",
+              "it": "Carica necessaria alla partenza (%)",
+              "sv": "Laddnivå som krävs vid avfärd (%)",
+              "no": "Nødvendig ladenivå ved avreise (%)",
+              "es": "Carga necesaria al salir (%)",
+              "da": "Påkrævet ladning ved afgang (%)",
+              "ru": "Требуемый заряд при выезде (%)",
+              "pl": "Wymagane naładowanie przed wyjazdem (%)",
+              "ko": "출발에 필요한 충전량 (%)",
+              "ar": "الشحن المطلوب عند الانطلاق (%)",
+              "cs": "Potřebné nabití při odjezdu (%)"
+            }
+          },
+          {
+            "name": "calculation_status",
+            "type": "string",
+            "title": {
+              "en": "Planning status",
+              "nl": "Planningsstatus",
+              "de": "Planungsstatus",
+              "fr": "État de la planification",
+              "it": "Stato della pianificazione",
+              "sv": "Planeringsstatus",
+              "no": "Planleggingsstatus",
+              "es": "Estado de la planificación",
+              "da": "Planlægningsstatus",
+              "ru": "Состояние планирования",
+              "pl": "Stan planowania",
+              "ko": "계획 상태",
+              "ar": "حالة التخطيط",
+              "cs": "Stav plánování"
+            }
+          },
+          {
+            "name": "calculated_at",
+            "type": "string",
+            "title": {
+              "en": "Last calculation",
+              "nl": "Laatste berekening",
+              "de": "Letzte Berechnung",
+              "fr": "Dernier calcul",
+              "it": "Ultimo calcolo",
+              "sv": "Senaste beräkning",
+              "no": "Siste beregning",
+              "es": "Último cálculo",
+              "da": "Seneste beregning",
+              "ru": "Последний расчёт",
+              "pl": "Ostatnie obliczenie",
+              "ko": "마지막 계산",
+              "ar": "آخر حساب",
+              "cs": "Poslední výpočet"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_became_infeasible"
+      },
+      {
+        "title": {
+          "en": "EV journey calculation finished",
+          "nl": "Berekening van EV-reis voltooid",
+          "de": "E-Auto-Fahrt wurde berechnet",
+          "fr": "Le calcul du trajet électrique est terminé",
+          "it": "Il calcolo del viaggio è terminato",
+          "sv": "Beräkningen av elbilsresan är klar",
+          "no": "Beregning av elbilreisen er fullført",
+          "es": "Ha terminado el cálculo del viaje eléctrico",
+          "da": "Beregningen af elbilturen er afsluttet",
+          "ru": "Расчёт поездки завершён",
+          "pl": "Zakończono obliczanie podróży",
+          "ko": "전기차 여정 계산 완료",
+          "ar": "اكتمل حساب الرحلة الكهربائية",
+          "cs": "Výpočet cesty elektromobilem byl dokončen"
+        },
+        "tokens": [
+          {
+            "name": "distance_km",
+            "type": "number",
+            "title": {
+              "en": "Estimated distance (km)",
+              "nl": "Geschatte afstand (km)",
+              "de": "Geschätzte Strecke (km)",
+              "fr": "Distance estimée (km)",
+              "it": "Distanza stimata (km)",
+              "sv": "Beräknad sträcka (km)",
+              "no": "Anslått avstand (km)",
+              "es": "Distancia estimada (km)",
+              "da": "Anslået afstand (km)",
+              "ru": "Расчётное расстояние (km)",
+              "pl": "Szacowana odległość (km)",
+              "ko": "예상 거리 (km)",
+              "ar": "المسافة المقدّرة (km)",
+              "cs": "Odhad vzdálenosti (km)"
+            }
+          },
+          {
+            "name": "driving_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "Estimated driving time (min)",
+              "nl": "Geschatte rijtijd (min)",
+              "de": "Geschätzte Fahrzeit (Min.)",
+              "fr": "Temps de conduite estimé (min)",
+              "it": "Tempo di guida stimato (min)",
+              "sv": "Beräknad körtid (min)",
+              "no": "Anslått kjøretid (min)",
+              "es": "Tiempo de conducción estimado (min)",
+              "da": "Anslået køretid (min)",
+              "ru": "Расчётное время вождения (мин)",
+              "pl": "Szacowany czas jazdy (min)",
+              "ko": "예상 주행 시간 (분)",
+              "ar": "وقت القيادة المقدّر (دقيقة)",
+              "cs": "Odhad doby jízdy (min)"
+            }
+          },
+          {
+            "name": "charging_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "Estimated charging time (min)",
+              "nl": "Geschatte laadtijd (min)",
+              "de": "Geschätzte Ladezeit (Min.)",
+              "fr": "Temps de recharge estimé (min)",
+              "it": "Tempo di ricarica stimato (min)",
+              "sv": "Beräknad laddtid (min)",
+              "no": "Anslått ladetid (min)",
+              "es": "Tiempo de recarga estimado (min)",
+              "da": "Anslået ladetid (min)",
+              "ru": "Расчётное время зарядки (мин)",
+              "pl": "Szacowany czas ładowania (min)",
+              "ko": "예상 충전 시간 (분)",
+              "ar": "وقت الشحن المقدّر (دقيقة)",
+              "cs": "Odhad doby nabíjení (min)"
+            }
+          },
+          {
+            "name": "total_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "Estimated total time (min)",
+              "nl": "Geschatte totale reistijd (min)",
+              "de": "Geschätzte Gesamtreisezeit (Min.)",
+              "fr": "Temps de trajet total estimé (min)",
+              "it": "Tempo totale di viaggio stimato (min)",
+              "sv": "Beräknad total restid (min)",
+              "no": "Anslått total reisetid (min)",
+              "es": "Duración total estimada (min)",
+              "da": "Anslået samlet rejsetid (min)",
+              "ru": "Расчётное общее время поездки (мин)",
+              "pl": "Szacowany łączny czas podróży (min)",
+              "ko": "예상 총 소요 시간 (분)",
+              "ar": "مدة الرحلة الإجمالية المقدّرة (دقيقة)",
+              "cs": "Odhad celkové doby cesty (min)"
+            }
+          },
+          {
+            "name": "energy_consumption_kwh",
+            "type": "number",
+            "title": {
+              "en": "Estimated energy use (kWh)",
+              "nl": "Geschat energieverbruik (kWh)",
+              "de": "Geschätzter Energieverbrauch (kWh)",
+              "fr": "Consommation d’énergie estimée (kWh)",
+              "it": "Consumo energetico stimato (kWh)",
+              "sv": "Beräknad energiförbrukning (kWh)",
+              "no": "Anslått energiforbruk (kWh)",
+              "es": "Consumo de energía estimado (kWh)",
+              "da": "Anslået energiforbrug (kWh)",
+              "ru": "Расчётный расход энергии (kWh)",
+              "pl": "Szacowane zużycie energii (kWh)",
+              "ko": "예상 에너지 소비량 (kWh)",
+              "ar": "استهلاك الطاقة المقدّر (kWh)",
+              "cs": "Odhad spotřeby energie (kWh)"
+            }
+          },
+          {
+            "name": "current_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Current battery charge (%)",
+              "nl": "Huidige acculading (%)",
+              "de": "Aktueller Akkustand (%)",
+              "fr": "Charge actuelle (%)",
+              "it": "Carica attuale (%)",
+              "sv": "Aktuell batterinivå (%)",
+              "no": "Nåværende batterinivå (%)",
+              "es": "Carga actual (%)",
+              "da": "Aktuel batteriladning (%)",
+              "ru": "Текущий заряд (%)",
+              "pl": "Aktualny poziom naładowania (%)",
+              "ko": "현재 배터리 잔량 (%)",
+              "ar": "شحن البطارية الحالي (%)",
+              "cs": "Aktuální nabití baterie (%)"
+            }
+          },
+          {
+            "name": "required_departure_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Required departure charge (%)",
+              "nl": "Benodigde vertreklading (%)",
+              "de": "Nötiger Akkustand bei Abfahrt (%)",
+              "fr": "Charge requise au départ (%)",
+              "it": "Carica necessaria alla partenza (%)",
+              "sv": "Laddnivå som krävs vid avfärd (%)",
+              "no": "Nødvendig ladenivå ved avreise (%)",
+              "es": "Carga necesaria al salir (%)",
+              "da": "Påkrævet ladning ved afgang (%)",
+              "ru": "Требуемый заряд при выезде (%)",
+              "pl": "Wymagane naładowanie przed wyjazdem (%)",
+              "ko": "출발에 필요한 충전량 (%)",
+              "ar": "الشحن المطلوب عند الانطلاق (%)",
+              "cs": "Potřebné nabití při odjezdu (%)"
+            }
+          },
+          {
+            "name": "arrival_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Estimated arrival charge (%)",
+              "nl": "Geschatte aankomstlading (%)",
+              "de": "Geschätzter Akkustand bei Ankunft (%)",
+              "fr": "Charge estimée à l’arrivée (%)",
+              "it": "Carica prevista all’arrivo (%)",
+              "sv": "Beräknad laddnivå vid ankomst (%)",
+              "no": "Anslått ladenivå ved ankomst (%)",
+              "es": "Carga estimada al llegar (%)",
+              "da": "Anslået ladning ved ankomst (%)",
+              "ru": "Ожидаемый заряд по прибытии (%)",
+              "pl": "Szacowane naładowanie na miejscu (%)",
+              "ko": "예상 도착 시 배터리 잔량 (%)",
+              "ar": "الشحن المقدّر عند الوصول (%)",
+              "cs": "Odhad nabití při příjezdu (%)"
+            }
+          },
+          {
+            "name": "target_arrival_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Target arrival charge (%)",
+              "nl": "Gewenste aankomstlading (%)",
+              "de": "Ziel-Akkustand bei Ankunft (%)",
+              "fr": "Charge cible à l’arrivée (%)",
+              "it": "Carica obiettivo all’arrivo (%)",
+              "sv": "Önskad laddnivå vid ankomst (%)",
+              "no": "Ønsket ladenivå ved ankomst (%)",
+              "es": "Carga objetivo al llegar (%)",
+              "da": "Ønsket ladning ved ankomst (%)",
+              "ru": "Целевой заряд по прибытии (%)",
+              "pl": "Docelowe naładowanie na miejscu (%)",
+              "ko": "목표 도착 시 배터리 잔량 (%)",
+              "ar": "الشحن المستهدف عند الوصول (%)",
+              "cs": "Cílové nabití při příjezdu (%)"
+            }
+          },
+          {
+            "name": "additional_charge_kwh",
+            "type": "number",
+            "title": {
+              "en": "Extra charge before departure (kWh)",
+              "nl": "Extra lading vóór vertrek (kWh)",
+              "de": "Zusätzliche Ladung vor Abfahrt (kWh)",
+              "fr": "Recharge supplémentaire avant le départ (kWh)",
+              "it": "Ricarica aggiuntiva prima della partenza (kWh)",
+              "sv": "Extra laddning före avfärd (kWh)",
+              "no": "Ekstra lading før avreise (kWh)",
+              "es": "Recarga adicional antes de salir (kWh)",
+              "da": "Ekstra opladning før afgang (kWh)",
+              "ru": "Дополнительная зарядка перед выездом (kWh)",
+              "pl": "Dodatkowe ładowanie przed wyjazdem (kWh)",
+              "ko": "출발 전 추가 충전량 (kWh)",
+              "ar": "الشحن الإضافي قبل الانطلاق (kWh)",
+              "cs": "Energie k dobití před odjezdem (kWh)"
+            }
+          },
+          {
+            "name": "charging_stops_count",
+            "type": "number",
+            "title": {
+              "en": "Charging stops",
+              "nl": "Laadstops",
+              "de": "Ladestopps",
+              "fr": "Arrêts de recharge",
+              "it": "Soste di ricarica",
+              "sv": "Laddstopp",
+              "no": "Ladestopp",
+              "es": "Paradas de recarga",
+              "da": "Ladestop",
+              "ru": "Остановки для зарядки",
+              "pl": "Postoje na ładowanie",
+              "ko": "충전 정차 횟수",
+              "ar": "محطات التوقف للشحن",
+              "cs": "Zastávky na nabíjení"
+            }
+          },
+          {
+            "name": "departure_time",
+            "type": "string",
+            "title": {
+              "en": "Departure time",
+              "nl": "Vertrektijd",
+              "de": "Abfahrtszeit",
+              "fr": "Heure de départ",
+              "it": "Orario di partenza",
+              "sv": "Avgångstid",
+              "no": "Avreisetid",
+              "es": "Hora de salida",
+              "da": "Afgangstid",
+              "ru": "Время выезда",
+              "pl": "Czas wyjazdu",
+              "ko": "출발 시간",
+              "ar": "وقت الانطلاق",
+              "cs": "Čas odjezdu"
+            }
+          },
+          {
+            "name": "estimated_arrival_time",
+            "type": "string",
+            "title": {
+              "en": "Estimated arrival time",
+              "nl": "Geschatte aankomsttijd",
+              "de": "Voraussichtliche Ankunftszeit",
+              "fr": "Heure d’arrivée estimée",
+              "it": "Orario di arrivo previsto",
+              "sv": "Beräknad ankomsttid",
+              "no": "Anslått ankomsttid",
+              "es": "Hora estimada de llegada",
+              "da": "Anslået ankomsttid",
+              "ru": "Ожидаемое время прибытия",
+              "pl": "Szacowany czas przyjazdu",
+              "ko": "예상 도착 시간",
+              "ar": "وقت الوصول المقدّر",
+              "cs": "Odhad času příjezdu"
+            }
+          },
+          {
+            "name": "journey_feasible",
+            "type": "boolean",
+            "title": {
+              "en": "Journey feasible",
+              "nl": "Reis haalbaar",
+              "de": "Fahrt durchführbar",
+              "fr": "Trajet réalisable",
+              "it": "Viaggio fattibile",
+              "sv": "Resan är genomförbar",
+              "no": "Reisen er gjennomførbar",
+              "es": "Viaje viable",
+              "da": "Rejsen kan gennemføres",
+              "ru": "Поездка возможна",
+              "pl": "Podróż wykonalna",
+              "ko": "운행 가능",
+              "ar": "الرحلة ممكنة",
+              "cs": "Cesta je proveditelná"
+            }
+          },
+          {
+            "name": "charging_required",
+            "type": "boolean",
+            "title": {
+              "en": "Charging required",
+              "nl": "Laden nodig",
+              "de": "Laden erforderlich",
+              "fr": "Recharge nécessaire",
+              "it": "Ricarica necessaria",
+              "sv": "Laddning krävs",
+              "no": "Lading nødvendig",
+              "es": "Se necesita recargar",
+              "da": "Opladning påkrævet",
+              "ru": "Нужна зарядка",
+              "pl": "Wymagane ładowanie",
+              "ko": "충전 필요",
+              "ar": "الشحن مطلوب",
+              "cs": "Je nutné nabíjení"
+            }
+          },
+          {
+            "name": "calculation_status",
+            "type": "string",
+            "title": {
+              "en": "Planning status",
+              "nl": "Planningsstatus",
+              "de": "Planungsstatus",
+              "fr": "État de la planification",
+              "it": "Stato della pianificazione",
+              "sv": "Planeringsstatus",
+              "no": "Planleggingsstatus",
+              "es": "Estado de la planificación",
+              "da": "Planlægningsstatus",
+              "ru": "Состояние планирования",
+              "pl": "Stan planowania",
+              "ko": "계획 상태",
+              "ar": "حالة التخطيط",
+              "cs": "Stav plánování"
+            }
+          },
+          {
+            "name": "charging_stop_summary",
+            "type": "string",
+            "title": {
+              "en": "Charging stop details",
+              "nl": "Details laadstops",
+              "de": "Details der Ladestopps",
+              "fr": "Détails des arrêts de recharge",
+              "it": "Dettagli delle soste di ricarica",
+              "sv": "Information om laddstopp",
+              "no": "Detaljer om ladestopp",
+              "es": "Detalles de las paradas de recarga",
+              "da": "Detaljer om ladestop",
+              "ru": "Сведения об остановках для зарядки",
+              "pl": "Szczegóły postojów na ładowanie",
+              "ko": "충전 정차 정보",
+              "ar": "تفاصيل محطات التوقف للشحن",
+              "cs": "Podrobnosti zastávek na nabíjení"
+            }
+          },
+          {
+            "name": "weather_status",
+            "type": "string",
+            "title": {
+              "en": "Weather model",
+              "nl": "Weermodel",
+              "de": "Wettermodell",
+              "fr": "Modèle météo",
+              "it": "Modello meteo",
+              "sv": "Vädermodell",
+              "no": "Værmodell",
+              "es": "Modelo meteorológico",
+              "da": "Vejrmodel",
+              "ru": "Модель учёта погоды",
+              "pl": "Model pogody",
+              "ko": "날씨 모델",
+              "ar": "نموذج الطقس",
+              "cs": "Model počasí"
+            }
+          },
+          {
+            "name": "weather_adjusted",
+            "type": "boolean",
+            "title": {
+              "en": "Weather correction applied",
+              "nl": "Weercorrectie toegepast",
+              "de": "Wetterkorrektur angewendet",
+              "fr": "Correction météo appliquée",
+              "it": "Correzione meteo applicata",
+              "sv": "Väderkorrigering använd",
+              "no": "Værjustering brukt",
+              "es": "Corrección meteorológica aplicada",
+              "da": "Vejrkorrektion anvendt",
+              "ru": "Поправка на погоду учтена",
+              "pl": "Uwzględniono korektę pogodową",
+              "ko": "날씨 보정 적용됨",
+              "ar": "تم تطبيق تصحيح الطقس",
+              "cs": "Korekce podle počasí použita"
+            }
+          },
+          {
+            "name": "calculated_at",
+            "type": "string",
+            "title": {
+              "en": "Last calculation",
+              "nl": "Laatste berekening",
+              "de": "Letzte Berechnung",
+              "fr": "Dernier calcul",
+              "it": "Ultimo calcolo",
+              "sv": "Senaste beräkning",
+              "no": "Siste beregning",
+              "es": "Último cálculo",
+              "da": "Seneste beregning",
+              "ru": "Последний расчёт",
+              "pl": "Ostatnie obliczenie",
+              "ko": "마지막 계산",
+              "ar": "آخر حساب",
+              "cs": "Poslední výpočet"
+            }
+          },
+          {
+            "name": "data_fresh",
+            "type": "boolean",
+            "title": {
+              "en": "Result is current",
+              "nl": "Resultaat is actueel",
+              "de": "Ergebnis ist aktuell",
+              "fr": "Le résultat est à jour",
+              "it": "Il risultato è aggiornato",
+              "sv": "Resultatet är aktuellt",
+              "no": "Resultatet er oppdatert",
+              "es": "El resultado está actualizado",
+              "da": "Resultatet er aktuelt",
+              "ru": "Результат актуален",
+              "pl": "Wynik jest aktualny",
+              "ko": "최신 결과",
+              "ar": "النتيجة حديثة",
+              "cs": "Výsledek je aktuální"
+            }
+          },
+          {
+            "name": "automatic_error",
+            "type": "string",
+            "title": {
+              "en": "Charger search error",
+              "cs": "Chyba vyhledání nabíjení",
+              "nl": "Fout bij zoeken naar laadstops",
+              "de": "Fehler bei der Ladesuche",
+              "fr": "Erreur de recherche de bornes",
+              "it": "Errore nella ricerca di ricarica",
+              "sv": "Fel vid sökning efter laddare",
+              "no": "Feil ved søk etter ladere",
+              "es": "Error al buscar cargadores",
+              "da": "Fejl ved søgning efter ladere",
+              "ru": "Ошибка поиска зарядных станций",
+              "pl": "Błąd wyszukiwania ładowarek",
+              "ko": "충전소 검색 오류",
+              "ar": "خطأ في البحث عن الشواحن"
+            }
+          },
+          {
+            "name": "departure_estimate_error",
+            "type": "string",
+            "title": {
+              "en": "Departure estimate limitation",
+              "cs": "Omezení odhadu nabití při odjezdu",
+              "nl": "Beperking van de vertrekschatting",
+              "de": "Einschränkung der Abfahrtsschätzung",
+              "fr": "Limite de l’estimation au départ",
+              "it": "Limite della stima alla partenza",
+              "sv": "Begränsning i avreseprognosen",
+              "no": "Begrensning i avreiseestimatet",
+              "es": "Limitación de la estimación de salida",
+              "da": "Begrænsning i afgangsestimatet",
+              "ru": "Ограничение оценки заряда при выезде",
+              "pl": "Ograniczenie oszacowania przy wyjeździe",
+              "ko": "출발 잔량 추정의 한계",
+              "ar": "حدود تقدير شحن الانطلاق"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_calculation_completed"
+      },
+      {
+        "title": {
+          "en": "Required departure charge crossed a threshold",
+          "nl": "Benodigde vertreklading passeerde een drempel",
+          "de": "Nötiger Akkustand bei Abfahrt hat einen Schwellenwert über- oder unterschritten",
+          "fr": "La charge requise au départ a franchi un seuil",
+          "it": "La carica necessaria alla partenza ha attraversato una soglia",
+          "sv": "Kravet på laddnivå vid avfärd passerade ett tröskelvärde",
+          "no": "Nødvendig ladenivå ved avreise passerte en terskel",
+          "es": "La carga necesaria al salir ha cruzado un umbral",
+          "da": "Påkrævet ladeniveau ved afgang har krydset en tærskel",
+          "ru": "Требуемый заряд при выезде пересёк порог",
+          "pl": "Wymagane naładowanie przed wyjazdem przekroczyło próg",
+          "ko": "출발에 필요한 충전량이 임계값을 통과함",
+          "ar": "تجاوز الشحن المطلوب عند الانطلاق حدًا معينًا",
+          "cs": "Potřebné nabití při odjezdu překročilo mez"
+        },
+        "titleFormatted": {
+          "en": "Required departure charge went [[direction]] [[threshold]]%",
+          "nl": "Benodigde vertreklading kwam [[direction]] [[threshold]]%",
+          "de": "Nötiger Akkustand bei Abfahrt liegt jetzt [[direction]] [[threshold]] %",
+          "fr": "La charge requise au départ est passée [[direction]] [[threshold]] %",
+          "it": "La carica necessaria alla partenza è passata [[direction]] il [[threshold]]%",
+          "sv": "Kravet på laddnivå vid avfärd gick [[direction]] [[threshold]] %",
+          "no": "Nødvendig ladenivå ved avreise gikk [[direction]] [[threshold]] %",
+          "es": "La carga necesaria al salir pasó [[direction]] [[threshold]] %",
+          "da": "Påkrævet ladeniveau ved afgang kom [[direction]] [[threshold]] %",
+          "ru": "Требуемый заряд при выезде стал [[direction]] [[threshold]] %",
+          "pl": "Wymagane naładowanie przed wyjazdem znalazło się [[direction]] [[threshold]]%",
+          "ko": "출발에 필요한 충전량이 [[threshold]]% [[direction]]으로 바뀜",
+          "ar": "أصبح الشحن المطلوب عند الانطلاق [[direction]] [[threshold]]٪",
+          "cs": "Potřebné nabití při odjezdu se dostalo [[direction]] [[threshold]] %"
+        },
+        "tokens": [
+          {
+            "name": "direction",
+            "type": "string",
+            "title": {
+              "en": "Direction",
+              "nl": "Richting",
+              "de": "Richtung",
+              "fr": "Sens",
+              "it": "Direzione",
+              "sv": "Riktning",
+              "no": "Retning",
+              "es": "Dirección",
+              "da": "Retning",
+              "ru": "Направление",
+              "pl": "Kierunek",
+              "ko": "방향",
+              "ar": "الاتجاه",
+              "cs": "Směr"
+            }
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)",
+              "nl": "Drempel (%)",
+              "de": "Schwellenwert (%)",
+              "fr": "Seuil (%)",
+              "it": "Soglia (%)",
+              "sv": "Tröskelvärde (%)",
+              "no": "Terskel (%)",
+              "es": "Umbral (%)",
+              "da": "Tærskel (%)",
+              "ru": "Порог (%)",
+              "pl": "Próg (%)",
+              "ko": "임계값 (%)",
+              "ar": "الحدّ (%)",
+              "cs": "Prahová hodnota (%)"
+            }
+          },
+          {
+            "name": "previous_value",
+            "type": "number",
+            "title": {
+              "en": "Previous required charge (%)",
+              "nl": "Vorige benodigde lading (%)",
+              "de": "Zuvor nötiger Akku (%)",
+              "fr": "Charge requise précédente (%)",
+              "it": "Carica necessaria precedente (%)",
+              "sv": "Föregående laddkrav (%)",
+              "no": "Forrige ladekrav (%)",
+              "es": "Carga necesaria anterior (%)",
+              "da": "Tidligere påkrævet ladning (%)",
+              "ru": "Прежний требуемый заряд (%)",
+              "pl": "Poprzednie wymagane naładowanie (%)",
+              "ko": "이전 필요 충전량 (%)",
+              "ar": "الشحن المطلوب سابقًا (%)",
+              "cs": "Předchozí potřebné nabití (%)"
+            }
+          },
+          {
+            "name": "current_value",
+            "type": "number",
+            "title": {
+              "en": "Required departure charge (%)",
+              "nl": "Benodigde vertreklading (%)",
+              "de": "Nötiger Akkustand bei Abfahrt (%)",
+              "fr": "Charge requise au départ (%)",
+              "it": "Carica necessaria alla partenza (%)",
+              "sv": "Laddnivå som krävs vid avfärd (%)",
+              "no": "Nødvendig ladenivå ved avreise (%)",
+              "es": "Carga necesaria al salir (%)",
+              "da": "Påkrævet ladning ved afgang (%)",
+              "ru": "Требуемый заряд при выезде (%)",
+              "pl": "Wymagane naładowanie przed wyjazdem (%)",
+              "ko": "출발에 필요한 충전량 (%)",
+              "ar": "الشحن المطلوب عند الانطلاق (%)",
+              "cs": "Potřebné nabití při odjezdu (%)"
+            }
+          },
+          {
+            "name": "calculation_status",
+            "type": "string",
+            "title": {
+              "en": "Planning status",
+              "nl": "Planningsstatus",
+              "de": "Planungsstatus",
+              "fr": "État de la planification",
+              "it": "Stato della pianificazione",
+              "sv": "Planeringsstatus",
+              "no": "Planleggingsstatus",
+              "es": "Estado de la planificación",
+              "da": "Planlægningsstatus",
+              "ru": "Состояние планирования",
+              "pl": "Stan planowania",
+              "ko": "계획 상태",
+              "ar": "حالة التخطيط",
+              "cs": "Stav plánování"
+            }
+          },
+          {
+            "name": "calculated_at",
+            "type": "string",
+            "title": {
+              "en": "Last calculation",
+              "nl": "Laatste berekening",
+              "de": "Letzte Berechnung",
+              "fr": "Dernier calcul",
+              "it": "Ultimo calcolo",
+              "sv": "Senaste beräkning",
+              "no": "Siste beregning",
+              "es": "Último cálculo",
+              "da": "Seneste beregning",
+              "ru": "Последний расчёт",
+              "pl": "Ostatnie obliczenie",
+              "ko": "마지막 계산",
+              "ar": "آخر حساب",
+              "cs": "Poslední výpočet"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          },
+          {
+            "name": "direction",
+            "type": "dropdown",
+            "title": {
+              "en": "Direction",
+              "nl": "Richting",
+              "de": "Richtung",
+              "fr": "Sens",
+              "it": "Direzione",
+              "sv": "Riktning",
+              "no": "Retning",
+              "es": "Dirección",
+              "da": "Retning",
+              "ru": "Направление",
+              "pl": "Kierunek",
+              "ko": "방향",
+              "ar": "الاتجاه",
+              "cs": "Směr"
+            },
+            "values": [
+              {
+                "id": "above",
+                "title": {
+                  "en": "above",
+                  "nl": "boven",
+                  "de": "über",
+                  "fr": "au-dessus de",
+                  "it": "sopra",
+                  "sv": "över",
+                  "no": "over",
+                  "es": "por encima de",
+                  "da": "over",
+                  "ru": "выше",
+                  "pl": "powyżej",
+                  "ko": "초과",
+                  "ar": "أعلى من",
+                  "cs": "nad"
+                }
+              },
+              {
+                "id": "below",
+                "title": {
+                  "en": "below",
+                  "nl": "onder",
+                  "de": "unter",
+                  "fr": "en dessous de",
+                  "it": "sotto",
+                  "sv": "under",
+                  "no": "under",
+                  "es": "por debajo de",
+                  "da": "under",
+                  "ru": "ниже",
+                  "pl": "poniżej",
+                  "ko": "미만",
+                  "ar": "أقل من",
+                  "cs": "pod"
+                }
+              }
+            ]
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)",
+              "nl": "Drempel (%)",
+              "de": "Schwellenwert (%)",
+              "fr": "Seuil (%)",
+              "it": "Soglia (%)",
+              "sv": "Tröskelvärde (%)",
+              "no": "Terskel (%)",
+              "es": "Umbral (%)",
+              "da": "Tærskel (%)",
+              "ru": "Порог (%)",
+              "pl": "Próg (%)",
+              "ko": "임계값 (%)",
+              "ar": "الحدّ (%)",
+              "cs": "Prahová hodnota (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 0.1
+          }
+        ],
+        "id": "ev_departure_soc_crossed"
+      },
+      {
+        "title": {
+          "en": "Additional charging became necessary",
+          "nl": "Extra laden is nodig geworden",
+          "de": "Zusätzliches Laden ist nötig geworden",
+          "fr": "Une recharge supplémentaire est devenue nécessaire",
+          "it": "È diventata necessaria una ricarica aggiuntiva",
+          "sv": "Extra laddning har blivit nödvändig",
+          "no": "Ekstra lading er blitt nødvendig",
+          "es": "Ahora se necesita recarga adicional",
+          "da": "Ekstra opladning er blevet påkrævet",
+          "ru": "Потребовалась дополнительная зарядка",
+          "pl": "Konieczne stało się dodatkowe ładowanie",
+          "ko": "추가 충전이 필요해짐",
+          "ar": "أصبح الشحن الإضافي ضروريًا",
+          "cs": "Další nabíjení se stalo nutným"
+        },
+        "tokens": [
+          {
+            "name": "current_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Current battery charge (%)",
+              "nl": "Huidige acculading (%)",
+              "de": "Aktueller Akkustand (%)",
+              "fr": "Charge actuelle (%)",
+              "it": "Carica attuale (%)",
+              "sv": "Aktuell batterinivå (%)",
+              "no": "Nåværende batterinivå (%)",
+              "es": "Carga actual (%)",
+              "da": "Aktuel batteriladning (%)",
+              "ru": "Текущий заряд (%)",
+              "pl": "Aktualny poziom naładowania (%)",
+              "ko": "현재 배터리 잔량 (%)",
+              "ar": "شحن البطارية الحالي (%)",
+              "cs": "Aktuální nabití baterie (%)"
+            }
+          },
+          {
+            "name": "required_departure_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Required departure charge (%)",
+              "nl": "Benodigde vertreklading (%)",
+              "de": "Nötiger Akkustand bei Abfahrt (%)",
+              "fr": "Charge requise au départ (%)",
+              "it": "Carica necessaria alla partenza (%)",
+              "sv": "Laddnivå som krävs vid avfärd (%)",
+              "no": "Nødvendig ladenivå ved avreise (%)",
+              "es": "Carga necesaria al salir (%)",
+              "da": "Påkrævet ladning ved afgang (%)",
+              "ru": "Требуемый заряд при выезде (%)",
+              "pl": "Wymagane naładowanie przed wyjazdem (%)",
+              "ko": "출발에 필요한 충전량 (%)",
+              "ar": "الشحن المطلوب عند الانطلاق (%)",
+              "cs": "Potřebné nabití při odjezdu (%)"
+            }
+          },
+          {
+            "name": "additional_charge_kwh",
+            "type": "number",
+            "title": {
+              "en": "Extra charge before departure (kWh)",
+              "nl": "Extra lading vóór vertrek (kWh)",
+              "de": "Zusätzliche Ladung vor Abfahrt (kWh)",
+              "fr": "Recharge supplémentaire avant le départ (kWh)",
+              "it": "Ricarica aggiuntiva prima della partenza (kWh)",
+              "sv": "Extra laddning före avfärd (kWh)",
+              "no": "Ekstra lading før avreise (kWh)",
+              "es": "Recarga adicional antes de salir (kWh)",
+              "da": "Ekstra opladning før afgang (kWh)",
+              "ru": "Дополнительная зарядка перед выездом (kWh)",
+              "pl": "Dodatkowe ładowanie przed wyjazdem (kWh)",
+              "ko": "출발 전 추가 충전량 (kWh)",
+              "ar": "الشحن الإضافي قبل الانطلاق (kWh)",
+              "cs": "Energie k dobití před odjezdem (kWh)"
+            }
+          },
+          {
+            "name": "calculation_status",
+            "type": "string",
+            "title": {
+              "en": "Planning status",
+              "nl": "Planningsstatus",
+              "de": "Planungsstatus",
+              "fr": "État de la planification",
+              "it": "Stato della pianificazione",
+              "sv": "Planeringsstatus",
+              "no": "Planleggingsstatus",
+              "es": "Estado de la planificación",
+              "da": "Planlægningsstatus",
+              "ru": "Состояние планирования",
+              "pl": "Stan planowania",
+              "ko": "계획 상태",
+              "ar": "حالة التخطيط",
+              "cs": "Stav plánování"
+            }
+          },
+          {
+            "name": "calculated_at",
+            "type": "string",
+            "title": {
+              "en": "Last calculation",
+              "nl": "Laatste berekening",
+              "de": "Letzte Berechnung",
+              "fr": "Dernier calcul",
+              "it": "Ultimo calcolo",
+              "sv": "Senaste beräkning",
+              "no": "Siste beregning",
+              "es": "Último cálculo",
+              "da": "Seneste beregning",
+              "ru": "Последний расчёт",
+              "pl": "Ostatnie obliczenie",
+              "ko": "마지막 계산",
+              "ar": "آخر حساب",
+              "cs": "Poslední výpočet"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_charging_became_required"
+      },
+      {
+        "title": {
+          "en": "EV journey planning status changed",
+          "nl": "De planningsstatus van de EV-reis is gewijzigd",
+          "de": "Der Planungsstatus der E-Auto-Fahrt hat sich geändert",
+          "fr": "L’état de la planification du trajet électrique a changé",
+          "it": "È cambiato lo stato della pianificazione del viaggio",
+          "sv": "Elbilsresans planeringsstatus ändrades",
+          "no": "Planleggingsstatusen for elbilreisen ble endret",
+          "es": "Ha cambiado el estado de planificación del viaje eléctrico",
+          "da": "Planlægningsstatus for elbilturen er ændret",
+          "ru": "Состояние планирования поездки изменилось",
+          "pl": "Zmieniono stan planowania podróży",
+          "ko": "전기차 여정 계획 상태가 변경됨",
+          "ar": "تغيّرت حالة تخطيط الرحلة الكهربائية",
+          "cs": "Změnil se stav plánování cesty elektromobilem"
+        },
+        "tokens": [
+          {
+            "name": "previous_status",
+            "type": "string",
+            "title": {
+              "en": "Previous planning status",
+              "nl": "Vorige planningsstatus",
+              "de": "Vorheriger Planungsstatus",
+              "fr": "État de planification précédent",
+              "it": "Stato di pianificazione precedente",
+              "sv": "Föregående planeringsstatus",
+              "no": "Forrige planleggingsstatus",
+              "es": "Estado de planificación anterior",
+              "da": "Tidligere planlægningsstatus",
+              "ru": "Прежнее состояние планирования",
+              "pl": "Poprzedni stan planowania",
+              "ko": "이전 계획 상태",
+              "ar": "حالة التخطيط السابقة",
+              "cs": "Předchozí stav plánování"
+            }
+          },
+          {
+            "name": "calculation_status",
+            "type": "string",
+            "title": {
+              "en": "Planning status",
+              "nl": "Planningsstatus",
+              "de": "Planungsstatus",
+              "fr": "État de la planification",
+              "it": "Stato della pianificazione",
+              "sv": "Planeringsstatus",
+              "no": "Planleggingsstatus",
+              "es": "Estado de la planificación",
+              "da": "Planlægningsstatus",
+              "ru": "Состояние планирования",
+              "pl": "Stan planowania",
+              "ko": "계획 상태",
+              "ar": "حالة التخطيط",
+              "cs": "Stav plánování"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_status_changed"
+      },
+      {
+        "title": {
           "en": "A route incident changed",
           "nl": "Een incident op de route is gewijzigd",
           "de": "Eine Störung auf der Route hat sich geändert",
@@ -1906,6 +2945,201 @@
       }
     ],
     "conditions": [
+      {
+        "title": {
+          "en": "Estimated arrival charge !{{is|is not}} below a threshold",
+          "nl": "Geschatte aankomstlading !{{ligt|ligt niet}} onder een drempel",
+          "de": "Geschätzter Akkustand bei Ankunft !{{liegt|liegt nicht}} unter einem Schwellenwert",
+          "fr": "La charge estimée à l’arrivée !{{est|n’est pas}} sous un seuil",
+          "it": "La carica prevista all’arrivo !{{è|non è}} sotto una soglia",
+          "sv": "Beräknad laddnivå vid ankomst !{{är|är inte}} under ett tröskelvärde",
+          "no": "Anslått ladenivå ved ankomst !{{er|er ikke}} under en terskel",
+          "es": "La carga estimada al llegar !{{está|no está}} por debajo de un umbral",
+          "da": "Det anslåede ladeniveau ved ankomst !{{er|er ikke}} under en tærskel",
+          "ru": "Ожидаемый заряд по прибытии !{{ниже|не ниже}} порога",
+          "pl": "Szacowane naładowanie na miejscu !{{jest|nie jest}} poniżej progu",
+          "ko": "예상 도착 시 배터리 잔량이 임계값 !{{미만임|이상임}}",
+          "ar": "الشحن المقدّر عند الوصول !{{أقل من|ليس أقل من}} حدّ معين",
+          "cs": "Odhadované nabití při příjezdu !{{je|není}} pod prahem"
+        },
+        "titleFormatted": {
+          "en": "Estimated arrival charge !{{is|is not}} below [[threshold]]%",
+          "nl": "Geschatte aankomstlading !{{ligt|ligt niet}} onder [[threshold]]%",
+          "de": "Der geschätzte Akkustand bei Ankunft !{{liegt|liegt nicht}} unter [[threshold]] %",
+          "fr": "La charge estimée à l’arrivée !{{est|n’est pas}} sous [[threshold]] %",
+          "it": "La carica prevista all’arrivo !{{è|non è}} sotto il [[threshold]]%",
+          "sv": "Beräknad laddnivå vid ankomst !{{är|är inte}} under [[threshold]] %",
+          "no": "Anslått ladenivå ved ankomst !{{er|er ikke}} under [[threshold]] %",
+          "es": "La carga estimada al llegar !{{está|no está}} por debajo del [[threshold]] %",
+          "da": "Det anslåede ladeniveau ved ankomst !{{er|er ikke}} under [[threshold]] %",
+          "ru": "Ожидаемый заряд по прибытии !{{ниже|не ниже}} [[threshold]] %",
+          "pl": "Szacowane naładowanie na miejscu !{{jest|nie jest}} poniżej [[threshold]]%",
+          "ko": "예상 도착 시 배터리 잔량이 [[threshold]]% !{{미만임|이상임}}",
+          "ar": "الشحن المقدّر عند الوصول !{{أقل من|ليس أقل من}} [[threshold]]٪",
+          "cs": "Odhadované nabití při příjezdu !{{je|není}} pod [[threshold]] %"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)",
+              "nl": "Drempel (%)",
+              "de": "Schwellenwert (%)",
+              "fr": "Seuil (%)",
+              "it": "Soglia (%)",
+              "sv": "Tröskelvärde (%)",
+              "no": "Terskel (%)",
+              "es": "Umbral (%)",
+              "da": "Tærskel (%)",
+              "ru": "Порог (%)",
+              "pl": "Próg (%)",
+              "ko": "임계값 (%)",
+              "ar": "الحدّ (%)",
+              "cs": "Prahová hodnota (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 0.1
+          }
+        ],
+        "id": "ev_arrival_below_threshold"
+      },
+      {
+        "title": {
+          "en": "Destination !{{is|is not}} reachable without charging",
+          "nl": "Bestemming !{{is|is niet}} bereikbaar zonder laden",
+          "de": "Das Ziel !{{ist|ist nicht}} ohne Laden erreichbar",
+          "fr": "La destination !{{est|n’est pas}} accessible sans recharge",
+          "it": "La destinazione !{{è|non è}} raggiungibile senza ricarica",
+          "sv": "Målet !{{kan|kan inte}} nås utan laddning",
+          "no": "Målet !{{kan|kan ikke}} nås uten lading",
+          "es": "El destino !{{es|no es}} alcanzable sin recargar",
+          "da": "Målet !{{kan|kan ikke}} nås uden opladning",
+          "ru": "Пункт назначения !{{достижим|недостижим}} без зарядки",
+          "pl": "Cel !{{jest|nie jest}} osiągalny bez ładowania",
+          "ko": "충전 없이 목적지에 !{{갈 수 있음|갈 수 없음}}",
+          "ar": "!{{يمكن|لا يمكن}} الوصول إلى الوجهة دون شحن",
+          "cs": "Do cíle !{{lze|nelze}} dojet bez nabíjení"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_can_reach_without_charging"
+      },
+      {
+        "title": {
+          "en": "EV journey data !{{is|is not}} current",
+          "nl": "Gegevens van de EV-reis !{{zijn|zijn niet}} actueel",
+          "de": "Die E-Auto-Fahrtdaten !{{sind|sind nicht}} aktuell",
+          "fr": "Les données du trajet électrique !{{sont|ne sont pas}} à jour",
+          "it": "I dati del viaggio !{{sono|non sono}} aggiornati",
+          "sv": "Elbilsresans data !{{är|är inte}} aktuella",
+          "no": "Data for elbilreisen !{{er|er ikke}} oppdatert",
+          "es": "Los datos del viaje eléctrico !{{están|no están}} actualizados",
+          "da": "Data for elbilturen !{{er|er ikke}} aktuelle",
+          "ru": "Данные поездки !{{актуальны|неактуальны}}",
+          "pl": "Dane podróży !{{są|nie są}} aktualne",
+          "ko": "전기차 여정 데이터가 !{{최신임|오래됨}}",
+          "ar": "بيانات الرحلة الكهربائية !{{حديثة|غير حديثة}}",
+          "cs": "Údaje o cestě elektromobilem !{{jsou|nejsou}} aktuální"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_data_fresh"
+      },
+      {
+        "title": {
+          "en": "Additional charging !{{is|is not}} required",
+          "nl": "Extra laden !{{is|is niet}} nodig",
+          "de": "Zusätzliches Laden !{{ist|ist nicht}} nötig",
+          "fr": "Une recharge supplémentaire !{{est|n’est pas}} nécessaire",
+          "it": "Una ricarica aggiuntiva !{{è|non è}} necessaria",
+          "sv": "Extra laddning !{{krävs|krävs inte}}",
+          "no": "Ekstra lading !{{er|er ikke}} nødvendig",
+          "es": "!{{Se necesita|No se necesita}} recarga adicional",
+          "da": "Ekstra opladning !{{er|er ikke}} påkrævet",
+          "ru": "Дополнительная зарядка !{{нужна|не нужна}}",
+          "pl": "Dodatkowe ładowanie !{{jest|nie jest}} wymagane",
+          "ko": "추가 충전 !{{필요|불필요}}",
+          "ar": "الشحن الإضافي !{{مطلوب|غير مطلوب}}",
+          "cs": "Další nabíjení !{{je|není}} nutné"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_charging_required"
+      },
+      {
+        "title": {
+          "en": "Current charge !{{is|is not}} sufficient for the plan",
+          "nl": "Actuele lading !{{is|is niet}} voldoende voor de geplande reis",
+          "de": "Der aktuelle Akkustand !{{reicht|reicht nicht}} für die geplante Fahrt",
+          "fr": "La charge actuelle !{{suffit|ne suffit pas}} pour le trajet prévu",
+          "it": "La carica attuale !{{è|non è}} sufficiente per il viaggio pianificato",
+          "sv": "Aktuell laddnivå !{{räcker|räcker inte}} för den planerade resan",
+          "no": "Nåværende ladenivå !{{er|er ikke}} tilstrekkelig for den planlagte reisen",
+          "es": "La carga actual !{{es|no es}} suficiente para el viaje previsto",
+          "da": "Den aktuelle ladning !{{rækker|rækker ikke}} til den planlagte tur",
+          "ru": "Текущего заряда !{{достаточно|недостаточно}} для запланированной поездки",
+          "pl": "Aktualne naładowanie !{{wystarcza|nie wystarcza}} na zaplanowaną podróż",
+          "ko": "현재 충전량으로 계획대로 !{{운행 가능|운행 불가}}",
+          "ar": "الشحن الحالي !{{يكفي|لا يكفي}} للرحلة المخططة",
+          "cs": "Aktuální nabití !{{stačí|nestačí}} pro plánovanou cestu"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_soc_sufficient"
+      },
+      {
+        "title": {
+          "en": "A weather-adjusted result !{{is|is not}} available",
+          "nl": "Een weergecorrigeerd resultaat !{{is|is niet}} beschikbaar",
+          "de": "Ein wetterbereinigtes Ergebnis !{{ist|ist nicht}} verfügbar",
+          "fr": "Un résultat corrigé selon la météo !{{est|n’est pas}} disponible",
+          "it": "Un risultato corretto per il meteo !{{è|non è}} disponibile",
+          "sv": "Ett väderjusterat resultat !{{är|är inte}} tillgängligt",
+          "no": "Et værjustert resultat !{{er|er ikke}} tilgjengelig",
+          "es": "!{{Hay|No hay}} un resultado ajustado por el tiempo",
+          "da": "Et vejrjusteret resultat !{{er|er ikke}} tilgængeligt",
+          "ru": "Результат с поправкой на погоду !{{доступен|недоступен}}",
+          "pl": "Wynik z korektą pogodową !{{jest|nie jest}} dostępny",
+          "ko": "날씨 보정 결과 !{{있음|없음}}",
+          "ar": "نتيجة معدّلة وفق الطقس !{{متاحة|غير متاحة}}",
+          "cs": "Výsledek s korekcí podle počasí !{{je|není}} k dispozici"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_weather_adjusted"
+      },
       {
         "title": {
           "en": "Route data is fresh",
@@ -3966,6 +5200,1507 @@
       },
       {
         "title": {
+          "en": "Calculate EV journey",
+          "nl": "Bereken de EV-reis",
+          "de": "E-Auto-Fahrt berechnen",
+          "fr": "Calculer le trajet électrique",
+          "it": "Calcola il viaggio in auto elettrica",
+          "sv": "Beräkna elbilsresan",
+          "no": "Beregn elbilreisen",
+          "es": "Calcular el viaje en vehículo eléctrico",
+          "da": "Beregn elbilturen",
+          "ru": "Рассчитать поездку на электромобиле",
+          "pl": "Oblicz podróż samochodem elektrycznym",
+          "ko": "전기차 여정 계산",
+          "ar": "احسب رحلة السيارة الكهربائية",
+          "cs": "Vypočítej cestu elektromobilem"
+        },
+        "tokens": [
+          {
+            "name": "distance_km",
+            "type": "number",
+            "title": {
+              "en": "Estimated distance (km)",
+              "nl": "Geschatte afstand (km)",
+              "de": "Geschätzte Strecke (km)",
+              "fr": "Distance estimée (km)",
+              "it": "Distanza stimata (km)",
+              "sv": "Beräknad sträcka (km)",
+              "no": "Anslått avstand (km)",
+              "es": "Distancia estimada (km)",
+              "da": "Anslået afstand (km)",
+              "ru": "Расчётное расстояние (km)",
+              "pl": "Szacowana odległość (km)",
+              "ko": "예상 거리 (km)",
+              "ar": "المسافة المقدّرة (km)",
+              "cs": "Odhad vzdálenosti (km)"
+            }
+          },
+          {
+            "name": "driving_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "Estimated driving time (min)",
+              "nl": "Geschatte rijtijd (min)",
+              "de": "Geschätzte Fahrzeit (Min.)",
+              "fr": "Temps de conduite estimé (min)",
+              "it": "Tempo di guida stimato (min)",
+              "sv": "Beräknad körtid (min)",
+              "no": "Anslått kjøretid (min)",
+              "es": "Tiempo de conducción estimado (min)",
+              "da": "Anslået køretid (min)",
+              "ru": "Расчётное время вождения (мин)",
+              "pl": "Szacowany czas jazdy (min)",
+              "ko": "예상 주행 시간 (분)",
+              "ar": "وقت القيادة المقدّر (دقيقة)",
+              "cs": "Odhad doby jízdy (min)"
+            }
+          },
+          {
+            "name": "charging_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "Estimated charging time (min)",
+              "nl": "Geschatte laadtijd (min)",
+              "de": "Geschätzte Ladezeit (Min.)",
+              "fr": "Temps de recharge estimé (min)",
+              "it": "Tempo di ricarica stimato (min)",
+              "sv": "Beräknad laddtid (min)",
+              "no": "Anslått ladetid (min)",
+              "es": "Tiempo de recarga estimado (min)",
+              "da": "Anslået ladetid (min)",
+              "ru": "Расчётное время зарядки (мин)",
+              "pl": "Szacowany czas ładowania (min)",
+              "ko": "예상 충전 시간 (분)",
+              "ar": "وقت الشحن المقدّر (دقيقة)",
+              "cs": "Odhad doby nabíjení (min)"
+            }
+          },
+          {
+            "name": "total_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "Estimated total time (min)",
+              "nl": "Geschatte totale reistijd (min)",
+              "de": "Geschätzte Gesamtreisezeit (Min.)",
+              "fr": "Temps de trajet total estimé (min)",
+              "it": "Tempo totale di viaggio stimato (min)",
+              "sv": "Beräknad total restid (min)",
+              "no": "Anslått total reisetid (min)",
+              "es": "Duración total estimada (min)",
+              "da": "Anslået samlet rejsetid (min)",
+              "ru": "Расчётное общее время поездки (мин)",
+              "pl": "Szacowany łączny czas podróży (min)",
+              "ko": "예상 총 소요 시간 (분)",
+              "ar": "مدة الرحلة الإجمالية المقدّرة (دقيقة)",
+              "cs": "Odhad celkové doby cesty (min)"
+            }
+          },
+          {
+            "name": "energy_consumption_kwh",
+            "type": "number",
+            "title": {
+              "en": "Estimated energy use (kWh)",
+              "nl": "Geschat energieverbruik (kWh)",
+              "de": "Geschätzter Energieverbrauch (kWh)",
+              "fr": "Consommation d’énergie estimée (kWh)",
+              "it": "Consumo energetico stimato (kWh)",
+              "sv": "Beräknad energiförbrukning (kWh)",
+              "no": "Anslått energiforbruk (kWh)",
+              "es": "Consumo de energía estimado (kWh)",
+              "da": "Anslået energiforbrug (kWh)",
+              "ru": "Расчётный расход энергии (kWh)",
+              "pl": "Szacowane zużycie energii (kWh)",
+              "ko": "예상 에너지 소비량 (kWh)",
+              "ar": "استهلاك الطاقة المقدّر (kWh)",
+              "cs": "Odhad spotřeby energie (kWh)"
+            }
+          },
+          {
+            "name": "current_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Current battery charge (%)",
+              "nl": "Huidige acculading (%)",
+              "de": "Aktueller Akkustand (%)",
+              "fr": "Charge actuelle (%)",
+              "it": "Carica attuale (%)",
+              "sv": "Aktuell batterinivå (%)",
+              "no": "Nåværende batterinivå (%)",
+              "es": "Carga actual (%)",
+              "da": "Aktuel batteriladning (%)",
+              "ru": "Текущий заряд (%)",
+              "pl": "Aktualny poziom naładowania (%)",
+              "ko": "현재 배터리 잔량 (%)",
+              "ar": "شحن البطارية الحالي (%)",
+              "cs": "Aktuální nabití baterie (%)"
+            }
+          },
+          {
+            "name": "required_departure_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Required departure charge (%)",
+              "nl": "Benodigde vertreklading (%)",
+              "de": "Nötiger Akkustand bei Abfahrt (%)",
+              "fr": "Charge requise au départ (%)",
+              "it": "Carica necessaria alla partenza (%)",
+              "sv": "Laddnivå som krävs vid avfärd (%)",
+              "no": "Nødvendig ladenivå ved avreise (%)",
+              "es": "Carga necesaria al salir (%)",
+              "da": "Påkrævet ladning ved afgang (%)",
+              "ru": "Требуемый заряд при выезде (%)",
+              "pl": "Wymagane naładowanie przed wyjazdem (%)",
+              "ko": "출발에 필요한 충전량 (%)",
+              "ar": "الشحن المطلوب عند الانطلاق (%)",
+              "cs": "Potřebné nabití při odjezdu (%)"
+            }
+          },
+          {
+            "name": "arrival_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Estimated arrival charge (%)",
+              "nl": "Geschatte aankomstlading (%)",
+              "de": "Geschätzter Akkustand bei Ankunft (%)",
+              "fr": "Charge estimée à l’arrivée (%)",
+              "it": "Carica prevista all’arrivo (%)",
+              "sv": "Beräknad laddnivå vid ankomst (%)",
+              "no": "Anslått ladenivå ved ankomst (%)",
+              "es": "Carga estimada al llegar (%)",
+              "da": "Anslået ladning ved ankomst (%)",
+              "ru": "Ожидаемый заряд по прибытии (%)",
+              "pl": "Szacowane naładowanie na miejscu (%)",
+              "ko": "예상 도착 시 배터리 잔량 (%)",
+              "ar": "الشحن المقدّر عند الوصول (%)",
+              "cs": "Odhad nabití při příjezdu (%)"
+            }
+          },
+          {
+            "name": "target_arrival_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Target arrival charge (%)",
+              "nl": "Gewenste aankomstlading (%)",
+              "de": "Ziel-Akkustand bei Ankunft (%)",
+              "fr": "Charge cible à l’arrivée (%)",
+              "it": "Carica obiettivo all’arrivo (%)",
+              "sv": "Önskad laddnivå vid ankomst (%)",
+              "no": "Ønsket ladenivå ved ankomst (%)",
+              "es": "Carga objetivo al llegar (%)",
+              "da": "Ønsket ladning ved ankomst (%)",
+              "ru": "Целевой заряд по прибытии (%)",
+              "pl": "Docelowe naładowanie na miejscu (%)",
+              "ko": "목표 도착 시 배터리 잔량 (%)",
+              "ar": "الشحن المستهدف عند الوصول (%)",
+              "cs": "Cílové nabití při příjezdu (%)"
+            }
+          },
+          {
+            "name": "additional_charge_kwh",
+            "type": "number",
+            "title": {
+              "en": "Extra charge before departure (kWh)",
+              "nl": "Extra lading vóór vertrek (kWh)",
+              "de": "Zusätzliche Ladung vor Abfahrt (kWh)",
+              "fr": "Recharge supplémentaire avant le départ (kWh)",
+              "it": "Ricarica aggiuntiva prima della partenza (kWh)",
+              "sv": "Extra laddning före avfärd (kWh)",
+              "no": "Ekstra lading før avreise (kWh)",
+              "es": "Recarga adicional antes de salir (kWh)",
+              "da": "Ekstra opladning før afgang (kWh)",
+              "ru": "Дополнительная зарядка перед выездом (kWh)",
+              "pl": "Dodatkowe ładowanie przed wyjazdem (kWh)",
+              "ko": "출발 전 추가 충전량 (kWh)",
+              "ar": "الشحن الإضافي قبل الانطلاق (kWh)",
+              "cs": "Energie k dobití před odjezdem (kWh)"
+            }
+          },
+          {
+            "name": "charging_stops_count",
+            "type": "number",
+            "title": {
+              "en": "Charging stops",
+              "nl": "Laadstops",
+              "de": "Ladestopps",
+              "fr": "Arrêts de recharge",
+              "it": "Soste di ricarica",
+              "sv": "Laddstopp",
+              "no": "Ladestopp",
+              "es": "Paradas de recarga",
+              "da": "Ladestop",
+              "ru": "Остановки для зарядки",
+              "pl": "Postoje na ładowanie",
+              "ko": "충전 정차 횟수",
+              "ar": "محطات التوقف للشحن",
+              "cs": "Zastávky na nabíjení"
+            }
+          },
+          {
+            "name": "departure_time",
+            "type": "string",
+            "title": {
+              "en": "Departure time",
+              "nl": "Vertrektijd",
+              "de": "Abfahrtszeit",
+              "fr": "Heure de départ",
+              "it": "Orario di partenza",
+              "sv": "Avgångstid",
+              "no": "Avreisetid",
+              "es": "Hora de salida",
+              "da": "Afgangstid",
+              "ru": "Время выезда",
+              "pl": "Czas wyjazdu",
+              "ko": "출발 시간",
+              "ar": "وقت الانطلاق",
+              "cs": "Čas odjezdu"
+            }
+          },
+          {
+            "name": "estimated_arrival_time",
+            "type": "string",
+            "title": {
+              "en": "Estimated arrival time",
+              "nl": "Geschatte aankomsttijd",
+              "de": "Voraussichtliche Ankunftszeit",
+              "fr": "Heure d’arrivée estimée",
+              "it": "Orario di arrivo previsto",
+              "sv": "Beräknad ankomsttid",
+              "no": "Anslått ankomsttid",
+              "es": "Hora estimada de llegada",
+              "da": "Anslået ankomsttid",
+              "ru": "Ожидаемое время прибытия",
+              "pl": "Szacowany czas przyjazdu",
+              "ko": "예상 도착 시간",
+              "ar": "وقت الوصول المقدّر",
+              "cs": "Odhad času příjezdu"
+            }
+          },
+          {
+            "name": "journey_feasible",
+            "type": "boolean",
+            "title": {
+              "en": "Journey feasible",
+              "nl": "Reis haalbaar",
+              "de": "Fahrt durchführbar",
+              "fr": "Trajet réalisable",
+              "it": "Viaggio fattibile",
+              "sv": "Resan är genomförbar",
+              "no": "Reisen er gjennomførbar",
+              "es": "Viaje viable",
+              "da": "Rejsen kan gennemføres",
+              "ru": "Поездка возможна",
+              "pl": "Podróż wykonalna",
+              "ko": "운행 가능",
+              "ar": "الرحلة ممكنة",
+              "cs": "Cesta je proveditelná"
+            }
+          },
+          {
+            "name": "charging_required",
+            "type": "boolean",
+            "title": {
+              "en": "Charging required",
+              "nl": "Laden nodig",
+              "de": "Laden erforderlich",
+              "fr": "Recharge nécessaire",
+              "it": "Ricarica necessaria",
+              "sv": "Laddning krävs",
+              "no": "Lading nødvendig",
+              "es": "Se necesita recargar",
+              "da": "Opladning påkrævet",
+              "ru": "Нужна зарядка",
+              "pl": "Wymagane ładowanie",
+              "ko": "충전 필요",
+              "ar": "الشحن مطلوب",
+              "cs": "Je nutné nabíjení"
+            }
+          },
+          {
+            "name": "calculation_status",
+            "type": "string",
+            "title": {
+              "en": "Planning status",
+              "nl": "Planningsstatus",
+              "de": "Planungsstatus",
+              "fr": "État de la planification",
+              "it": "Stato della pianificazione",
+              "sv": "Planeringsstatus",
+              "no": "Planleggingsstatus",
+              "es": "Estado de la planificación",
+              "da": "Planlægningsstatus",
+              "ru": "Состояние планирования",
+              "pl": "Stan planowania",
+              "ko": "계획 상태",
+              "ar": "حالة التخطيط",
+              "cs": "Stav plánování"
+            }
+          },
+          {
+            "name": "charging_stop_summary",
+            "type": "string",
+            "title": {
+              "en": "Charging stop details",
+              "nl": "Details laadstops",
+              "de": "Details der Ladestopps",
+              "fr": "Détails des arrêts de recharge",
+              "it": "Dettagli delle soste di ricarica",
+              "sv": "Information om laddstopp",
+              "no": "Detaljer om ladestopp",
+              "es": "Detalles de las paradas de recarga",
+              "da": "Detaljer om ladestop",
+              "ru": "Сведения об остановках для зарядки",
+              "pl": "Szczegóły postojów na ładowanie",
+              "ko": "충전 정차 정보",
+              "ar": "تفاصيل محطات التوقف للشحن",
+              "cs": "Podrobnosti zastávek na nabíjení"
+            }
+          },
+          {
+            "name": "weather_status",
+            "type": "string",
+            "title": {
+              "en": "Weather model",
+              "nl": "Weermodel",
+              "de": "Wettermodell",
+              "fr": "Modèle météo",
+              "it": "Modello meteo",
+              "sv": "Vädermodell",
+              "no": "Værmodell",
+              "es": "Modelo meteorológico",
+              "da": "Vejrmodel",
+              "ru": "Модель учёта погоды",
+              "pl": "Model pogody",
+              "ko": "날씨 모델",
+              "ar": "نموذج الطقس",
+              "cs": "Model počasí"
+            }
+          },
+          {
+            "name": "weather_adjusted",
+            "type": "boolean",
+            "title": {
+              "en": "Weather correction applied",
+              "nl": "Weercorrectie toegepast",
+              "de": "Wetterkorrektur angewendet",
+              "fr": "Correction météo appliquée",
+              "it": "Correzione meteo applicata",
+              "sv": "Väderkorrigering använd",
+              "no": "Værjustering brukt",
+              "es": "Corrección meteorológica aplicada",
+              "da": "Vejrkorrektion anvendt",
+              "ru": "Поправка на погоду учтена",
+              "pl": "Uwzględniono korektę pogodową",
+              "ko": "날씨 보정 적용됨",
+              "ar": "تم تطبيق تصحيح الطقس",
+              "cs": "Korekce podle počasí použita"
+            }
+          },
+          {
+            "name": "calculated_at",
+            "type": "string",
+            "title": {
+              "en": "Last calculation",
+              "nl": "Laatste berekening",
+              "de": "Letzte Berechnung",
+              "fr": "Dernier calcul",
+              "it": "Ultimo calcolo",
+              "sv": "Senaste beräkning",
+              "no": "Siste beregning",
+              "es": "Último cálculo",
+              "da": "Seneste beregning",
+              "ru": "Последний расчёт",
+              "pl": "Ostatnie obliczenie",
+              "ko": "마지막 계산",
+              "ar": "آخر حساب",
+              "cs": "Poslední výpočet"
+            }
+          },
+          {
+            "name": "data_fresh",
+            "type": "boolean",
+            "title": {
+              "en": "Result is current",
+              "nl": "Resultaat is actueel",
+              "de": "Ergebnis ist aktuell",
+              "fr": "Le résultat est à jour",
+              "it": "Il risultato è aggiornato",
+              "sv": "Resultatet är aktuellt",
+              "no": "Resultatet er oppdatert",
+              "es": "El resultado está actualizado",
+              "da": "Resultatet er aktuelt",
+              "ru": "Результат актуален",
+              "pl": "Wynik jest aktualny",
+              "ko": "최신 결과",
+              "ar": "النتيجة حديثة",
+              "cs": "Výsledek je aktuální"
+            }
+          },
+          {
+            "name": "automatic_error",
+            "type": "string",
+            "title": {
+              "en": "Charger search error",
+              "cs": "Chyba vyhledání nabíjení",
+              "nl": "Fout bij zoeken naar laadstops",
+              "de": "Fehler bei der Ladesuche",
+              "fr": "Erreur de recherche de bornes",
+              "it": "Errore nella ricerca di ricarica",
+              "sv": "Fel vid sökning efter laddare",
+              "no": "Feil ved søk etter ladere",
+              "es": "Error al buscar cargadores",
+              "da": "Fejl ved søgning efter ladere",
+              "ru": "Ошибка поиска зарядных станций",
+              "pl": "Błąd wyszukiwania ładowarek",
+              "ko": "충전소 검색 오류",
+              "ar": "خطأ في البحث عن الشواحن"
+            }
+          },
+          {
+            "name": "departure_estimate_error",
+            "type": "string",
+            "title": {
+              "en": "Departure estimate limitation",
+              "cs": "Omezení odhadu nabití při odjezdu",
+              "nl": "Beperking van de vertrekschatting",
+              "de": "Einschränkung der Abfahrtsschätzung",
+              "fr": "Limite de l’estimation au départ",
+              "it": "Limite della stima alla partenza",
+              "sv": "Begränsning i avreseprognosen",
+              "no": "Begrensning i avreiseestimatet",
+              "es": "Limitación de la estimación de salida",
+              "da": "Begrænsning i afgangsestimatet",
+              "ru": "Ограничение оценки заряда при выезде",
+              "pl": "Ograniczenie oszacowania przy wyjeździe",
+              "ko": "출발 잔량 추정의 한계",
+              "ar": "حدود تقدير شحن الانطلاق"
+            }
+          }
+        ],
+        "highlight": true,
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_calculate"
+      },
+      {
+        "title": {
+          "en": "Get last EV journey result",
+          "nl": "Haal de laatste EV-reisberekening op",
+          "de": "Letztes Ergebnis der E-Auto-Fahrt abrufen",
+          "fr": "Récupérer le dernier calcul du trajet électrique",
+          "it": "Ottieni l’ultimo risultato del viaggio",
+          "sv": "Hämta senaste resultatet för elbilsresan",
+          "no": "Hent siste resultat for elbilreisen",
+          "es": "Obtener el último resultado del viaje eléctrico",
+          "da": "Hent seneste resultat for elbilturen",
+          "ru": "Получить последний расчёт поездки",
+          "pl": "Pobierz ostatni wynik obliczenia podróży",
+          "ko": "마지막 전기차 여정 결과 가져오기",
+          "ar": "استرجع آخر نتيجة للرحلة الكهربائية",
+          "cs": "Získej poslední výsledek cesty elektromobilem"
+        },
+        "tokens": [
+          {
+            "name": "distance_km",
+            "type": "number",
+            "title": {
+              "en": "Estimated distance (km)",
+              "nl": "Geschatte afstand (km)",
+              "de": "Geschätzte Strecke (km)",
+              "fr": "Distance estimée (km)",
+              "it": "Distanza stimata (km)",
+              "sv": "Beräknad sträcka (km)",
+              "no": "Anslått avstand (km)",
+              "es": "Distancia estimada (km)",
+              "da": "Anslået afstand (km)",
+              "ru": "Расчётное расстояние (km)",
+              "pl": "Szacowana odległość (km)",
+              "ko": "예상 거리 (km)",
+              "ar": "المسافة المقدّرة (km)",
+              "cs": "Odhad vzdálenosti (km)"
+            }
+          },
+          {
+            "name": "driving_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "Estimated driving time (min)",
+              "nl": "Geschatte rijtijd (min)",
+              "de": "Geschätzte Fahrzeit (Min.)",
+              "fr": "Temps de conduite estimé (min)",
+              "it": "Tempo di guida stimato (min)",
+              "sv": "Beräknad körtid (min)",
+              "no": "Anslått kjøretid (min)",
+              "es": "Tiempo de conducción estimado (min)",
+              "da": "Anslået køretid (min)",
+              "ru": "Расчётное время вождения (мин)",
+              "pl": "Szacowany czas jazdy (min)",
+              "ko": "예상 주행 시간 (분)",
+              "ar": "وقت القيادة المقدّر (دقيقة)",
+              "cs": "Odhad doby jízdy (min)"
+            }
+          },
+          {
+            "name": "charging_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "Estimated charging time (min)",
+              "nl": "Geschatte laadtijd (min)",
+              "de": "Geschätzte Ladezeit (Min.)",
+              "fr": "Temps de recharge estimé (min)",
+              "it": "Tempo di ricarica stimato (min)",
+              "sv": "Beräknad laddtid (min)",
+              "no": "Anslått ladetid (min)",
+              "es": "Tiempo de recarga estimado (min)",
+              "da": "Anslået ladetid (min)",
+              "ru": "Расчётное время зарядки (мин)",
+              "pl": "Szacowany czas ładowania (min)",
+              "ko": "예상 충전 시간 (분)",
+              "ar": "وقت الشحن المقدّر (دقيقة)",
+              "cs": "Odhad doby nabíjení (min)"
+            }
+          },
+          {
+            "name": "total_time_minutes",
+            "type": "number",
+            "title": {
+              "en": "Estimated total time (min)",
+              "nl": "Geschatte totale reistijd (min)",
+              "de": "Geschätzte Gesamtreisezeit (Min.)",
+              "fr": "Temps de trajet total estimé (min)",
+              "it": "Tempo totale di viaggio stimato (min)",
+              "sv": "Beräknad total restid (min)",
+              "no": "Anslått total reisetid (min)",
+              "es": "Duración total estimada (min)",
+              "da": "Anslået samlet rejsetid (min)",
+              "ru": "Расчётное общее время поездки (мин)",
+              "pl": "Szacowany łączny czas podróży (min)",
+              "ko": "예상 총 소요 시간 (분)",
+              "ar": "مدة الرحلة الإجمالية المقدّرة (دقيقة)",
+              "cs": "Odhad celkové doby cesty (min)"
+            }
+          },
+          {
+            "name": "energy_consumption_kwh",
+            "type": "number",
+            "title": {
+              "en": "Estimated energy use (kWh)",
+              "nl": "Geschat energieverbruik (kWh)",
+              "de": "Geschätzter Energieverbrauch (kWh)",
+              "fr": "Consommation d’énergie estimée (kWh)",
+              "it": "Consumo energetico stimato (kWh)",
+              "sv": "Beräknad energiförbrukning (kWh)",
+              "no": "Anslått energiforbruk (kWh)",
+              "es": "Consumo de energía estimado (kWh)",
+              "da": "Anslået energiforbrug (kWh)",
+              "ru": "Расчётный расход энергии (kWh)",
+              "pl": "Szacowane zużycie energii (kWh)",
+              "ko": "예상 에너지 소비량 (kWh)",
+              "ar": "استهلاك الطاقة المقدّر (kWh)",
+              "cs": "Odhad spotřeby energie (kWh)"
+            }
+          },
+          {
+            "name": "current_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Current battery charge (%)",
+              "nl": "Huidige acculading (%)",
+              "de": "Aktueller Akkustand (%)",
+              "fr": "Charge actuelle (%)",
+              "it": "Carica attuale (%)",
+              "sv": "Aktuell batterinivå (%)",
+              "no": "Nåværende batterinivå (%)",
+              "es": "Carga actual (%)",
+              "da": "Aktuel batteriladning (%)",
+              "ru": "Текущий заряд (%)",
+              "pl": "Aktualny poziom naładowania (%)",
+              "ko": "현재 배터리 잔량 (%)",
+              "ar": "شحن البطارية الحالي (%)",
+              "cs": "Aktuální nabití baterie (%)"
+            }
+          },
+          {
+            "name": "required_departure_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Required departure charge (%)",
+              "nl": "Benodigde vertreklading (%)",
+              "de": "Nötiger Akkustand bei Abfahrt (%)",
+              "fr": "Charge requise au départ (%)",
+              "it": "Carica necessaria alla partenza (%)",
+              "sv": "Laddnivå som krävs vid avfärd (%)",
+              "no": "Nødvendig ladenivå ved avreise (%)",
+              "es": "Carga necesaria al salir (%)",
+              "da": "Påkrævet ladning ved afgang (%)",
+              "ru": "Требуемый заряд при выезде (%)",
+              "pl": "Wymagane naładowanie przed wyjazdem (%)",
+              "ko": "출발에 필요한 충전량 (%)",
+              "ar": "الشحن المطلوب عند الانطلاق (%)",
+              "cs": "Potřebné nabití při odjezdu (%)"
+            }
+          },
+          {
+            "name": "arrival_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Estimated arrival charge (%)",
+              "nl": "Geschatte aankomstlading (%)",
+              "de": "Geschätzter Akkustand bei Ankunft (%)",
+              "fr": "Charge estimée à l’arrivée (%)",
+              "it": "Carica prevista all’arrivo (%)",
+              "sv": "Beräknad laddnivå vid ankomst (%)",
+              "no": "Anslått ladenivå ved ankomst (%)",
+              "es": "Carga estimada al llegar (%)",
+              "da": "Anslået ladning ved ankomst (%)",
+              "ru": "Ожидаемый заряд по прибытии (%)",
+              "pl": "Szacowane naładowanie na miejscu (%)",
+              "ko": "예상 도착 시 배터리 잔량 (%)",
+              "ar": "الشحن المقدّر عند الوصول (%)",
+              "cs": "Odhad nabití při příjezdu (%)"
+            }
+          },
+          {
+            "name": "target_arrival_soc_percent",
+            "type": "number",
+            "title": {
+              "en": "Target arrival charge (%)",
+              "nl": "Gewenste aankomstlading (%)",
+              "de": "Ziel-Akkustand bei Ankunft (%)",
+              "fr": "Charge cible à l’arrivée (%)",
+              "it": "Carica obiettivo all’arrivo (%)",
+              "sv": "Önskad laddnivå vid ankomst (%)",
+              "no": "Ønsket ladenivå ved ankomst (%)",
+              "es": "Carga objetivo al llegar (%)",
+              "da": "Ønsket ladning ved ankomst (%)",
+              "ru": "Целевой заряд по прибытии (%)",
+              "pl": "Docelowe naładowanie na miejscu (%)",
+              "ko": "목표 도착 시 배터리 잔량 (%)",
+              "ar": "الشحن المستهدف عند الوصول (%)",
+              "cs": "Cílové nabití při příjezdu (%)"
+            }
+          },
+          {
+            "name": "additional_charge_kwh",
+            "type": "number",
+            "title": {
+              "en": "Extra charge before departure (kWh)",
+              "nl": "Extra lading vóór vertrek (kWh)",
+              "de": "Zusätzliche Ladung vor Abfahrt (kWh)",
+              "fr": "Recharge supplémentaire avant le départ (kWh)",
+              "it": "Ricarica aggiuntiva prima della partenza (kWh)",
+              "sv": "Extra laddning före avfärd (kWh)",
+              "no": "Ekstra lading før avreise (kWh)",
+              "es": "Recarga adicional antes de salir (kWh)",
+              "da": "Ekstra opladning før afgang (kWh)",
+              "ru": "Дополнительная зарядка перед выездом (kWh)",
+              "pl": "Dodatkowe ładowanie przed wyjazdem (kWh)",
+              "ko": "출발 전 추가 충전량 (kWh)",
+              "ar": "الشحن الإضافي قبل الانطلاق (kWh)",
+              "cs": "Energie k dobití před odjezdem (kWh)"
+            }
+          },
+          {
+            "name": "charging_stops_count",
+            "type": "number",
+            "title": {
+              "en": "Charging stops",
+              "nl": "Laadstops",
+              "de": "Ladestopps",
+              "fr": "Arrêts de recharge",
+              "it": "Soste di ricarica",
+              "sv": "Laddstopp",
+              "no": "Ladestopp",
+              "es": "Paradas de recarga",
+              "da": "Ladestop",
+              "ru": "Остановки для зарядки",
+              "pl": "Postoje na ładowanie",
+              "ko": "충전 정차 횟수",
+              "ar": "محطات التوقف للشحن",
+              "cs": "Zastávky na nabíjení"
+            }
+          },
+          {
+            "name": "departure_time",
+            "type": "string",
+            "title": {
+              "en": "Departure time",
+              "nl": "Vertrektijd",
+              "de": "Abfahrtszeit",
+              "fr": "Heure de départ",
+              "it": "Orario di partenza",
+              "sv": "Avgångstid",
+              "no": "Avreisetid",
+              "es": "Hora de salida",
+              "da": "Afgangstid",
+              "ru": "Время выезда",
+              "pl": "Czas wyjazdu",
+              "ko": "출발 시간",
+              "ar": "وقت الانطلاق",
+              "cs": "Čas odjezdu"
+            }
+          },
+          {
+            "name": "estimated_arrival_time",
+            "type": "string",
+            "title": {
+              "en": "Estimated arrival time",
+              "nl": "Geschatte aankomsttijd",
+              "de": "Voraussichtliche Ankunftszeit",
+              "fr": "Heure d’arrivée estimée",
+              "it": "Orario di arrivo previsto",
+              "sv": "Beräknad ankomsttid",
+              "no": "Anslått ankomsttid",
+              "es": "Hora estimada de llegada",
+              "da": "Anslået ankomsttid",
+              "ru": "Ожидаемое время прибытия",
+              "pl": "Szacowany czas przyjazdu",
+              "ko": "예상 도착 시간",
+              "ar": "وقت الوصول المقدّر",
+              "cs": "Odhad času příjezdu"
+            }
+          },
+          {
+            "name": "journey_feasible",
+            "type": "boolean",
+            "title": {
+              "en": "Journey feasible",
+              "nl": "Reis haalbaar",
+              "de": "Fahrt durchführbar",
+              "fr": "Trajet réalisable",
+              "it": "Viaggio fattibile",
+              "sv": "Resan är genomförbar",
+              "no": "Reisen er gjennomførbar",
+              "es": "Viaje viable",
+              "da": "Rejsen kan gennemføres",
+              "ru": "Поездка возможна",
+              "pl": "Podróż wykonalna",
+              "ko": "운행 가능",
+              "ar": "الرحلة ممكنة",
+              "cs": "Cesta je proveditelná"
+            }
+          },
+          {
+            "name": "charging_required",
+            "type": "boolean",
+            "title": {
+              "en": "Charging required",
+              "nl": "Laden nodig",
+              "de": "Laden erforderlich",
+              "fr": "Recharge nécessaire",
+              "it": "Ricarica necessaria",
+              "sv": "Laddning krävs",
+              "no": "Lading nødvendig",
+              "es": "Se necesita recargar",
+              "da": "Opladning påkrævet",
+              "ru": "Нужна зарядка",
+              "pl": "Wymagane ładowanie",
+              "ko": "충전 필요",
+              "ar": "الشحن مطلوب",
+              "cs": "Je nutné nabíjení"
+            }
+          },
+          {
+            "name": "calculation_status",
+            "type": "string",
+            "title": {
+              "en": "Planning status",
+              "nl": "Planningsstatus",
+              "de": "Planungsstatus",
+              "fr": "État de la planification",
+              "it": "Stato della pianificazione",
+              "sv": "Planeringsstatus",
+              "no": "Planleggingsstatus",
+              "es": "Estado de la planificación",
+              "da": "Planlægningsstatus",
+              "ru": "Состояние планирования",
+              "pl": "Stan planowania",
+              "ko": "계획 상태",
+              "ar": "حالة التخطيط",
+              "cs": "Stav plánování"
+            }
+          },
+          {
+            "name": "charging_stop_summary",
+            "type": "string",
+            "title": {
+              "en": "Charging stop details",
+              "nl": "Details laadstops",
+              "de": "Details der Ladestopps",
+              "fr": "Détails des arrêts de recharge",
+              "it": "Dettagli delle soste di ricarica",
+              "sv": "Information om laddstopp",
+              "no": "Detaljer om ladestopp",
+              "es": "Detalles de las paradas de recarga",
+              "da": "Detaljer om ladestop",
+              "ru": "Сведения об остановках для зарядки",
+              "pl": "Szczegóły postojów na ładowanie",
+              "ko": "충전 정차 정보",
+              "ar": "تفاصيل محطات التوقف للشحن",
+              "cs": "Podrobnosti zastávek na nabíjení"
+            }
+          },
+          {
+            "name": "weather_status",
+            "type": "string",
+            "title": {
+              "en": "Weather model",
+              "nl": "Weermodel",
+              "de": "Wettermodell",
+              "fr": "Modèle météo",
+              "it": "Modello meteo",
+              "sv": "Vädermodell",
+              "no": "Værmodell",
+              "es": "Modelo meteorológico",
+              "da": "Vejrmodel",
+              "ru": "Модель учёта погоды",
+              "pl": "Model pogody",
+              "ko": "날씨 모델",
+              "ar": "نموذج الطقس",
+              "cs": "Model počasí"
+            }
+          },
+          {
+            "name": "weather_adjusted",
+            "type": "boolean",
+            "title": {
+              "en": "Weather correction applied",
+              "nl": "Weercorrectie toegepast",
+              "de": "Wetterkorrektur angewendet",
+              "fr": "Correction météo appliquée",
+              "it": "Correzione meteo applicata",
+              "sv": "Väderkorrigering använd",
+              "no": "Værjustering brukt",
+              "es": "Corrección meteorológica aplicada",
+              "da": "Vejrkorrektion anvendt",
+              "ru": "Поправка на погоду учтена",
+              "pl": "Uwzględniono korektę pogodową",
+              "ko": "날씨 보정 적용됨",
+              "ar": "تم تطبيق تصحيح الطقس",
+              "cs": "Korekce podle počasí použita"
+            }
+          },
+          {
+            "name": "calculated_at",
+            "type": "string",
+            "title": {
+              "en": "Last calculation",
+              "nl": "Laatste berekening",
+              "de": "Letzte Berechnung",
+              "fr": "Dernier calcul",
+              "it": "Ultimo calcolo",
+              "sv": "Senaste beräkning",
+              "no": "Siste beregning",
+              "es": "Último cálculo",
+              "da": "Seneste beregning",
+              "ru": "Последний расчёт",
+              "pl": "Ostatnie obliczenie",
+              "ko": "마지막 계산",
+              "ar": "آخر حساب",
+              "cs": "Poslední výpočet"
+            }
+          },
+          {
+            "name": "data_fresh",
+            "type": "boolean",
+            "title": {
+              "en": "Result is current",
+              "nl": "Resultaat is actueel",
+              "de": "Ergebnis ist aktuell",
+              "fr": "Le résultat est à jour",
+              "it": "Il risultato è aggiornato",
+              "sv": "Resultatet är aktuellt",
+              "no": "Resultatet er oppdatert",
+              "es": "El resultado está actualizado",
+              "da": "Resultatet er aktuelt",
+              "ru": "Результат актуален",
+              "pl": "Wynik jest aktualny",
+              "ko": "최신 결과",
+              "ar": "النتيجة حديثة",
+              "cs": "Výsledek je aktuální"
+            }
+          },
+          {
+            "name": "automatic_error",
+            "type": "string",
+            "title": {
+              "en": "Charger search error",
+              "cs": "Chyba vyhledání nabíjení",
+              "nl": "Fout bij zoeken naar laadstops",
+              "de": "Fehler bei der Ladesuche",
+              "fr": "Erreur de recherche de bornes",
+              "it": "Errore nella ricerca di ricarica",
+              "sv": "Fel vid sökning efter laddare",
+              "no": "Feil ved søk etter ladere",
+              "es": "Error al buscar cargadores",
+              "da": "Fejl ved søgning efter ladere",
+              "ru": "Ошибка поиска зарядных станций",
+              "pl": "Błąd wyszukiwania ładowarek",
+              "ko": "충전소 검색 오류",
+              "ar": "خطأ في البحث عن الشواحن"
+            }
+          },
+          {
+            "name": "departure_estimate_error",
+            "type": "string",
+            "title": {
+              "en": "Departure estimate limitation",
+              "cs": "Omezení odhadu nabití při odjezdu",
+              "nl": "Beperking van de vertrekschatting",
+              "de": "Einschränkung der Abfahrtsschätzung",
+              "fr": "Limite de l’estimation au départ",
+              "it": "Limite della stima alla partenza",
+              "sv": "Begränsning i avreseprognosen",
+              "no": "Begrensning i avreiseestimatet",
+              "es": "Limitación de la estimación de salida",
+              "da": "Begrænsning i afgangsestimatet",
+              "ru": "Ограничение оценки заряда при выезде",
+              "pl": "Ograniczenie oszacowania przy wyjeździe",
+              "ko": "출발 잔량 추정의 한계",
+              "ar": "حدود تقدير شحن الانطلاق"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_last_result"
+      },
+      {
+        "title": {
+          "en": "Refresh EV journey",
+          "nl": "Vernieuw de EV-reis",
+          "de": "E-Auto-Fahrt aktualisieren",
+          "fr": "Actualiser le trajet électrique",
+          "it": "Aggiorna il viaggio in auto elettrica",
+          "sv": "Uppdatera elbilsresan",
+          "no": "Oppdater elbilreisen",
+          "es": "Actualizar el viaje en vehículo eléctrico",
+          "da": "Opdater elbilturen",
+          "ru": "Обновить поездку на электромобиле",
+          "pl": "Odśwież podróż samochodem elektrycznym",
+          "ko": "전기차 여정 새로 고침",
+          "ar": "حدّث رحلة السيارة الكهربائية",
+          "cs": "Přepočítej cestu elektromobilem"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          }
+        ],
+        "id": "ev_refresh"
+      },
+      {
+        "title": {
+          "en": "Set EV journey departure time",
+          "nl": "Stel de vertrektijd van de EV-reis in",
+          "de": "Abfahrtszeit für die E-Auto-Fahrt setzen",
+          "fr": "Définir l’heure de départ du trajet électrique",
+          "it": "Imposta l’orario di partenza del viaggio",
+          "sv": "Ställ in avgångstid för elbilsresan",
+          "no": "Angi avreisetid for elbilreisen",
+          "es": "Establecer la hora de salida del viaje eléctrico",
+          "da": "Angiv afgangstid for elbilturen",
+          "ru": "Задать время выезда электромобиля",
+          "pl": "Ustaw czas wyjazdu samochodem elektrycznym",
+          "ko": "전기차 여정 출발 시간 설정",
+          "ar": "حدّد وقت انطلاق الرحلة الكهربائية",
+          "cs": "Nastav čas odjezdu elektromobilem"
+        },
+        "titleFormatted": {
+          "en": "Set EV journey departure to [[departure]]",
+          "nl": "Stel het vertrek van de EV-reis in op [[departure]]",
+          "de": "Abfahrt für die E-Auto-Fahrt auf [[departure]] setzen",
+          "fr": "Fixer le départ du trajet électrique à [[departure]]",
+          "it": "Imposta la partenza del viaggio a [[departure]]",
+          "sv": "Ställ in elbilsresans avfärd på [[departure]]",
+          "no": "Sett avreise for elbilreisen til [[departure]]",
+          "es": "Fijar la salida del viaje eléctrico en [[departure]]",
+          "da": "Angiv elbilturens afgang til [[departure]]",
+          "ru": "Задать время выезда [[departure]]",
+          "pl": "Ustaw wyjazd samochodem elektrycznym na [[departure]]",
+          "ko": "전기차 여정 출발 시간을 [[departure]]로 설정",
+          "ar": "حدّد انطلاق الرحلة الكهربائية في [[departure]]",
+          "cs": "Nastav odjezd elektromobilem na [[departure]]"
+        },
+        "hint": {
+          "en": "Enter now or an ISO date and time with a time zone, such as 2027-05-20T09:00:00+02:00.",
+          "nl": "Voer now of een ISO-datum en -tijd met tijdzone in, bijvoorbeeld 2027-05-20T09:00:00+02:00.",
+          "de": "Gib now oder ein ISO-Datum mit Uhrzeit und Zeitzone ein, etwa 2027-05-20T09:00:00+02:00.",
+          "fr": "Saisissez now ou une date et une heure ISO avec fuseau horaire, par exemple 2027-05-20T09:00:00+02:00.",
+          "it": "Inserisci now o una data e un’ora ISO con fuso orario, per esempio 2027-05-20T09:00:00+02:00.",
+          "sv": "Ange now eller ett ISO-datum med tid och tidszon, till exempel 2027-05-20T09:00:00+02:00.",
+          "no": "Skriv inn now eller ISO-dato og klokkeslett med tidssone, for eksempel 2027-05-20T09:00:00+02:00.",
+          "es": "Introduce now o una fecha y hora ISO con zona horaria, como 2027-05-20T09:00:00+02:00.",
+          "da": "Angiv now eller en ISO-dato med klokkeslæt og tidszone, f.eks. 2027-05-20T09:00:00+02:00.",
+          "ru": "Введите now или дату и время ISO с часовым поясом, например 2027-05-20T09:00:00+02:00.",
+          "pl": "Wpisz now lub datę i godzinę ISO ze strefą czasową, np. 2027-05-20T09:00:00+02:00.",
+          "ko": "now 또는 시간대를 포함한 ISO 날짜와 시간을 입력하세요. 예 2027-05-20T09:00:00+02:00.",
+          "ar": "أدخل now أو تاريخًا ووقتًا بتنسيق ISO مع المنطقة الزمنية مثل 2027-05-20T09:00:00+02:00.",
+          "cs": "Zadejte now nebo datum a čas ISO s časovým pásmem, například 2027-05-20T09:00:00+02:00."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          },
+          {
+            "name": "departure",
+            "type": "text",
+            "title": {
+              "en": "Departure time",
+              "nl": "Vertrektijd",
+              "de": "Abfahrtszeit",
+              "fr": "Heure de départ",
+              "it": "Orario di partenza",
+              "sv": "Avgångstid",
+              "no": "Avreisetid",
+              "es": "Hora de salida",
+              "da": "Afgangstid",
+              "ru": "Время выезда",
+              "pl": "Czas wyjazdu",
+              "ko": "출발 시간",
+              "ar": "وقت الانطلاق",
+              "cs": "Čas odjezdu"
+            },
+            "placeholder": {
+              "en": "2027-05-20T09:00:00+02:00",
+              "nl": "2027-05-20T09:00:00+02:00",
+              "de": "2027-05-20T09:00:00+02:00",
+              "fr": "2027-05-20T09:00:00+02:00",
+              "it": "2027-05-20T09:00:00+02:00",
+              "sv": "2027-05-20T09:00:00+02:00",
+              "no": "2027-05-20T09:00:00+02:00",
+              "es": "2027-05-20T09:00:00+02:00",
+              "da": "2027-05-20T09:00:00+02:00",
+              "ru": "2027-05-20T09:00:00+02:00",
+              "pl": "2027-05-20T09:00:00+02:00",
+              "ko": "2027-05-20T09:00:00+02:00",
+              "ar": "2027-05-20T09:00:00+02:00",
+              "cs": "2027-05-20T09:00:00+02:00"
+            }
+          }
+        ],
+        "id": "ev_set_departure"
+      },
+      {
+        "title": {
+          "en": "Set current EV battery charge",
+          "nl": "Stel de actuele acculading in",
+          "de": "Aktuellen Akkustand setzen",
+          "fr": "Définir la charge actuelle de la batterie",
+          "it": "Imposta la carica attuale della batteria",
+          "sv": "Ställ in aktuell batterinivå",
+          "no": "Angi nåværende batterinivå",
+          "es": "Establecer la carga actual de la batería",
+          "da": "Angiv aktuel batteriladning",
+          "ru": "Задать текущий заряд батареи",
+          "pl": "Ustaw aktualny poziom naładowania",
+          "ko": "현재 배터리 잔량 설정",
+          "ar": "حدّد شحن البطارية الحالي",
+          "cs": "Nastav aktuální nabití baterie"
+        },
+        "titleFormatted": {
+          "en": "Set current battery charge to [[soc]]%",
+          "nl": "Stel de actuele acculading in op [[soc]]%",
+          "de": "Aktuellen Akkustand auf [[soc]] % setzen",
+          "fr": "Définir la charge actuelle de la batterie à [[soc]] %",
+          "it": "Imposta la carica attuale della batteria al [[soc]]%",
+          "sv": "Ställ in aktuell batterinivå på [[soc]] %",
+          "no": "Sett nåværende batterinivå til [[soc]] %",
+          "es": "Establecer la carga actual de la batería en [[soc]] %",
+          "da": "Angiv den aktuelle batteriladning til [[soc]] %",
+          "ru": "Задать текущий заряд батареи [[soc]] %",
+          "pl": "Ustaw aktualny poziom naładowania na [[soc]]%",
+          "ko": "현재 배터리 잔량을 [[soc]]%로 설정",
+          "ar": "اضبط شحن البطارية الحالي على [[soc]]٪",
+          "cs": "Nastav aktuální nabití baterie na [[soc]] %"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          },
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Battery charge (%)",
+              "nl": "Acculading (%)",
+              "de": "Akkustand (%)",
+              "fr": "Charge (%)",
+              "it": "Carica (%)",
+              "sv": "Laddnivå (%)",
+              "no": "Ladenivå (%)",
+              "es": "Carga (%)",
+              "da": "Ladeniveau (%)",
+              "ru": "Заряд (%)",
+              "pl": "Naładowanie (%)",
+              "ko": "배터리 잔량 (%)",
+              "ar": "شحن البطارية (%)",
+              "cs": "Nabití baterie (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 0.1
+          }
+        ],
+        "id": "ev_set_soc"
+      },
+      {
+        "title": {
+          "en": "Set target arrival charge",
+          "nl": "Stel de gewenste aankomstlading in",
+          "de": "Ziel-Akkustand bei Ankunft setzen",
+          "fr": "Définir la charge cible à l’arrivée",
+          "it": "Imposta la carica obiettivo all’arrivo",
+          "sv": "Ställ in önskad laddnivå vid ankomst",
+          "no": "Angi ønsket ladenivå ved ankomst",
+          "es": "Establecer la carga objetivo al llegar",
+          "da": "Angiv ønsket ladeniveau ved ankomst",
+          "ru": "Задать целевой заряд по прибытии",
+          "pl": "Ustaw docelowe naładowanie na miejscu",
+          "ko": "목표 도착 시 배터리 잔량 설정",
+          "ar": "حدّد الشحن المستهدف عند الوصول",
+          "cs": "Nastav cílové nabití při příjezdu"
+        },
+        "titleFormatted": {
+          "en": "Set target arrival charge to [[soc]]%",
+          "nl": "Stel de gewenste aankomstlading in op [[soc]]%",
+          "de": "Ziel-Akkustand bei Ankunft auf [[soc]] % setzen",
+          "fr": "Définir la charge cible à l’arrivée à [[soc]] %",
+          "it": "Imposta la carica obiettivo all’arrivo al [[soc]]%",
+          "sv": "Ställ in önskad laddnivå vid ankomst på [[soc]] %",
+          "no": "Sett ønsket ladenivå ved ankomst til [[soc]] %",
+          "es": "Establecer la carga objetivo al llegar en [[soc]] %",
+          "da": "Angiv det ønskede ladeniveau ved ankomst til [[soc]] %",
+          "ru": "Задать целевой заряд по прибытии [[soc]] %",
+          "pl": "Ustaw docelowe naładowanie na miejscu na [[soc]]%",
+          "ko": "목표 도착 시 배터리 잔량을 [[soc]]%로 설정",
+          "ar": "اضبط الشحن المستهدف عند الوصول على [[soc]]٪",
+          "cs": "Nastav cílové nabití při příjezdu na [[soc]] %"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          },
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Battery charge (%)",
+              "nl": "Acculading (%)",
+              "de": "Akkustand (%)",
+              "fr": "Charge (%)",
+              "it": "Carica (%)",
+              "sv": "Laddnivå (%)",
+              "no": "Ladenivå (%)",
+              "es": "Carga (%)",
+              "da": "Ladeniveau (%)",
+              "ru": "Заряд (%)",
+              "pl": "Naładowanie (%)",
+              "ko": "배터리 잔량 (%)",
+              "ar": "شحن البطارية (%)",
+              "cs": "Nabití baterie (%)"
+            },
+            "min": 0,
+            "max": 99.9,
+            "step": 0.1
+          }
+        ],
+        "id": "ev_set_target_soc"
+      },
+      {
+        "title": {
+          "en": "Update EV journey weather",
+          "nl": "Werk de weergegevens van de EV-reis bij",
+          "de": "Wetterdaten der E-Auto-Fahrt aktualisieren",
+          "fr": "Actualiser la météo du trajet électrique",
+          "it": "Aggiorna i dati meteo per il viaggio",
+          "sv": "Uppdatera väderdata för elbilsresan",
+          "no": "Oppdater værdata for elbilreisen",
+          "es": "Actualizar el tiempo para el viaje eléctrico",
+          "da": "Opdater vejrdata for elbilturen",
+          "ru": "Обновить погоду для поездки",
+          "pl": "Zaktualizuj pogodę dla podróży",
+          "ko": "전기차 여정 날씨 업데이트",
+          "ar": "حدّث بيانات الطقس للرحلة الكهربائية",
+          "cs": "Aktualizuj počasí pro cestu elektromobilem"
+        },
+        "titleFormatted": {
+          "en": "Set weather from [[valid_from]] to [[valid_until]] · [[temperature]] °C · wind [[wind_speed]] km/h from [[wind_direction]]° · rain [[rain]] mm/h · climate [[hvac]] kW · correction [[correction]]%",
+          "nl": "Stel weer in van [[valid_from]] tot [[valid_until]] · [[temperature]] °C · wind [[wind_speed]] km/u uit [[wind_direction]]° · regen [[rain]] mm/u · klimaat [[hvac]] kW · correctie [[correction]]%",
+          "de": "Wetter von [[valid_from]] bis [[valid_until]] festlegen · [[temperature]] °C · Wind [[wind_speed]] km/h aus [[wind_direction]]° · Regen [[rain]] mm/h · Klimatisierung [[hvac]] kW · Korrektur [[correction]] %",
+          "fr": "Définir la météo de [[valid_from]] à [[valid_until]] · [[temperature]] °C · vent [[wind_speed]] km/h de secteur [[wind_direction]]° · pluie [[rain]] mm/h · climatisation [[hvac]] kW · correction [[correction]] %",
+          "it": "Imposta il meteo da [[valid_from]] a [[valid_until]] · [[temperature]] °C · vento [[wind_speed]] km/h da [[wind_direction]]° · pioggia [[rain]] mm/h · climatizzazione [[hvac]] kW · correzione [[correction]]%",
+          "sv": "Ange väder från [[valid_from]] till [[valid_until]] · [[temperature]] °C · vind [[wind_speed]] km/h från [[wind_direction]]° · regn [[rain]] mm/h · klimat [[hvac]] kW · korrigering [[correction]] %",
+          "no": "Angi vær fra [[valid_from]] til [[valid_until]] · [[temperature]] °C · vind [[wind_speed]] km/t fra [[wind_direction]]° · regn [[rain]] mm/t · klima [[hvac]] kW · korreksjon [[correction]] %",
+          "es": "Establecer el tiempo de [[valid_from]] a [[valid_until]] · [[temperature]] °C · viento de [[wind_direction]]° a [[wind_speed]] km/h · lluvia [[rain]] mm/h · climatización [[hvac]] kW · corrección [[correction]] %",
+          "da": "Angiv vejr fra [[valid_from]] til [[valid_until]] · [[temperature]] °C · vind [[wind_speed]] km/t fra [[wind_direction]]° · regn [[rain]] mm/t · klima [[hvac]] kW · korrektion [[correction]] %",
+          "ru": "Задать погоду с [[valid_from]] по [[valid_until]] · [[temperature]] °C · ветер [[wind_speed]] км/ч с направления [[wind_direction]]° · дождь [[rain]] мм/ч · климат [[hvac]] кВт · поправка [[correction]] %",
+          "pl": "Ustaw pogodę od [[valid_from]] do [[valid_until]] · [[temperature]] °C · wiatr [[wind_speed]] km/h z kierunku [[wind_direction]]° · deszcz [[rain]] mm/h · klimatyzacja [[hvac]] kW · korekta [[correction]]%",
+          "ko": "[[valid_from]]부터 [[valid_until]]까지 날씨 설정 · [[temperature]] °C · [[wind_direction]]° 방향에서 풍속 [[wind_speed]] km/h · 강우 [[rain]] mm/h · 냉난방 [[hvac]] kW · 보정 [[correction]]%",
+          "ar": "اضبط الطقس من [[valid_from]] إلى [[valid_until]] · الحرارة [[temperature]] °م · الرياح [[wind_speed]] كم/س من [[wind_direction]]° · المطر [[rain]] مم/س · التكييف [[hvac]] كيلوواط · التصحيح [[correction]]٪",
+          "cs": "Nastav počasí od [[valid_from]] do [[valid_until]] · [[temperature]] °C · vítr [[wind_speed]] km/h ze směru [[wind_direction]]° · déšť [[rain]] mm/h · klimatizace [[hvac]] kW · korekce [[correction]] %"
+        },
+        "hint": {
+          "en": "Use ISO dates with a time zone for the validity period. Enter only the weather measurements and corrections you have.",
+          "nl": "Gebruik ISO-datums met tijdzone voor de geldigheidsperiode. Vul alleen beschikbare weermetingen en correcties in.",
+          "de": "Verwende ISO-Daten mit Zeitzone für die Gültigkeit. Gib nur verfügbare Wettermessungen und Korrekturen ein.",
+          "fr": "Utilisez des dates ISO avec fuseau horaire pour la période de validité. Indiquez uniquement les mesures et corrections dont vous disposez.",
+          "it": "Usa date ISO con fuso orario per il periodo di validità. Inserisci solo le misure meteo e le correzioni disponibili.",
+          "sv": "Använd ISO-datum med tidszon för giltighetstiden. Ange endast tillgängliga vädervärden och korrigeringar.",
+          "no": "Bruk ISO-datoer med tidssone for gyldighetsperioden. Oppgi bare tilgjengelige værmålinger og korreksjoner.",
+          "es": "Usa fechas ISO con zona horaria para el período de validez. Introduce solo las mediciones y correcciones disponibles.",
+          "da": "Brug ISO-datoer med tidszone for gyldighedsperioden. Angiv kun tilgængelige vejrmålinger og korrektioner.",
+          "ru": "Укажите период действия датами ISO с часовым поясом. Введите только доступные измерения и поправки.",
+          "pl": "Podaj okres ważności za pomocą dat ISO ze strefą czasową. Wprowadź tylko dostępne pomiary pogody i korekty.",
+          "ko": "유효 기간에는 시간대가 포함된 ISO 날짜를 사용하세요. 확보한 날씨 측정값과 보정값만 입력하세요.",
+          "ar": "استخدم تواريخ ISO مع المنطقة الزمنية لتحديد مدة الصلاحية. أدخل فقط قياسات الطقس والتصحيحات المتوفرة لديك.",
+          "cs": "Pro dobu platnosti použijte data ISO s časovým pásmem. Vyplňte jen dostupné údaje o počasí a korekce."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ev_journey"
+          },
+          {
+            "name": "valid_from",
+            "type": "text",
+            "title": {
+              "en": "Valid from (ISO date and time)",
+              "nl": "Geldig vanaf (ISO-datum en -tijd)",
+              "de": "Gültig ab (ISO-Datum und -Uhrzeit)",
+              "fr": "Valide à partir de (date et heure ISO)",
+              "it": "Valido da (data e ora ISO)",
+              "sv": "Giltigt från (ISO-datum och tid)",
+              "no": "Gyldig fra (ISO-dato og klokkeslett)",
+              "es": "Válido desde (fecha y hora ISO)",
+              "da": "Gyldig fra (ISO-dato og klokkeslæt)",
+              "ru": "Начало действия (дата и время ISO)",
+              "pl": "Ważne od (data i godzina ISO)",
+              "ko": "유효 시작 (ISO 날짜 및 시간)",
+              "ar": "صالح من (تاريخ ووقت ISO)",
+              "cs": "Platí od (datum a čas ISO)"
+            },
+            "placeholder": {
+              "en": "2027-05-20T09:00:00+02:00",
+              "nl": "2027-05-20T09:00:00+02:00",
+              "de": "2027-05-20T09:00:00+02:00",
+              "fr": "2027-05-20T09:00:00+02:00",
+              "it": "2027-05-20T09:00:00+02:00",
+              "sv": "2027-05-20T09:00:00+02:00",
+              "no": "2027-05-20T09:00:00+02:00",
+              "es": "2027-05-20T09:00:00+02:00",
+              "da": "2027-05-20T09:00:00+02:00",
+              "ru": "2027-05-20T09:00:00+02:00",
+              "pl": "2027-05-20T09:00:00+02:00",
+              "ko": "2027-05-20T09:00:00+02:00",
+              "ar": "2027-05-20T09:00:00+02:00",
+              "cs": "2027-05-20T09:00:00+02:00"
+            }
+          },
+          {
+            "name": "valid_until",
+            "type": "text",
+            "title": {
+              "en": "Valid until (ISO date and time)",
+              "nl": "Geldig tot (ISO-datum en -tijd)",
+              "de": "Gültig bis (ISO-Datum und -Uhrzeit)",
+              "fr": "Valide jusqu’à (date et heure ISO)",
+              "it": "Valido fino a (data e ora ISO)",
+              "sv": "Giltigt till (ISO-datum och tid)",
+              "no": "Gyldig til (ISO-dato og klokkeslett)",
+              "es": "Válido hasta (fecha y hora ISO)",
+              "da": "Gyldig til (ISO-dato og klokkeslæt)",
+              "ru": "Конец действия (дата и время ISO)",
+              "pl": "Ważne do (data i godzina ISO)",
+              "ko": "유효 종료 (ISO 날짜 및 시간)",
+              "ar": "صالح حتى (تاريخ ووقت ISO)",
+              "cs": "Platí do (datum a čas ISO)"
+            },
+            "placeholder": {
+              "en": "2027-05-20T10:00:00+02:00",
+              "nl": "2027-05-20T10:00:00+02:00",
+              "de": "2027-05-20T10:00:00+02:00",
+              "fr": "2027-05-20T10:00:00+02:00",
+              "it": "2027-05-20T10:00:00+02:00",
+              "sv": "2027-05-20T10:00:00+02:00",
+              "no": "2027-05-20T10:00:00+02:00",
+              "es": "2027-05-20T10:00:00+02:00",
+              "da": "2027-05-20T10:00:00+02:00",
+              "ru": "2027-05-20T10:00:00+02:00",
+              "pl": "2027-05-20T10:00:00+02:00",
+              "ko": "2027-05-20T10:00:00+02:00",
+              "ar": "2027-05-20T10:00:00+02:00",
+              "cs": "2027-05-20T10:00:00+02:00"
+            }
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)",
+              "nl": "Temperatuur (°C)",
+              "de": "Temperatur (°C)",
+              "fr": "Température (°C)",
+              "it": "Temperatura (°C)",
+              "sv": "Temperatur (°C)",
+              "no": "Temperatur (°C)",
+              "es": "Temperatura (°C)",
+              "da": "Temperatur (°C)",
+              "ru": "Температура (°C)",
+              "pl": "Temperatura (°C)",
+              "ko": "기온 (°C)",
+              "ar": "درجة الحرارة (°C)",
+              "cs": "Teplota (°C)"
+            },
+            "min": -80,
+            "max": 65,
+            "step": 0.1,
+            "required": false
+          },
+          {
+            "name": "wind_speed",
+            "type": "number",
+            "title": {
+              "en": "Wind speed (km/h)",
+              "nl": "Windsnelheid (km/h)",
+              "de": "Windgeschwindigkeit (km/h)",
+              "fr": "Vitesse du vent (km/h)",
+              "it": "Velocità del vento (km/h)",
+              "sv": "Vindhastighet (km/h)",
+              "no": "Vindhastighet (km/t)",
+              "es": "Velocidad del viento (km/h)",
+              "da": "Vindhastighed (km/t)",
+              "ru": "Скорость ветра (км/ч)",
+              "pl": "Prędkość wiatru (km/h)",
+              "ko": "풍속 (km/h)",
+              "ar": "سرعة الرياح (كم/س)",
+              "cs": "Rychlost větru (km/h)"
+            },
+            "min": 0,
+            "max": 250,
+            "step": 0.1,
+            "required": false
+          },
+          {
+            "name": "wind_direction",
+            "type": "number",
+            "title": {
+              "en": "Wind from (°)",
+              "nl": "Wind uit (°)",
+              "de": "Wind aus (°)",
+              "fr": "Provenance du vent (°)",
+              "it": "Provenienza del vento (°)",
+              "sv": "Vind från (°)",
+              "no": "Vind fra (°)",
+              "es": "Viento desde (°)",
+              "da": "Vind fra (°)",
+              "ru": "Ветер со стороны (°)",
+              "pl": "Kierunek, z którego wieje wiatr (°)",
+              "ko": "바람이 불어오는 방향 (°)",
+              "ar": "جهة هبوب الرياح (°)",
+              "cs": "Směr, odkud vítr vane (°)"
+            },
+            "min": 0,
+            "max": 360,
+            "step": 1,
+            "required": false
+          },
+          {
+            "name": "rain",
+            "type": "number",
+            "title": {
+              "en": "Rainfall (mm/h)",
+              "nl": "Neerslag (mm/u)",
+              "de": "Regenmenge (mm/h)",
+              "fr": "Pluie (mm/h)",
+              "it": "Pioggia (mm/h)",
+              "sv": "Regn (mm/h)",
+              "no": "Regn (mm/t)",
+              "es": "Lluvia (mm/h)",
+              "da": "Regn (mm/t)",
+              "ru": "Осадки (мм/ч)",
+              "pl": "Opady deszczu (mm/h)",
+              "ko": "강우량 (mm/h)",
+              "ar": "هطول الأمطار (مم/س)",
+              "cs": "Intenzita deště (mm/h)"
+            },
+            "min": 0,
+            "max": 300,
+            "step": 0.1,
+            "required": false
+          },
+          {
+            "name": "hvac",
+            "type": "number",
+            "title": {
+              "en": "Extra climate power (kW)",
+              "nl": "Extra klimaatvermogen (kW)",
+              "de": "Zusätzliche Klimaleistung (kW)",
+              "fr": "Puissance supplémentaire de climatisation (kW)",
+              "it": "Potenza extra di climatizzazione (kW)",
+              "sv": "Extra effekt för klimat (kW)",
+              "no": "Ekstra klimaeffekt (kW)",
+              "es": "Potencia adicional de climatización (kW)",
+              "da": "Ekstra klimaeffekt (kW)",
+              "ru": "Дополнительная мощность климатической системы (кВт)",
+              "pl": "Dodatkowa moc klimatyzacji (kW)",
+              "ko": "추가 냉난방 전력 (kW)",
+              "ar": "طاقة التكييف الإضافية (كيلوواط)",
+              "cs": "Dodatečný příkon vytápění či klimatizace (kW)"
+            },
+            "min": 0,
+            "max": 15,
+            "step": 0.1,
+            "required": false
+          },
+          {
+            "name": "correction",
+            "type": "number",
+            "title": {
+              "en": "Consumption correction (%)",
+              "nl": "Verbruikscorrectie (%)",
+              "de": "Verbrauchskorrektur (%)",
+              "fr": "Correction de la consommation (%)",
+              "it": "Correzione del consumo (%)",
+              "sv": "Förbrukningskorrigering (%)",
+              "no": "Forbrukskorreksjon (%)",
+              "es": "Corrección del consumo (%)",
+              "da": "Forbrugskorrektion (%)",
+              "ru": "Поправка расхода (%)",
+              "pl": "Korekta zużycia (%)",
+              "ko": "소비량 보정 (%)",
+              "ar": "تصحيح الاستهلاك (%)",
+              "cs": "Korekce spotřeby (%)"
+            },
+            "min": -30,
+            "max": 75,
+            "step": 0.1,
+            "required": false
+          }
+        ],
+        "id": "ev_set_weather"
+      },
+      {
+        "title": {
           "en": "Get current route incidents",
           "nl": "Haal actuele route-incidenten op",
           "de": "Aktuelle Störungen auf der Route abrufen",
@@ -4858,6 +7593,125 @@
   "drivers": [
     {
       "name": {
+        "en": "EV Journey",
+        "nl": "EV-reis",
+        "de": "E-Auto-Fahrt",
+        "fr": "Trajet électrique",
+        "it": "Viaggio elettrico",
+        "sv": "Elbilsresa",
+        "no": "Elbilreise",
+        "es": "Viaje eléctrico",
+        "da": "Elbilrejse",
+        "ru": "Поездка на электромобиле",
+        "pl": "Podróż elektryczna",
+        "ko": "전기차 여정",
+        "ar": "رحلة السيارة الكهربائية",
+        "cs": "Cesta elektromobilem"
+      },
+      "class": "sensor",
+      "connectivity": [
+        "cloud"
+      ],
+      "capabilities": [
+        "ev_current_soc",
+        "ev_required_departure_soc",
+        "ev_arrival_soc",
+        "ev_target_arrival_soc",
+        "ev_consumption_kwh",
+        "ev_consumption_kwh_100km",
+        "ev_distance_km",
+        "ev_driving_time",
+        "ev_charging_time",
+        "ev_total_journey_time",
+        "ev_charging_stops",
+        "ev_additional_charge_kwh",
+        "ev_planning_status",
+        "ev_last_calculation",
+        "ev_weather_status",
+        "ev_soc_updated",
+        "ev_soc_status",
+        "ev_stops_summary",
+        "button.refresh"
+      ],
+      "capabilitiesOptions": {
+        "button.refresh": {
+          "title": {
+            "en": "Calculate EV journey",
+            "nl": "EV-reis berekenen",
+            "de": "E-Auto-Fahrt berechnen",
+            "fr": "Calculer le trajet électrique",
+            "it": "Calcola viaggio elettrico",
+            "sv": "Beräkna elbilsresa",
+            "no": "Beregn elbilreise",
+            "es": "Calcular viaje eléctrico",
+            "da": "Beregn elbilrejse",
+            "ru": "Рассчитать поездку на электромобиле",
+            "pl": "Oblicz podróż elektryczną",
+            "ko": "전기차 여정 계산",
+            "ar": "حساب رحلة السيارة الكهربائية",
+            "cs": "Vypočítat cestu elektromobilem"
+          },
+          "preventInsights": true,
+          "preventTag": true
+        }
+      },
+      "pair": [
+        {
+          "id": "configure"
+        }
+      ],
+      "repair": [
+        {
+          "id": "configure"
+        }
+      ],
+      "images": {
+        "small": "/drivers/ev_journey/assets/small.png",
+        "large": "/drivers/ev_journey/assets/large.png"
+      },
+      "id": "ev_journey",
+      "settings": [
+        {
+          "id": "route_map_enabled",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Show route map",
+            "nl": "Routekaart tonen",
+            "de": "Routenkarte anzeigen",
+            "fr": "Afficher la carte de l’itinéraire",
+            "it": "Mostra la mappa del percorso",
+            "sv": "Visa ruttkarta",
+            "no": "Vis rutekart",
+            "es": "Mostrar mapa de la ruta",
+            "da": "Vis rutekort",
+            "ru": "Показывать карту маршрута",
+            "pl": "Pokaż mapę trasy",
+            "ko": "경로 지도 표시",
+            "ar": "إظهار خريطة المسار",
+            "cs": "Zobrazit mapu trasy"
+          },
+          "hint": {
+            "en": "Show the EV itinerary and charging stops. Loading the background uses the Map Display API.",
+            "cs": "Zobrazí trasu elektromobilu a zastávky pro nabíjení. Načtení mapového podkladu využívá Map Display API.",
+            "nl": "Toon de EV-route en laadstops. De achtergrondkaart wordt via de Map Display API geladen.",
+            "de": "Zeigt die Fahrtroute und Ladestopps des Elektroautos. Die Hintergrundkarte wird über die Map Display API geladen.",
+            "fr": "Affiche le trajet du véhicule électrique et ses arrêts de recharge. Le fond de carte utilise la Map Display API.",
+            "it": "Mostra il percorso del veicolo elettrico e le soste di ricarica. La mappa di base usa la Map Display API.",
+            "sv": "Visar elbilens rutt och laddstopp. Bakgrundskartan hämtas via Map Display API.",
+            "no": "Viser elbilens rute og ladestopp. Bakgrunnskartet hentes via Map Display API.",
+            "es": "Muestra la ruta del vehículo eléctrico y las paradas de carga. El mapa base se obtiene mediante la Map Display API.",
+            "da": "Viser elbilens rute og ladestop. Baggrundskortet hentes via Map Display API.",
+            "ru": "Показывает маршрут электромобиля и остановки для зарядки. Для загрузки карты используется Map Display API.",
+            "pl": "Pokazuje trasę samochodu elektrycznego i postoje na ładowanie. Mapa bazowa jest pobierana przez Map Display API.",
+            "ko": "전기차 경로와 충전 정차 지점을 표시합니다. 배경 지도는 Map Display API로 불러옵니다.",
+            "ar": "يعرض مسار السيارة الكهربائية ومحطات الشحن. تُحمَّل خريطة الخلفية عبر Map Display API."
+          }
+        }
+      ]
+    },
+    {
+      "name": {
         "en": "Route",
         "nl": "Route",
         "de": "Route",
@@ -5605,6 +8459,8 @@
         "measure_api_remaining.discover",
         "measure_api_calls.maps",
         "measure_api_remaining.maps",
+        "measure_api_calls.evrouting",
+        "measure_api_remaining.evrouting",
         "api_usage_scope",
         "button.refresh"
       ],
@@ -5831,6 +8687,42 @@
           },
           "preventInsights": true,
           "preventTag": true
+        },
+        "measure_api_calls.evrouting": {
+          "title": {
+            "en": "EV routing calls",
+            "cs": "Požadavky na trasy elektromobilů",
+            "nl": "Aanroepen voor EV-routes",
+            "de": "Anfragen für E-Auto-Routen",
+            "fr": "Requêtes d’itinéraire électrique",
+            "it": "Richieste di percorsi per auto elettriche",
+            "sv": "Anrop för elbilsrutter",
+            "no": "Kall for elbilruter",
+            "es": "Solicitudes de rutas eléctricas",
+            "da": "Kald til elbilruter",
+            "ru": "Запросы маршрутов для электромобилей",
+            "pl": "Zapytania o trasy dla aut elektrycznych",
+            "ko": "전기차 경로 요청 수",
+            "ar": "طلبات مسارات السيارات الكهربائية"
+          }
+        },
+        "measure_api_remaining.evrouting": {
+          "title": {
+            "en": "EV routing calls remaining",
+            "cs": "Zbývající požadavky na trasy elektromobilů",
+            "nl": "Resterende aanroepen voor EV-routes",
+            "de": "Verbleibende Anfragen für E-Auto-Routen",
+            "fr": "Requêtes d’itinéraire électrique restantes",
+            "it": "Richieste di percorsi per auto elettriche rimaste",
+            "sv": "Återstående anrop för elbilsrutter",
+            "no": "Gjenværende kall for elbilruter",
+            "es": "Solicitudes de rutas eléctricas restantes",
+            "da": "Resterende kald til elbilruter",
+            "ru": "Осталось запросов маршрутов для электромобилей",
+            "pl": "Pozostałe zapytania o trasy dla aut elektrycznych",
+            "ko": "남은 전기차 경로 요청 수",
+            "ar": "طلبات مسارات السيارات الكهربائية المتبقية"
+          }
         }
       },
       "pair": [
@@ -5857,6 +8749,47 @@
     }
   ],
   "widgets": {
+    "ev-journey": {
+      "name": {
+        "en": "EV Journey",
+        "cs": "Cesta elektromobilem",
+        "nl": "EV-reis",
+        "de": "E-Auto-Fahrt",
+        "fr": "Trajet électrique",
+        "it": "Viaggio elettrico",
+        "sv": "Elbilsresa",
+        "no": "Elbilreise",
+        "es": "Viaje eléctrico",
+        "da": "Elbiltur",
+        "ru": "Поездка на электромобиле",
+        "pl": "Podróż elektrykiem",
+        "ko": "전기차 여정",
+        "ar": "رحلة بالسيارة الكهربائية"
+      },
+      "devices": {
+        "type": "app",
+        "singular": true,
+        "filter": {
+          "capabilities": "ev_planning_status"
+        }
+      },
+      "api": {
+        "getJourney": {
+          "method": "GET",
+          "path": "/journey/:id"
+        },
+        "getMap": {
+          "method": "GET",
+          "path": "/journey/:id/map"
+        },
+        "refreshJourney": {
+          "method": "POST",
+          "path": "/journey/:id/refresh"
+        }
+      },
+      "id": "ev-journey",
+      "settings": []
+    },
     "route-overview": {
       "name": {
         "en": "Route overview",
@@ -5958,6 +8891,984 @@
       "setable": false,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/api_usage_scope.svg"
+    },
+    "ev_additional_charge_kwh": {
+      "type": "number",
+      "title": {
+        "en": "Extra charge before departure",
+        "nl": "Extra lading vóór vertrek",
+        "de": "Zusätzliche Ladung vor Abfahrt",
+        "fr": "Recharge supplémentaire avant le départ",
+        "it": "Ricarica aggiuntiva prima della partenza",
+        "sv": "Extra laddning före avfärd",
+        "no": "Ekstra lading før avreise",
+        "es": "Recarga adicional antes de salir",
+        "da": "Ekstra opladning før afgang",
+        "ru": "Дополнительная зарядка перед выездом",
+        "pl": "Dodatkowe ładowanie przed wyjazdem",
+        "ko": "출발 전 추가 충전량",
+        "ar": "الشحن الإضافي قبل الانطلاق",
+        "cs": "Energie k dobití před odjezdem"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "kWh",
+        "nl": "kWh",
+        "de": "kWh",
+        "fr": "kWh",
+        "it": "kWh",
+        "sv": "kWh",
+        "no": "kWh",
+        "es": "kWh",
+        "da": "kWh",
+        "ru": "kWh",
+        "pl": "kWh",
+        "ko": "kWh",
+        "ar": "kWh",
+        "cs": "kWh"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/ev_energy.svg"
+    },
+    "ev_arrival_soc": {
+      "type": "number",
+      "title": {
+        "en": "Estimated arrival charge",
+        "nl": "Geschatte aankomstlading",
+        "de": "Geschätzter Akkustand bei Ankunft",
+        "fr": "Charge estimée à l’arrivée",
+        "it": "Carica prevista all’arrivo",
+        "sv": "Beräknad laddnivå vid ankomst",
+        "no": "Anslått ladenivå ved ankomst",
+        "es": "Carga estimada al llegar",
+        "da": "Anslået ladning ved ankomst",
+        "ru": "Ожидаемый заряд по прибытии",
+        "pl": "Szacowane naładowanie na miejscu",
+        "ko": "예상 도착 시 배터리 잔량",
+        "ar": "الشحن المقدّر عند الوصول",
+        "cs": "Odhad nabití při příjezdu"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "it": "%",
+        "sv": "%",
+        "no": "%",
+        "es": "%",
+        "da": "%",
+        "ru": "%",
+        "pl": "%",
+        "ko": "%",
+        "ar": "%",
+        "cs": "%"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "max": 100,
+      "icon": "/assets/capabilities/ev_battery.svg"
+    },
+    "ev_consumption_kwh": {
+      "type": "number",
+      "title": {
+        "en": "Estimated energy use",
+        "nl": "Geschat energieverbruik",
+        "de": "Geschätzter Energieverbrauch",
+        "fr": "Consommation d’énergie estimée",
+        "it": "Consumo energetico stimato",
+        "sv": "Beräknad energiförbrukning",
+        "no": "Anslått energiforbruk",
+        "es": "Consumo de energía estimado",
+        "da": "Anslået energiforbrug",
+        "ru": "Расчётный расход энергии",
+        "pl": "Szacowane zużycie energii",
+        "ko": "예상 에너지 소비량",
+        "ar": "استهلاك الطاقة المقدّر",
+        "cs": "Odhad spotřeby energie"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "kWh",
+        "nl": "kWh",
+        "de": "kWh",
+        "fr": "kWh",
+        "it": "kWh",
+        "sv": "kWh",
+        "no": "kWh",
+        "es": "kWh",
+        "da": "kWh",
+        "ru": "kWh",
+        "pl": "kWh",
+        "ko": "kWh",
+        "ar": "kWh",
+        "cs": "kWh"
+      },
+      "decimals": 1,
+      "insights": true,
+      "icon": "/assets/capabilities/ev_energy.svg"
+    },
+    "ev_consumption_kwh_100km": {
+      "type": "number",
+      "title": {
+        "en": "Estimated average consumption",
+        "nl": "Geschat gemiddeld verbruik",
+        "de": "Geschätzter Durchschnittsverbrauch",
+        "fr": "Consommation moyenne estimée",
+        "it": "Consumo medio stimato",
+        "sv": "Beräknad genomsnittsförbrukning",
+        "no": "Anslått gjennomsnittsforbruk",
+        "es": "Consumo medio estimado",
+        "da": "Anslået gennemsnitsforbrug",
+        "ru": "Расчётный средний расход",
+        "pl": "Szacowane średnie zużycie",
+        "ko": "예상 평균 소비량",
+        "ar": "متوسط الاستهلاك المقدّر",
+        "cs": "Odhad průměrné spotřeby"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "kWh/100 km",
+        "nl": "kWh/100 km",
+        "de": "kWh/100 km",
+        "fr": "kWh/100 km",
+        "it": "kWh/100 km",
+        "sv": "kWh/100 km",
+        "no": "kWh/100 km",
+        "es": "kWh/100 km",
+        "da": "kWh/100 km",
+        "ru": "kWh/100 km",
+        "pl": "kWh/100 km",
+        "ko": "kWh/100 km",
+        "ar": "kWh/100 km",
+        "cs": "kWh/100 km"
+      },
+      "decimals": 1,
+      "insights": true,
+      "icon": "/assets/capabilities/ev_energy.svg"
+    },
+    "ev_current_soc": {
+      "type": "number",
+      "title": {
+        "en": "Current battery charge",
+        "nl": "Huidige acculading",
+        "de": "Aktueller Akkustand",
+        "fr": "Charge actuelle",
+        "it": "Carica attuale",
+        "sv": "Aktuell batterinivå",
+        "no": "Nåværende batterinivå",
+        "es": "Carga actual",
+        "da": "Aktuel batteriladning",
+        "ru": "Текущий заряд",
+        "pl": "Aktualny poziom naładowania",
+        "ko": "현재 배터리 잔량",
+        "ar": "شحن البطارية الحالي",
+        "cs": "Aktuální nabití baterie"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "it": "%",
+        "sv": "%",
+        "no": "%",
+        "es": "%",
+        "da": "%",
+        "ru": "%",
+        "pl": "%",
+        "ko": "%",
+        "ar": "%",
+        "cs": "%"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "max": 100,
+      "icon": "/assets/capabilities/ev_battery.svg"
+    },
+    "ev_distance_km": {
+      "type": "number",
+      "title": {
+        "en": "Estimated distance",
+        "nl": "Geschatte afstand",
+        "de": "Geschätzte Strecke",
+        "fr": "Distance estimée",
+        "it": "Distanza stimata",
+        "sv": "Beräknad sträcka",
+        "no": "Anslått avstand",
+        "es": "Distancia estimada",
+        "da": "Anslået afstand",
+        "ru": "Расчётное расстояние",
+        "pl": "Szacowana odległość",
+        "ko": "예상 거리",
+        "ar": "المسافة المقدّرة",
+        "cs": "Odhad vzdálenosti"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "km",
+        "nl": "km",
+        "de": "km",
+        "fr": "km",
+        "it": "km",
+        "sv": "km",
+        "no": "km",
+        "es": "km",
+        "da": "km",
+        "ru": "km",
+        "pl": "km",
+        "ko": "km",
+        "ar": "km",
+        "cs": "km"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_distance_km.svg"
+    },
+    "ev_driving_time": {
+      "type": "number",
+      "title": {
+        "en": "Estimated driving time",
+        "nl": "Geschatte rijtijd",
+        "de": "Geschätzte Fahrzeit",
+        "fr": "Temps de conduite estimé",
+        "it": "Tempo di guida stimato",
+        "sv": "Beräknad körtid",
+        "no": "Anslått kjøretid",
+        "es": "Tiempo de conducción estimado",
+        "da": "Anslået køretid",
+        "ru": "Расчётное время вождения",
+        "pl": "Szacowany czas jazdy",
+        "ko": "예상 주행 시간",
+        "ar": "وقت القيادة المقدّر",
+        "cs": "Odhad doby jízdy"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "min",
+        "nl": "min",
+        "de": "Min.",
+        "fr": "min",
+        "it": "min",
+        "sv": "min",
+        "no": "min",
+        "es": "min",
+        "da": "min",
+        "ru": "мин",
+        "pl": "min",
+        "ko": "분",
+        "ar": "دقيقة",
+        "cs": "min"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_travel_time.svg"
+    },
+    "ev_charging_stops": {
+      "type": "number",
+      "title": {
+        "en": "Charging stops",
+        "nl": "Laadstops",
+        "de": "Ladestopps",
+        "fr": "Arrêts de recharge",
+        "it": "Soste di ricarica",
+        "sv": "Laddstopp",
+        "no": "Ladestopp",
+        "es": "Paradas de recarga",
+        "da": "Ladestop",
+        "ru": "Остановки для зарядки",
+        "pl": "Postoje na ładowanie",
+        "ko": "충전 정차 횟수",
+        "ar": "محطات التوقف للشحن",
+        "cs": "Zastávky na nabíjení"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/ev_charging_stop.svg"
+    },
+    "ev_charging_time": {
+      "type": "number",
+      "title": {
+        "en": "Estimated charging time",
+        "nl": "Geschatte laadtijd",
+        "de": "Geschätzte Ladezeit",
+        "fr": "Temps de recharge estimé",
+        "it": "Tempo di ricarica stimato",
+        "sv": "Beräknad laddtid",
+        "no": "Anslått ladetid",
+        "es": "Tiempo de recarga estimado",
+        "da": "Anslået ladetid",
+        "ru": "Расчётное время зарядки",
+        "pl": "Szacowany czas ładowania",
+        "ko": "예상 충전 시간",
+        "ar": "وقت الشحن المقدّر",
+        "cs": "Odhad doby nabíjení"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "min",
+        "nl": "min",
+        "de": "Min.",
+        "fr": "min",
+        "it": "min",
+        "sv": "min",
+        "no": "min",
+        "es": "min",
+        "da": "min",
+        "ru": "мин",
+        "pl": "min",
+        "ko": "분",
+        "ar": "دقيقة",
+        "cs": "min"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_travel_time.svg"
+    },
+    "ev_last_calculation": {
+      "type": "string",
+      "title": {
+        "en": "Last calculation",
+        "nl": "Laatste berekening",
+        "de": "Letzte Berechnung",
+        "fr": "Dernier calcul",
+        "it": "Ultimo calcolo",
+        "sv": "Senaste beräkning",
+        "no": "Siste beregning",
+        "es": "Último cálculo",
+        "da": "Seneste beregning",
+        "ru": "Последний расчёт",
+        "pl": "Ostatnie obliczenie",
+        "ko": "마지막 계산",
+        "ar": "آخر حساب",
+        "cs": "Poslední výpočet"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/traffic_last_update.svg"
+    },
+    "ev_planning_status": {
+      "type": "enum",
+      "title": {
+        "en": "Planning status",
+        "nl": "Planningsstatus",
+        "de": "Planungsstatus",
+        "fr": "État de la planification",
+        "it": "Stato della pianificazione",
+        "sv": "Planeringsstatus",
+        "no": "Planleggingsstatus",
+        "es": "Estado de la planificación",
+        "da": "Planlægningsstatus",
+        "ru": "Состояние планирования",
+        "pl": "Stan planowania",
+        "ko": "계획 상태",
+        "ar": "حالة التخطيط",
+        "cs": "Stav plánování"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "values": [
+        {
+          "id": "pending",
+          "title": {
+            "en": "Awaiting calculation",
+            "nl": "Wacht op berekening",
+            "de": "Wartet auf Berechnung",
+            "fr": "En attente de calcul",
+            "it": "In attesa del calcolo",
+            "sv": "Väntar på beräkning",
+            "no": "Venter på beregning",
+            "es": "Pendiente de cálculo",
+            "da": "Afventer beregning",
+            "ru": "Ожидает расчёта",
+            "pl": "Oczekuje na obliczenie",
+            "ko": "계산 대기 중",
+            "ar": "بانتظار الحساب",
+            "cs": "Čeká na výpočet"
+          }
+        },
+        {
+          "id": "feasible",
+          "title": {
+            "en": "No charging needed",
+            "nl": "Geen laden nodig",
+            "de": "Kein Laden nötig",
+            "fr": "Aucune recharge nécessaire",
+            "it": "Nessuna ricarica necessaria",
+            "sv": "Ingen laddning krävs",
+            "no": "Ingen lading nødvendig",
+            "es": "No se necesita recargar",
+            "da": "Ingen opladning påkrævet",
+            "ru": "Зарядка не требуется",
+            "pl": "Ładowanie zbędne",
+            "ko": "충전 불필요",
+            "ar": "لا حاجة إلى الشحن",
+            "cs": "Bez nutnosti nabíjení"
+          }
+        },
+        {
+          "id": "needs_departure_charge",
+          "title": {
+            "en": "Charge before departure",
+            "nl": "Laden vóór vertrek",
+            "de": "Vor Abfahrt laden",
+            "fr": "Recharger avant le départ",
+            "it": "Ricaricare prima della partenza",
+            "sv": "Ladda före avfärd",
+            "no": "Lad før avreise",
+            "es": "Recargar antes de salir",
+            "da": "Oplad før afgang",
+            "ru": "Зарядите перед выездом",
+            "pl": "Naładuj przed wyjazdem",
+            "ko": "출발 전 충전 필요",
+            "ar": "الشحن قبل الانطلاق",
+            "cs": "Dobít před odjezdem"
+          }
+        },
+        {
+          "id": "charging_planned",
+          "title": {
+            "en": "Charging stops planned",
+            "nl": "Laadstops gepland",
+            "de": "Ladestopps geplant",
+            "fr": "Arrêts de recharge planifiés",
+            "it": "Soste di ricarica pianificate",
+            "sv": "Laddstopp planerade",
+            "no": "Ladestopp planlagt",
+            "es": "Paradas de recarga planificadas",
+            "da": "Ladestop planlagt",
+            "ru": "Запланированы остановки для зарядки",
+            "pl": "Zaplanowano postoje na ładowanie",
+            "ko": "충전 정차 계획됨",
+            "ar": "تم التخطيط لمحطات الشحن",
+            "cs": "Naplánovány zastávky na nabíjení"
+          }
+        },
+        {
+          "id": "infeasible",
+          "title": {
+            "en": "Infeasible journey",
+            "nl": "Reis niet haalbaar",
+            "de": "Fahrt nicht durchführbar",
+            "fr": "Trajet irréalisable",
+            "it": "Viaggio non fattibile",
+            "sv": "Resan är inte genomförbar",
+            "no": "Reisen er ikke gjennomførbar",
+            "es": "Viaje inviable",
+            "da": "Rejsen kan ikke gennemføres",
+            "ru": "Поездка невозможна",
+            "pl": "Podróż niewykonalna",
+            "ko": "운행 불가능",
+            "ar": "الرحلة غير ممكنة",
+            "cs": "Cesta neproveditelná"
+          }
+        },
+        {
+          "id": "unknown",
+          "title": {
+            "en": "Insufficient data",
+            "nl": "Onvoldoende gegevens",
+            "de": "Unzureichende Daten",
+            "fr": "Données insuffisantes",
+            "it": "Dati insufficienti",
+            "sv": "Otillräckliga data",
+            "no": "Utilstrekkelige data",
+            "es": "Datos insuficientes",
+            "da": "Utilstrækkelige data",
+            "ru": "Недостаточно данных",
+            "pl": "Za mało danych",
+            "ko": "데이터 부족",
+            "ar": "بيانات غير كافية",
+            "cs": "Nedostatek údajů"
+          }
+        },
+        {
+          "id": "stale",
+          "title": {
+            "en": "Outdated",
+            "nl": "Verouderd",
+            "de": "Veraltet",
+            "fr": "Périmé",
+            "it": "Non aggiornato",
+            "sv": "Inaktuellt",
+            "no": "Utdatert",
+            "es": "Desactualizado",
+            "da": "Forældet",
+            "ru": "Устарело",
+            "pl": "Nieaktualne",
+            "ko": "오래된 데이터",
+            "ar": "قديم",
+            "cs": "Zastaralé"
+          }
+        },
+        {
+          "id": "error",
+          "title": {
+            "en": "Calculation failed",
+            "nl": "Berekening mislukt",
+            "de": "Berechnung fehlgeschlagen",
+            "fr": "Échec du calcul",
+            "it": "Calcolo non riuscito",
+            "sv": "Beräkningen misslyckades",
+            "no": "Beregningen mislyktes",
+            "es": "Error de cálculo",
+            "da": "Beregningen mislykkedes",
+            "ru": "Ошибка расчёта",
+            "pl": "Błąd obliczenia",
+            "ko": "계산 실패",
+            "ar": "تعذّر الحساب",
+            "cs": "Výpočet se nezdařil"
+          }
+        },
+        {
+          "id": "critical_reserve_only",
+          "title": {
+            "en": "Only critical arrival reserve met",
+            "cs": "Dosažena pouze kritická rezerva v cíli",
+            "nl": "Alleen kritieke aankomstreserve gehaald",
+            "de": "Nur kritische Ankunftsreserve erreicht",
+            "fr": "Seule la réserve critique à l’arrivée est atteinte",
+            "it": "Raggiunta solo la riserva critica all’arrivo",
+            "sv": "Endast kritisk reserv vid ankomst uppnås",
+            "no": "Bare kritisk reserve ved ankomst er nådd",
+            "es": "Solo se alcanza la reserva crítica a la llegada",
+            "da": "Kun kritisk reserve ved ankomst opnået",
+            "ru": "При прибытии достигнут только критический резерв",
+            "pl": "Osiągnięto tylko krytyczną rezerwę na mecie",
+            "ko": "도착 시 최소 비상 잔량만 충족",
+            "ar": "لم يتحقق عند الوصول سوى الاحتياطي الحرج"
+          }
+        },
+        {
+          "id": "automatic_unavailable",
+          "title": {
+            "en": "No-stop estimate only, charger search failed",
+            "cs": "Pouze odhad bez zastávky, vyhledání nabíjení selhalo",
+            "nl": "Alleen schatting zonder laadstop, zoeken naar laadstops mislukt",
+            "de": "Nur Schätzung ohne Ladestopp, Ladesuche fehlgeschlagen",
+            "fr": "Estimation sans arrêt uniquement, recherche de bornes en échec",
+            "it": "Solo stima senza soste, ricerca di ricarica non riuscita",
+            "sv": "Endast prognos utan laddstopp, sökning efter laddare misslyckades",
+            "no": "Kun estimat uten ladestopp, søk etter ladere mislyktes",
+            "es": "Solo estimación sin paradas, falló la búsqueda de cargadores",
+            "da": "Kun estimat uden ladestop, søgning efter ladere mislykkedes",
+            "ru": "Только расчёт без остановок, ошибка поиска зарядных станций",
+            "pl": "Tylko szacunek bez ładowania, wyszukiwanie ładowarek nie powiodło się",
+            "ko": "충전소 검색 실패, 무충전 경로 추정치만 제공",
+            "ar": "تقدير الرحلة دون توقف فقط، تعذّر البحث عن الشواحن"
+          }
+        }
+      ],
+      "insights": false,
+      "icon": "/assets/capabilities/traffic_data_status.svg"
+    },
+    "ev_required_departure_soc": {
+      "type": "number",
+      "title": {
+        "en": "Required departure charge",
+        "nl": "Benodigde vertreklading",
+        "de": "Nötiger Akkustand bei Abfahrt",
+        "fr": "Charge requise au départ",
+        "it": "Carica necessaria alla partenza",
+        "sv": "Laddnivå som krävs vid avfärd",
+        "no": "Nødvendig ladenivå ved avreise",
+        "es": "Carga necesaria al salir",
+        "da": "Påkrævet ladning ved afgang",
+        "ru": "Требуемый заряд при выезде",
+        "pl": "Wymagane naładowanie przed wyjazdem",
+        "ko": "출발에 필요한 충전량",
+        "ar": "الشحن المطلوب عند الانطلاق",
+        "cs": "Potřebné nabití při odjezdu"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "it": "%",
+        "sv": "%",
+        "no": "%",
+        "es": "%",
+        "da": "%",
+        "ru": "%",
+        "pl": "%",
+        "ko": "%",
+        "ar": "%",
+        "cs": "%"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/ev_battery.svg"
+    },
+    "ev_soc_status": {
+      "type": "enum",
+      "title": {
+        "en": "Battery charge status",
+        "nl": "Acculaadstatus",
+        "de": "Status des Akkustands",
+        "fr": "État de la charge",
+        "it": "Stato della carica",
+        "sv": "Laddnivåstatus",
+        "no": "Status for ladenivå",
+        "es": "Estado del nivel de carga",
+        "da": "Status for ladeniveau",
+        "ru": "Состояние заряда",
+        "pl": "Stan danych o naładowaniu",
+        "ko": "배터리 잔량 상태",
+        "ar": "حالة شحن البطارية",
+        "cs": "Stav údaje o nabití"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "values": [
+        {
+          "id": "manual",
+          "title": {
+            "en": "Manual input",
+            "nl": "Handmatige invoer",
+            "de": "Manuelle Eingabe",
+            "fr": "Saisie manuelle",
+            "it": "Input manuale",
+            "sv": "Manuell inmatning",
+            "no": "Manuell inndata",
+            "es": "Entrada manual",
+            "da": "Manuel indtastning",
+            "ru": "Ручной ввод",
+            "pl": "Dane ręczne",
+            "ko": "수동 입력",
+            "ar": "إدخال يدوي",
+            "cs": "Ruční zadání"
+          }
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "Flow input",
+            "nl": "Invoer via Flow",
+            "de": "Eingabe per Flow",
+            "fr": "Saisie via un Flow",
+            "it": "Input da Flow",
+            "sv": "Indata från Flow",
+            "no": "Inndata fra Flow",
+            "es": "Entrada desde un Flow",
+            "da": "Input fra Flow",
+            "ru": "Данные из Flow",
+            "pl": "Dane z Flow",
+            "ko": "Flow 입력",
+            "ar": "إدخال من Flow",
+            "cs": "Vstup z Flow"
+          }
+        },
+        {
+          "id": "stale",
+          "title": {
+            "en": "Outdated",
+            "nl": "Verouderd",
+            "de": "Veraltet",
+            "fr": "Périmé",
+            "it": "Non aggiornato",
+            "sv": "Inaktuellt",
+            "no": "Utdatert",
+            "es": "Desactualizado",
+            "da": "Forældet",
+            "ru": "Устарело",
+            "pl": "Nieaktualne",
+            "ko": "오래된 데이터",
+            "ar": "قديم",
+            "cs": "Zastaralé"
+          }
+        }
+      ],
+      "insights": false,
+      "icon": "/assets/capabilities/ev_battery.svg"
+    },
+    "ev_soc_updated": {
+      "type": "string",
+      "title": {
+        "en": "Battery charge updated",
+        "nl": "Acculading bijgewerkt",
+        "de": "Akkustand aktualisiert",
+        "fr": "Charge mise à jour",
+        "it": "Carica aggiornata",
+        "sv": "Laddnivå uppdaterad",
+        "no": "Ladenivå oppdatert",
+        "es": "Carga actualizada",
+        "da": "Ladeniveau opdateret",
+        "ru": "Заряд обновлён",
+        "pl": "Aktualizacja naładowania",
+        "ko": "배터리 잔량 갱신",
+        "ar": "وقت تحديث شحن البطارية",
+        "cs": "Aktualizace nabití"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/traffic_last_update.svg"
+    },
+    "ev_stops_summary": {
+      "type": "string",
+      "title": {
+        "en": "Charging stop details",
+        "nl": "Details laadstops",
+        "de": "Details der Ladestopps",
+        "fr": "Détails des arrêts de recharge",
+        "it": "Dettagli delle soste di ricarica",
+        "sv": "Information om laddstopp",
+        "no": "Detaljer om ladestopp",
+        "es": "Detalles de las paradas de recarga",
+        "da": "Detaljer om ladestop",
+        "ru": "Сведения об остановках для зарядки",
+        "pl": "Szczegóły postojów na ładowanie",
+        "ko": "충전 정차 정보",
+        "ar": "تفاصيل محطات التوقف للشحن",
+        "cs": "Podrobnosti zastávek na nabíjení"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/ev_charging_stop.svg"
+    },
+    "ev_target_arrival_soc": {
+      "type": "number",
+      "title": {
+        "en": "Target arrival charge",
+        "nl": "Gewenste aankomstlading",
+        "de": "Ziel-Akkustand bei Ankunft",
+        "fr": "Charge cible à l’arrivée",
+        "it": "Carica obiettivo all’arrivo",
+        "sv": "Önskad laddnivå vid ankomst",
+        "no": "Ønsket ladenivå ved ankomst",
+        "es": "Carga objetivo al llegar",
+        "da": "Ønsket ladning ved ankomst",
+        "ru": "Целевой заряд по прибытии",
+        "pl": "Docelowe naładowanie na miejscu",
+        "ko": "목표 도착 시 배터리 잔량",
+        "ar": "الشحن المستهدف عند الوصول",
+        "cs": "Cílové nabití při příjezdu"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "it": "%",
+        "sv": "%",
+        "no": "%",
+        "es": "%",
+        "da": "%",
+        "ru": "%",
+        "pl": "%",
+        "ko": "%",
+        "ar": "%",
+        "cs": "%"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": false,
+      "max": 100,
+      "icon": "/assets/capabilities/ev_battery.svg"
+    },
+    "ev_total_journey_time": {
+      "type": "number",
+      "title": {
+        "en": "Estimated total time",
+        "nl": "Geschatte totale reistijd",
+        "de": "Geschätzte Gesamtreisezeit",
+        "fr": "Temps de trajet total estimé",
+        "it": "Tempo totale di viaggio stimato",
+        "sv": "Beräknad total restid",
+        "no": "Anslått total reisetid",
+        "es": "Duración total estimada",
+        "da": "Anslået samlet rejsetid",
+        "ru": "Расчётное общее время поездки",
+        "pl": "Szacowany łączny czas podróży",
+        "ko": "예상 총 소요 시간",
+        "ar": "مدة الرحلة الإجمالية المقدّرة",
+        "cs": "Odhad celkové doby cesty"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "min",
+        "nl": "min",
+        "de": "Min.",
+        "fr": "min",
+        "it": "min",
+        "sv": "min",
+        "no": "min",
+        "es": "min",
+        "da": "min",
+        "ru": "мин",
+        "pl": "min",
+        "ko": "분",
+        "ar": "دقيقة",
+        "cs": "min"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_travel_time.svg"
+    },
+    "ev_weather_status": {
+      "type": "enum",
+      "title": {
+        "en": "Weather model",
+        "nl": "Weermodel",
+        "de": "Wettermodell",
+        "fr": "Modèle météo",
+        "it": "Modello meteo",
+        "sv": "Vädermodell",
+        "no": "Værmodell",
+        "es": "Modelo meteorológico",
+        "da": "Vejrmodel",
+        "ru": "Модель учёта погоды",
+        "pl": "Model pogody",
+        "ko": "날씨 모델",
+        "ar": "نموذج الطقس",
+        "cs": "Model počasí"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "values": [
+        {
+          "id": "none",
+          "title": {
+            "en": "Base model",
+            "nl": "Basismodel",
+            "de": "Basismodell",
+            "fr": "Modèle de base",
+            "it": "Modello base",
+            "sv": "Grundmodell",
+            "no": "Basismodell",
+            "es": "Modelo base",
+            "da": "Grundmodel",
+            "ru": "Базовая модель",
+            "pl": "Model bazowy",
+            "ko": "기본 모델",
+            "ar": "النموذج الأساسي",
+            "cs": "Základní model"
+          }
+        },
+        {
+          "id": "manual",
+          "title": {
+            "en": "Manual input",
+            "nl": "Handmatige invoer",
+            "de": "Manuelle Eingabe",
+            "fr": "Saisie manuelle",
+            "it": "Input manuale",
+            "sv": "Manuell inmatning",
+            "no": "Manuell inndata",
+            "es": "Entrada manual",
+            "da": "Manuel indtastning",
+            "ru": "Ручной ввод",
+            "pl": "Dane ręczne",
+            "ko": "수동 입력",
+            "ar": "إدخال يدوي",
+            "cs": "Ruční zadání"
+          }
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "Flow input",
+            "nl": "Invoer via Flow",
+            "de": "Eingabe per Flow",
+            "fr": "Saisie via un Flow",
+            "it": "Input da Flow",
+            "sv": "Indata från Flow",
+            "no": "Inndata fra Flow",
+            "es": "Entrada desde un Flow",
+            "da": "Input fra Flow",
+            "ru": "Данные из Flow",
+            "pl": "Dane z Flow",
+            "ko": "Flow 입력",
+            "ar": "إدخال من Flow",
+            "cs": "Vstup z Flow"
+          }
+        },
+        {
+          "id": "missing",
+          "title": {
+            "en": "Base model · weather missing",
+            "nl": "Basismodel · weer ontbreekt",
+            "de": "Basismodell · Wetterdaten fehlen",
+            "fr": "Modèle de base · météo manquante",
+            "it": "Modello base · meteo assente",
+            "sv": "Grundmodell · väderdata saknas",
+            "no": "Basismodell · værdata mangler",
+            "es": "Modelo base · sin datos del tiempo",
+            "da": "Grundmodel · vejrdata mangler",
+            "ru": "Базовая модель · нет данных о погоде",
+            "pl": "Model bazowy · brak danych o pogodzie",
+            "ko": "기본 모델 · 날씨 데이터 없음",
+            "ar": "النموذج الأساسي · بيانات الطقس مفقودة",
+            "cs": "Základní model · chybí údaje o počasí"
+          }
+        },
+        {
+          "id": "stale",
+          "title": {
+            "en": "Base model · weather expired",
+            "nl": "Basismodel · weer verlopen",
+            "de": "Basismodell · Wetterdaten abgelaufen",
+            "fr": "Modèle de base · météo périmée",
+            "it": "Modello base · meteo scaduto",
+            "sv": "Grundmodell · väderdata för gamla",
+            "no": "Basismodell · værdata utløpt",
+            "es": "Modelo base · datos meteorológicos caducados",
+            "da": "Grundmodel · vejrdata udløbet",
+            "ru": "Базовая модель · данные о погоде устарели",
+            "pl": "Model bazowy · dane pogodowe wygasły",
+            "ko": "기본 모델 · 날씨 데이터 만료",
+            "ar": "النموذج الأساسي · انتهت صلاحية بيانات الطقس",
+            "cs": "Základní model · údaje o počasí vypršely"
+          }
+        }
+      ],
+      "insights": false,
+      "icon": "/assets/capabilities/ev_weather.svg"
     },
     "measure_api_calls": {
       "type": "number",

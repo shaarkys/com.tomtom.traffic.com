@@ -1,0 +1,79 @@
+{
+  "name": {
+    "en": "EV Journey",
+    "nl": "EV-reis",
+    "de": "E-Auto-Fahrt",
+    "fr": "Trajet électrique",
+    "it": "Viaggio elettrico",
+    "sv": "Elbilsresa",
+    "no": "Elbilreise",
+    "es": "Viaje eléctrico",
+    "da": "Elbilrejse",
+    "ru": "Поездка на электромобиле",
+    "pl": "Podróż elektryczna",
+    "ko": "전기차 여정",
+    "ar": "رحلة السيارة الكهربائية",
+    "cs": "Cesta elektromobilem"
+  },
+  "class": "sensor",
+  "connectivity": [
+    "cloud"
+  ],
+  "capabilities": [
+    "ev_current_soc",
+    "ev_required_departure_soc",
+    "ev_arrival_soc",
+    "ev_target_arrival_soc",
+    "ev_consumption_kwh",
+    "ev_consumption_kwh_100km",
+    "ev_distance_km",
+    "ev_driving_time",
+    "ev_charging_time",
+    "ev_total_journey_time",
+    "ev_charging_stops",
+    "ev_additional_charge_kwh",
+    "ev_planning_status",
+    "ev_last_calculation",
+    "ev_weather_status",
+    "ev_soc_updated",
+    "ev_soc_status",
+    "ev_stops_summary",
+    "button.refresh"
+  ],
+  "capabilitiesOptions": {
+    "button.refresh": {
+      "title": {
+        "en": "Calculate EV journey",
+        "nl": "EV-reis berekenen",
+        "de": "E-Auto-Fahrt berechnen",
+        "fr": "Calculer le trajet électrique",
+        "it": "Calcola viaggio elettrico",
+        "sv": "Beräkna elbilsresa",
+        "no": "Beregn elbilreise",
+        "es": "Calcular viaje eléctrico",
+        "da": "Beregn elbilrejse",
+        "ru": "Рассчитать поездку на электромобиле",
+        "pl": "Oblicz podróż elektryczną",
+        "ko": "전기차 여정 계산",
+        "ar": "حساب رحلة السيارة الكهربائية",
+        "cs": "Vypočítat cestu elektromobilem"
+      },
+      "preventInsights": true,
+      "preventTag": true
+    }
+  },
+  "pair": [
+    {
+      "id": "configure"
+    }
+  ],
+  "repair": [
+    {
+      "id": "configure"
+    }
+  ],
+  "images": {
+    "small": "/drivers/ev_journey/assets/small.png",
+    "large": "/drivers/ev_journey/assets/large.png"
+  }
+}

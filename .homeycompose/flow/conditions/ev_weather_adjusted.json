@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "A weather-adjusted result !{{is|is not}} available",
+    "nl": "Een weergecorrigeerd resultaat !{{is|is niet}} beschikbaar",
+    "de": "Ein wetterbereinigtes Ergebnis !{{ist|ist nicht}} verfügbar",
+    "fr": "Un résultat corrigé selon la météo !{{est|n’est pas}} disponible",
+    "it": "Un risultato corretto per il meteo !{{è|non è}} disponibile",
+    "sv": "Ett väderjusterat resultat !{{är|är inte}} tillgängligt",
+    "no": "Et værjustert resultat !{{er|er ikke}} tilgjengelig",
+    "es": "!{{Hay|No hay}} un resultado ajustado por el tiempo",
+    "da": "Et vejrjusteret resultat !{{er|er ikke}} tilgængeligt",
+    "ru": "Результат с поправкой на погоду !{{доступен|недоступен}}",
+    "pl": "Wynik z korektą pogodową !{{jest|nie jest}} dostępny",
+    "ko": "날씨 보정 결과 !{{있음|없음}}",
+    "ar": "نتيجة معدّلة وفق الطقس !{{متاحة|غير متاحة}}",
+    "cs": "Výsledek s korekcí podle počasí !{{je|není}} k dispozici"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    }
+  ]
+}

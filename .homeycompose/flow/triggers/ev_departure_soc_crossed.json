@@ -1,0 +1,246 @@
+{
+  "title": {
+    "en": "Required departure charge crossed a threshold",
+    "nl": "Benodigde vertreklading passeerde een drempel",
+    "de": "Nötiger Akkustand bei Abfahrt hat einen Schwellenwert über- oder unterschritten",
+    "fr": "La charge requise au départ a franchi un seuil",
+    "it": "La carica necessaria alla partenza ha attraversato una soglia",
+    "sv": "Kravet på laddnivå vid avfärd passerade ett tröskelvärde",
+    "no": "Nødvendig ladenivå ved avreise passerte en terskel",
+    "es": "La carga necesaria al salir ha cruzado un umbral",
+    "da": "Påkrævet ladeniveau ved afgang har krydset en tærskel",
+    "ru": "Требуемый заряд при выезде пересёк порог",
+    "pl": "Wymagane naładowanie przed wyjazdem przekroczyło próg",
+    "ko": "출발에 필요한 충전량이 임계값을 통과함",
+    "ar": "تجاوز الشحن المطلوب عند الانطلاق حدًا معينًا",
+    "cs": "Potřebné nabití při odjezdu překročilo mez"
+  },
+  "titleFormatted": {
+    "en": "Required departure charge went [[direction]] [[threshold]]%",
+    "nl": "Benodigde vertreklading kwam [[direction]] [[threshold]]%",
+    "de": "Nötiger Akkustand bei Abfahrt liegt jetzt [[direction]] [[threshold]] %",
+    "fr": "La charge requise au départ est passée [[direction]] [[threshold]] %",
+    "it": "La carica necessaria alla partenza è passata [[direction]] il [[threshold]]%",
+    "sv": "Kravet på laddnivå vid avfärd gick [[direction]] [[threshold]] %",
+    "no": "Nødvendig ladenivå ved avreise gikk [[direction]] [[threshold]] %",
+    "es": "La carga necesaria al salir pasó [[direction]] [[threshold]] %",
+    "da": "Påkrævet ladeniveau ved afgang kom [[direction]] [[threshold]] %",
+    "ru": "Требуемый заряд при выезде стал [[direction]] [[threshold]] %",
+    "pl": "Wymagane naładowanie przed wyjazdem znalazło się [[direction]] [[threshold]]%",
+    "ko": "출발에 필요한 충전량이 [[threshold]]% [[direction]]으로 바뀜",
+    "ar": "أصبح الشحن المطلوب عند الانطلاق [[direction]] [[threshold]]٪",
+    "cs": "Potřebné nabití při odjezdu se dostalo [[direction]] [[threshold]] %"
+  },
+  "tokens": [
+    {
+      "name": "direction",
+      "type": "string",
+      "title": {
+        "en": "Direction",
+        "nl": "Richting",
+        "de": "Richtung",
+        "fr": "Sens",
+        "it": "Direzione",
+        "sv": "Riktning",
+        "no": "Retning",
+        "es": "Dirección",
+        "da": "Retning",
+        "ru": "Направление",
+        "pl": "Kierunek",
+        "ko": "방향",
+        "ar": "الاتجاه",
+        "cs": "Směr"
+      }
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "title": {
+        "en": "Threshold (%)",
+        "nl": "Drempel (%)",
+        "de": "Schwellenwert (%)",
+        "fr": "Seuil (%)",
+        "it": "Soglia (%)",
+        "sv": "Tröskelvärde (%)",
+        "no": "Terskel (%)",
+        "es": "Umbral (%)",
+        "da": "Tærskel (%)",
+        "ru": "Порог (%)",
+        "pl": "Próg (%)",
+        "ko": "임계값 (%)",
+        "ar": "الحدّ (%)",
+        "cs": "Prahová hodnota (%)"
+      }
+    },
+    {
+      "name": "previous_value",
+      "type": "number",
+      "title": {
+        "en": "Previous required charge (%)",
+        "nl": "Vorige benodigde lading (%)",
+        "de": "Zuvor nötiger Akku (%)",
+        "fr": "Charge requise précédente (%)",
+        "it": "Carica necessaria precedente (%)",
+        "sv": "Föregående laddkrav (%)",
+        "no": "Forrige ladekrav (%)",
+        "es": "Carga necesaria anterior (%)",
+        "da": "Tidligere påkrævet ladning (%)",
+        "ru": "Прежний требуемый заряд (%)",
+        "pl": "Poprzednie wymagane naładowanie (%)",
+        "ko": "이전 필요 충전량 (%)",
+        "ar": "الشحن المطلوب سابقًا (%)",
+        "cs": "Předchozí potřebné nabití (%)"
+      }
+    },
+    {
+      "name": "current_value",
+      "type": "number",
+      "title": {
+        "en": "Required departure charge (%)",
+        "nl": "Benodigde vertreklading (%)",
+        "de": "Nötiger Akkustand bei Abfahrt (%)",
+        "fr": "Charge requise au départ (%)",
+        "it": "Carica necessaria alla partenza (%)",
+        "sv": "Laddnivå som krävs vid avfärd (%)",
+        "no": "Nødvendig ladenivå ved avreise (%)",
+        "es": "Carga necesaria al salir (%)",
+        "da": "Påkrævet ladning ved afgang (%)",
+        "ru": "Требуемый заряд при выезде (%)",
+        "pl": "Wymagane naładowanie przed wyjazdem (%)",
+        "ko": "출발에 필요한 충전량 (%)",
+        "ar": "الشحن المطلوب عند الانطلاق (%)",
+        "cs": "Potřebné nabití při odjezdu (%)"
+      }
+    },
+    {
+      "name": "calculation_status",
+      "type": "string",
+      "title": {
+        "en": "Planning status",
+        "nl": "Planningsstatus",
+        "de": "Planungsstatus",
+        "fr": "État de la planification",
+        "it": "Stato della pianificazione",
+        "sv": "Planeringsstatus",
+        "no": "Planleggingsstatus",
+        "es": "Estado de la planificación",
+        "da": "Planlægningsstatus",
+        "ru": "Состояние планирования",
+        "pl": "Stan planowania",
+        "ko": "계획 상태",
+        "ar": "حالة التخطيط",
+        "cs": "Stav plánování"
+      }
+    },
+    {
+      "name": "calculated_at",
+      "type": "string",
+      "title": {
+        "en": "Last calculation",
+        "nl": "Laatste berekening",
+        "de": "Letzte Berechnung",
+        "fr": "Dernier calcul",
+        "it": "Ultimo calcolo",
+        "sv": "Senaste beräkning",
+        "no": "Siste beregning",
+        "es": "Último cálculo",
+        "da": "Seneste beregning",
+        "ru": "Последний расчёт",
+        "pl": "Ostatnie obliczenie",
+        "ko": "마지막 계산",
+        "ar": "آخر حساب",
+        "cs": "Poslední výpočet"
+      }
+    }
+  ],
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    },
+    {
+      "name": "direction",
+      "type": "dropdown",
+      "title": {
+        "en": "Direction",
+        "nl": "Richting",
+        "de": "Richtung",
+        "fr": "Sens",
+        "it": "Direzione",
+        "sv": "Riktning",
+        "no": "Retning",
+        "es": "Dirección",
+        "da": "Retning",
+        "ru": "Направление",
+        "pl": "Kierunek",
+        "ko": "방향",
+        "ar": "الاتجاه",
+        "cs": "Směr"
+      },
+      "values": [
+        {
+          "id": "above",
+          "title": {
+            "en": "above",
+            "nl": "boven",
+            "de": "über",
+            "fr": "au-dessus de",
+            "it": "sopra",
+            "sv": "över",
+            "no": "over",
+            "es": "por encima de",
+            "da": "over",
+            "ru": "выше",
+            "pl": "powyżej",
+            "ko": "초과",
+            "ar": "أعلى من",
+            "cs": "nad"
+          }
+        },
+        {
+          "id": "below",
+          "title": {
+            "en": "below",
+            "nl": "onder",
+            "de": "unter",
+            "fr": "en dessous de",
+            "it": "sotto",
+            "sv": "under",
+            "no": "under",
+            "es": "por debajo de",
+            "da": "under",
+            "ru": "ниже",
+            "pl": "poniżej",
+            "ko": "미만",
+            "ar": "أقل من",
+            "cs": "pod"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "title": {
+        "en": "Threshold (%)",
+        "nl": "Drempel (%)",
+        "de": "Schwellenwert (%)",
+        "fr": "Seuil (%)",
+        "it": "Soglia (%)",
+        "sv": "Tröskelvärde (%)",
+        "no": "Terskel (%)",
+        "es": "Umbral (%)",
+        "da": "Tærskel (%)",
+        "ru": "Порог (%)",
+        "pl": "Próg (%)",
+        "ko": "임계값 (%)",
+        "ar": "الحدّ (%)",
+        "cs": "Prahová hodnota (%)"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 0.1
+    }
+  ]
+}

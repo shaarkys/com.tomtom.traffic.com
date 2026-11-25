@@ -1,0 +1,42 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Extra charge before departure",
+    "nl": "Extra lading vóór vertrek",
+    "de": "Zusätzliche Ladung vor Abfahrt",
+    "fr": "Recharge supplémentaire avant le départ",
+    "it": "Ricarica aggiuntiva prima della partenza",
+    "sv": "Extra laddning före avfärd",
+    "no": "Ekstra lading før avreise",
+    "es": "Recarga adicional antes de salir",
+    "da": "Ekstra opladning før afgang",
+    "ru": "Дополнительная зарядка перед выездом",
+    "pl": "Dodatkowe ładowanie przed wyjazdem",
+    "ko": "출발 전 추가 충전량",
+    "ar": "الشحن الإضافي قبل الانطلاق",
+    "cs": "Energie k dobití před odjezdem"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "kWh",
+    "nl": "kWh",
+    "de": "kWh",
+    "fr": "kWh",
+    "it": "kWh",
+    "sv": "kWh",
+    "no": "kWh",
+    "es": "kWh",
+    "da": "kWh",
+    "ru": "kWh",
+    "pl": "kWh",
+    "ko": "kWh",
+    "ar": "kWh",
+    "cs": "kWh"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/ev_energy.svg"
+}

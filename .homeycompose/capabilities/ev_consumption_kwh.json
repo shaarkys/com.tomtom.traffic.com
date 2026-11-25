@@ -1,0 +1,41 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Estimated energy use",
+    "nl": "Geschat energieverbruik",
+    "de": "Geschätzter Energieverbrauch",
+    "fr": "Consommation d’énergie estimée",
+    "it": "Consumo energetico stimato",
+    "sv": "Beräknad energiförbrukning",
+    "no": "Anslått energiforbruk",
+    "es": "Consumo de energía estimado",
+    "da": "Anslået energiforbrug",
+    "ru": "Расчётный расход энергии",
+    "pl": "Szacowane zużycie energii",
+    "ko": "예상 에너지 소비량",
+    "ar": "استهلاك الطاقة المقدّر",
+    "cs": "Odhad spotřeby energie"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "kWh",
+    "nl": "kWh",
+    "de": "kWh",
+    "fr": "kWh",
+    "it": "kWh",
+    "sv": "kWh",
+    "no": "kWh",
+    "es": "kWh",
+    "da": "kWh",
+    "ru": "kWh",
+    "pl": "kWh",
+    "ko": "kWh",
+    "ar": "kWh",
+    "cs": "kWh"
+  },
+  "decimals": 1,
+  "insights": true,
+  "icon": "/assets/capabilities/ev_energy.svg"
+}

@@ -1,0 +1,39 @@
+{
+  "name": {
+    "en": "EV Journey",
+    "cs": "Cesta elektromobilem",
+    "nl": "EV-reis",
+    "de": "E-Auto-Fahrt",
+    "fr": "Trajet électrique",
+    "it": "Viaggio elettrico",
+    "sv": "Elbilsresa",
+    "no": "Elbilreise",
+    "es": "Viaje eléctrico",
+    "da": "Elbiltur",
+    "ru": "Поездка на электромобиле",
+    "pl": "Podróż elektrykiem",
+    "ko": "전기차 여정",
+    "ar": "رحلة بالسيارة الكهربائية"
+  },
+  "devices": {
+    "type": "app",
+    "singular": true,
+    "filter": {
+      "capabilities": "ev_planning_status"
+    }
+  },
+  "api": {
+    "getJourney": {
+      "method": "GET",
+      "path": "/journey/:id"
+    },
+    "getMap": {
+      "method": "GET",
+      "path": "/journey/:id/map"
+    },
+    "refreshJourney": {
+      "method": "POST",
+      "path": "/journey/:id/refresh"
+    }
+  }
+}

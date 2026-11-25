@@ -9,6 +9,10 @@ const { Routes } = require('./lib/routes');
 const registerFlows = require('./lib/flow');
 const { forecast } = require('./lib/schedule');
 const TrafficError = require('./lib/errors');
+const { EvPlanner } = require('./lib/ev-planner');
+const EvCalculations = require('./lib/ev-cache');
+const { EvProfiles, fingerprint } = require('./lib/ev-state');
+const { registerEvFlows } = require('./lib/ev-flow');
 
 module.exports = class TrafficApp extends Homey.App {
 
@@ -18,16 +22,25 @@ module.exports = class TrafficApp extends Homey.App {
   async onInit() {
     this.routeDevices = new Set();
     this.usageDevices = new Set();
+    this.evDevices = new Set();
+    this.evProfiles = new EvProfiles(this.homey.settings, (id) => {
+      for (const device of this.evDevices) {
+        if (device.config?.profileId === id) device.inputsChanged().catch(() => this.error('EV profile update failed'));
+      }
+    });
     this.startServices();
     registerFlows(this);
+    registerEvFlows(this);
     this.settingsListener = (key) => {
       if (key === 'api_key') {
         this.startServices();
         for (const device of this.routeDevices) device.invalidate().catch(() => this.error('Could not clear route after key change'));
+        for (const device of this.evDevices) device.inputsChanged().catch(() => this.error('Could not clear EV result after key change'));
         this.log('API client replaced after key change');
       }
     };
     this.homey.settings.on('set', this.settingsListener);
+    this.homey.settings.on('unset', this.settingsListener);
     this.scheduleTick();
     this.log('Traffic services initialized; Insights enabled for travel time and delay');
   }
@@ -35,11 +48,22 @@ module.exports = class TrafficApp extends Homey.App {
   startServices() {
     this.requests?.close();
     this.requests = new RequestManager({ settings: this.homey.settings, timers: this.homey });
-    this.client = new TomTomClient(this.requests, () => this.homey.settings.get('api_key'), globalThis.fetch, (event, data) => {
+    const getKey = () => this.homey.settings.get('api_key');
+    const diagnostic = (event, data) => {
       if (this.homey.settings.get('diagnostics_enabled')) this.log(event, data);
-    });
+    };
+    this.client = new TomTomClient(this.requests, getKey, globalThis.fetch, diagnostic);
     this.locations = new Locations(this.client, this.homey);
     this.routes = new Routes(this.client);
+    this.evAccount = fingerprint('ev-account', getKey() || '');
+    this.evCalculations = new EvCalculations(new EvPlanner(this.requests, getKey, globalThis.fetch, diagnostic));
+  }
+
+  async evCalculate(config, profile) {
+    const service = this.evCalculations;
+    const result = await service.calculate(config, profile);
+    if (service !== this.evCalculations || this.stopped) throw new TrafficError('EV_INPUT_CHANGED');
+    return result;
   }
 
   language() {
@@ -75,9 +99,11 @@ module.exports = class TrafficApp extends Homey.App {
     this.stopped = true;
     this.homey.clearTimeout(this.tickTimer);
     this.homey.settings.removeListener('set', this.settingsListener);
+    this.homey.settings.removeListener('unset', this.settingsListener);
     this.requests.close();
     this.routeDevices.clear();
     this.usageDevices.clear();
+    this.evDevices.clear();
   }
 
 };

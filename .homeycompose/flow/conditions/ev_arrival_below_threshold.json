@@ -1,0 +1,64 @@
+{
+  "title": {
+    "en": "Estimated arrival charge !{{is|is not}} below a threshold",
+    "nl": "Geschatte aankomstlading !{{ligt|ligt niet}} onder een drempel",
+    "de": "Geschätzter Akkustand bei Ankunft !{{liegt|liegt nicht}} unter einem Schwellenwert",
+    "fr": "La charge estimée à l’arrivée !{{est|n’est pas}} sous un seuil",
+    "it": "La carica prevista all’arrivo !{{è|non è}} sotto una soglia",
+    "sv": "Beräknad laddnivå vid ankomst !{{är|är inte}} under ett tröskelvärde",
+    "no": "Anslått ladenivå ved ankomst !{{er|er ikke}} under en terskel",
+    "es": "La carga estimada al llegar !{{está|no está}} por debajo de un umbral",
+    "da": "Det anslåede ladeniveau ved ankomst !{{er|er ikke}} under en tærskel",
+    "ru": "Ожидаемый заряд по прибытии !{{ниже|не ниже}} порога",
+    "pl": "Szacowane naładowanie na miejscu !{{jest|nie jest}} poniżej progu",
+    "ko": "예상 도착 시 배터리 잔량이 임계값 !{{미만임|이상임}}",
+    "ar": "الشحن المقدّر عند الوصول !{{أقل من|ليس أقل من}} حدّ معين",
+    "cs": "Odhadované nabití při příjezdu !{{je|není}} pod prahem"
+  },
+  "titleFormatted": {
+    "en": "Estimated arrival charge !{{is|is not}} below [[threshold]]%",
+    "nl": "Geschatte aankomstlading !{{ligt|ligt niet}} onder [[threshold]]%",
+    "de": "Der geschätzte Akkustand bei Ankunft !{{liegt|liegt nicht}} unter [[threshold]] %",
+    "fr": "La charge estimée à l’arrivée !{{est|n’est pas}} sous [[threshold]] %",
+    "it": "La carica prevista all’arrivo !{{è|non è}} sotto il [[threshold]]%",
+    "sv": "Beräknad laddnivå vid ankomst !{{är|är inte}} under [[threshold]] %",
+    "no": "Anslått ladenivå ved ankomst !{{er|er ikke}} under [[threshold]] %",
+    "es": "La carga estimada al llegar !{{está|no está}} por debajo del [[threshold]] %",
+    "da": "Det anslåede ladeniveau ved ankomst !{{er|er ikke}} under [[threshold]] %",
+    "ru": "Ожидаемый заряд по прибытии !{{ниже|не ниже}} [[threshold]] %",
+    "pl": "Szacowane naładowanie na miejscu !{{jest|nie jest}} poniżej [[threshold]]%",
+    "ko": "예상 도착 시 배터리 잔량이 [[threshold]]% !{{미만임|이상임}}",
+    "ar": "الشحن المقدّر عند الوصول !{{أقل من|ليس أقل من}} [[threshold]]٪",
+    "cs": "Odhadované nabití při příjezdu !{{je|není}} pod [[threshold]] %"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "title": {
+        "en": "Threshold (%)",
+        "nl": "Drempel (%)",
+        "de": "Schwellenwert (%)",
+        "fr": "Seuil (%)",
+        "it": "Soglia (%)",
+        "sv": "Tröskelvärde (%)",
+        "no": "Terskel (%)",
+        "es": "Umbral (%)",
+        "da": "Tærskel (%)",
+        "ru": "Порог (%)",
+        "pl": "Próg (%)",
+        "ko": "임계값 (%)",
+        "ar": "الحدّ (%)",
+        "cs": "Prahová hodnota (%)"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 0.1
+    }
+  ]
+}

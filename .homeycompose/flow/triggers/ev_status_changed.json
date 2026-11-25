@@ -1,0 +1,67 @@
+{
+  "title": {
+    "en": "EV journey planning status changed",
+    "nl": "De planningsstatus van de EV-reis is gewijzigd",
+    "de": "Der Planungsstatus der E-Auto-Fahrt hat sich geändert",
+    "fr": "L’état de la planification du trajet électrique a changé",
+    "it": "È cambiato lo stato della pianificazione del viaggio",
+    "sv": "Elbilsresans planeringsstatus ändrades",
+    "no": "Planleggingsstatusen for elbilreisen ble endret",
+    "es": "Ha cambiado el estado de planificación del viaje eléctrico",
+    "da": "Planlægningsstatus for elbilturen er ændret",
+    "ru": "Состояние планирования поездки изменилось",
+    "pl": "Zmieniono stan planowania podróży",
+    "ko": "전기차 여정 계획 상태가 변경됨",
+    "ar": "تغيّرت حالة تخطيط الرحلة الكهربائية",
+    "cs": "Změnil se stav plánování cesty elektromobilem"
+  },
+  "tokens": [
+    {
+      "name": "previous_status",
+      "type": "string",
+      "title": {
+        "en": "Previous planning status",
+        "nl": "Vorige planningsstatus",
+        "de": "Vorheriger Planungsstatus",
+        "fr": "État de planification précédent",
+        "it": "Stato di pianificazione precedente",
+        "sv": "Föregående planeringsstatus",
+        "no": "Forrige planleggingsstatus",
+        "es": "Estado de planificación anterior",
+        "da": "Tidligere planlægningsstatus",
+        "ru": "Прежнее состояние планирования",
+        "pl": "Poprzedni stan planowania",
+        "ko": "이전 계획 상태",
+        "ar": "حالة التخطيط السابقة",
+        "cs": "Předchozí stav plánování"
+      }
+    },
+    {
+      "name": "calculation_status",
+      "type": "string",
+      "title": {
+        "en": "Planning status",
+        "nl": "Planningsstatus",
+        "de": "Planungsstatus",
+        "fr": "État de la planification",
+        "it": "Stato della pianificazione",
+        "sv": "Planeringsstatus",
+        "no": "Planleggingsstatus",
+        "es": "Estado de la planificación",
+        "da": "Planlægningsstatus",
+        "ru": "Состояние планирования",
+        "pl": "Stan planowania",
+        "ko": "계획 상태",
+        "ar": "حالة التخطيط",
+        "cs": "Stav plánování"
+      }
+    }
+  ],
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=ev_journey"
+    }
+  ]
+}

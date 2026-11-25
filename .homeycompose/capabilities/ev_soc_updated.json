@@ -1,0 +1,23 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Battery charge updated",
+    "nl": "Acculading bijgewerkt",
+    "de": "Akkustand aktualisiert",
+    "fr": "Charge mise à jour",
+    "it": "Carica aggiornata",
+    "sv": "Laddnivå uppdaterad",
+    "no": "Ladenivå oppdatert",
+    "es": "Carga actualizada",
+    "da": "Ladeniveau opdateret",
+    "ru": "Заряд обновлён",
+    "pl": "Aktualizacja naładowania",
+    "ko": "배터리 잔량 갱신",
+    "ar": "وقت تحديث شحن البطارية",
+    "cs": "Aktualizace nabití"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/traffic_last_update.svg"
+}
