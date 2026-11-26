@@ -25,7 +25,7 @@ Maps require **Show route map** on the device, a successful route refresh and Ma
 
 The shared frontend source is in `widget-ui/`. Run `npm run build:widgets` after editing it. This copies the assets into each widget's `public/` directory; Homey serves each widget in its own scope. Do not edit generated public files directly. `widget.compose.json` files are the manifest sources; Homey CLI regenerates root `app.json`.
 
-Run `npm run lint`, `npm test` and `homey app validate --level publish`. Unit tests cover selected-device lookup, cached reads, partial/stale states, map revision checks, refresh errors and duration boundaries. The four widget preview images show the actual frontend with synthetic example data and an illustrative map.
+Run `npm run lint`, `npm test` and `homey app validate --level publish`. Unit tests cover selected-device lookup, cached reads, partial/stale states, map revision checks, refresh errors and duration boundaries. Each widget has a pair of text-free illustrations for the picker, exported as transparent 1024 × 1024 PNGs for light and dark mode.
 
 Browser checks with a mocked Homey bridge cover both layouts, light/dark themes, narrow widths, Czech, quota errors, removed devices, cached-map reuse, manual refresh and page lifecycle cleanup. These do not establish real Homey integration behavior.
 

@@ -24,19 +24,19 @@
     "ar": "TomTom لحركة المرور ومدة الرحلة"
   },
   "description": {
-    "en": "Smarter commutes. Smoother days.",
-    "nl": "Slimmer onderweg, ontspannen op je bestemming.",
-    "de": "Entspannter pendeln dank aktueller Verkehrsdaten.",
-    "fr": "Des trajets quotidiens plus sereins.",
-    "it": "Spostamenti quotidiani più semplici.",
-    "sv": "Smidigare resor till jobbet.",
-    "no": "En enklere reise til jobb.",
-    "es": "Trayectos diarios más fáciles.",
-    "da": "En lettere tur til arbejde.",
-    "ru": "Удобнее планировать ежедневные поездки.",
-    "pl": "Łatwiejsze codzienne dojazdy.",
-    "ko": "더 편리한 출퇴근길.",
-    "ar": "تنقّل يومي أسهل."
+    "en": "Check traffic on your route before you leave.",
+    "nl": "Bekijk voor vertrek de verkeersdrukte op je route.",
+    "de": "Prüfe vor der Abfahrt die Verkehrslage auf deiner Strecke.",
+    "fr": "Vérifiez le trafic sur votre trajet avant de partir.",
+    "it": "Controlla il traffico sul tuo percorso prima di partire.",
+    "sv": "Kolla trafiken längs din rutt innan du åker.",
+    "no": "Sjekk trafikken langs ruta før du drar.",
+    "es": "Consulta el tráfico en tu ruta antes de salir.",
+    "da": "Tjek trafikken på din rute, før du kører.",
+    "ru": "Проверьте пробки на своём маршруте перед выездом.",
+    "pl": "Sprawdź ruch na swojej trasie przed wyjazdem.",
+    "ko": "출발 전에 이동 경로의 교통 상황을 확인하세요.",
+    "ar": "تحقّق من حركة المرور على مسارك قبل الانطلاق."
   },
   "source": "https://github.com/shaarkys/com.tomtom.traffic.com",
   "bugs": {
