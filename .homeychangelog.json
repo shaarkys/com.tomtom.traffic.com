@@ -19,5 +19,8 @@
   },
   "1.0.6": {
     "en": "Plan EV trips with battery estimates and suggested charging stops, view your route on a map, and track your journey with a dedicated dashboard widget and new Advanced Flow cards."
+  },
+  "1.0.7": {
+    "en": "Minor updates to the app description and widget previews for the Homey App Store and added ability to plan EV trips with battery estimates and suggested charging stops, view your route on a map, and track your journey with a dedicated dashboard widget and new Advanced Flow cards."
   }
 }
