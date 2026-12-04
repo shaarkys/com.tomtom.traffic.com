@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="960" height="960">
 <!-- Concept inspired by the TomTom location mark supplied by the user. Trademark permission must be checked before publication. -->
-<path fill="#E31B23" fill-rule="evenodd" d="M480 76 C265 76 116 232 116 428 C116 602 255 734 480 888 C705 734 844 602 844 428 C844 232 695 76 480 76 Z M480 246 C582 246 664 328 664 430 C664 532 582 614 480 614 C378 614 296 532 296 430 C296 328 378 246 480 246 Z"/>
+  <g fill="none" stroke="#E31B23" stroke-width="64" stroke-linejoin="round">
+    <path d="M480 64C255 64 92 227 92 432c0 172 149 315 388 464 239-149 388-292 388-464C868 227 705 64 480 64Z"/>
+    <circle cx="480" cy="416" r="151"/>
+  </g>
 </svg>
