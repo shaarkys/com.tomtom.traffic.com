@@ -25,5 +25,8 @@
   },
   "1.0.8": {
     "en": "Refreshed the app icon and added new EV Journey artwork showing a route with a charging stop."
+  },
+  "1.0.9": {
+    "en": "Added miles support: choose distance units in app settings or per device, with new miles values and Flow tags. Kilometre values and history are kept."
   }
 }
