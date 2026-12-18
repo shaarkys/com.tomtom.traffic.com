@@ -27,6 +27,11 @@
   "settings": {
     "auto": "Bruk Homeys språk",
     "language": "Språk for appvisninger og sammendrag",
+    "distanceUnits": "Avstandsenheter",
+    "distanceAuto": "Automatisk (basert på Homeys plassering og enheter)",
+    "distanceKm": "Kilometer",
+    "distanceMi": "Engelske mil",
+    "distanceHelp": "Enheter kan endre dette i sine egne innstillinger. Kilometerverdier og historikk beholdes alltid; engelske mil legger til egne verdier.",
     "key": "Bytt API-nøkkel",
     "help": "Angi din egen TomTom-API-nøkkel. La feltet stå tomt for å beholde nøkkelen. Insights registrerer reisetid og forsinkelse.",
     "limits": "Grensene gjelder de siste 31 dagene. Bakgrunnskall stopper ved 90 %. Null deaktiverer produktet. Bare appens forespørsler telles.",

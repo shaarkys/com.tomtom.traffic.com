@@ -3,6 +3,8 @@
 <p id="help" data-i18n="settings.help"></p>
 <label for="key" id="keyLabel" data-i18n="settings.key"></label><input id="key" type="password" autocomplete="off">
 <label for="language" id="languageLabel" data-i18n="settings.language"></label><select id="language"><option value="auto" data-i18n="settings.auto"></option><option value="en">English</option><option value="cs">Čeština</option></select>
+<label for="distanceUnits" id="distanceUnitsLabel" data-i18n="settings.distanceUnits"></label><select id="distanceUnits"><option value="auto" data-i18n="settings.distanceAuto"></option><option value="km" data-i18n="settings.distanceKm"></option><option value="mi" data-i18n="settings.distanceMi"></option></select>
+<p id="distanceHelp" data-i18n="settings.distanceHelp"></p>
 <p id="limitsHelp" data-i18n="settings.limits"></p>
 <p id="routingHelp" data-i18n="settings.routingHelp"></p>
 <p id="mapHelp" data-i18n="settings.mapHelp"></p>
@@ -19,6 +21,7 @@ function onHomeyReady(Homey) {
   const get = key => new Promise((resolve, reject) => Homey.get(key, (error, value) => error ? reject(error) : resolve(value)));
   const set = (key, value) => new Promise((resolve, reject) => Homey.set(key, value, error => error ? reject(error) : resolve()));
   let overrides = {};
+  let savedDistanceUnits;
   const total = {};
   const nativeLanguage = Homey.__('locale');
   function t(key) {
@@ -52,6 +55,11 @@ function onHomeyReady(Homey) {
       if (Object.values(caps).some(n => !Number.isSafeInteger(n) || n < 0)) throw new Error(t('invalid'));
       await set('request_caps', caps);
       await set('summary_language', el('language').value);
+      // Devices re-apply their unit on every change, so only write a real change.
+      if (el('distanceUnits').value !== savedDistanceUnits) {
+        await set('distance_units', el('distanceUnits').value);
+        savedDistanceUnits = el('distanceUnits').value;
+      }
       await set('diagnostics_enabled', el('diagnostics').checked);
       if (el('key').value.trim()) await set('api_key', el('key').value.trim());
       el('key').value = '';
@@ -59,10 +67,12 @@ function onHomeyReady(Homey) {
     } catch (error) { el('status').textContent = error.message; }
     finally { el('save').disabled = false; }
   };
-  Promise.all([get('request_caps'), get('summary_language'), get('request_ledger'), get('saved_locations'), get('diagnostics_enabled')]).then(([caps, language, ledger, locations, diagnostics]) => {
+  Promise.all([get('request_caps'), get('summary_language'), get('request_ledger'), get('saved_locations'), get('diagnostics_enabled'), get('distance_units')]).then(([caps, language, ledger, locations, diagnostics, distanceUnits]) => {
     Object.keys(defaults).forEach(id => { el(id).value = caps?.[id] ?? defaults[id]; });
     el('language').value = ['en', 'cs'].includes(language) ? language : 'auto';
     el('diagnostics').checked = Boolean(diagnostics);
+    el('distanceUnits').value = ['km', 'mi'].includes(distanceUnits) ? distanceUnits : 'auto';
+    savedDistanceUnits = distanceUnits ?? 'auto';
     Object.values(ledger?.days || {}).forEach(day => Object.entries(day).forEach(([id, count]) => { total[id] = (total[id] || 0) + count; }));
     translate();
     (locations || []).forEach(location => {

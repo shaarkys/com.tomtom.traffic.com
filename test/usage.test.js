@@ -440,3 +440,44 @@ test('replacing or removing the API key invalidates EV work and preserves the sh
   assert.equal(bus.listenerCount('set'), 0);
   assert.equal(bus.listenerCount('unset'), 0);
 });
+
+test('distance unit resolves through the app and notifies route and EV devices on change', async () => {
+  const App = homeyClass('app.js');
+  const app = new App();
+  const store = settings();
+  let timezone = 'Europe/Prague';
+  let units = 'metric';
+  app.homey = {
+    settings: store,
+    clock: { getTimezone: () => timezone },
+    i18n: { getUnits: () => units },
+  };
+  app.log = () => {};
+  app.error = () => {};
+  assert.equal(app.distanceUnit(), 'km');
+  units = 'imperial';
+  assert.equal(app.distanceUnit(), 'mi');
+  units = 'metric';
+  timezone = 'Europe/London';
+  assert.equal(app.distanceUnit(), 'mi');
+  assert.equal(app.distanceUnit('km'), 'km');
+  store.set('distance_units', 'km');
+  assert.equal(app.distanceUnit(), 'km');
+  assert.equal(app.distanceUnit('inherit'), 'km');
+  assert.equal(app.distanceUnit('mi'), 'mi');
+  app.homey.clock.getTimezone = () => {
+    throw new Error('not ready');
+  };
+  store.set('distance_units', 'auto');
+  assert.equal(app.distanceUnit(), 'km');
+  const notified = [];
+  app.routeDevices = new Set([{ distanceUnitChanged: async () => notified.push('route') }]);
+  app.evDevices = new Set([{
+    distanceUnitChanged: async () => {
+      throw new Error('failed');
+    },
+  }]);
+  app.distanceUnitsChanged();
+  await new Promise(setImmediate);
+  assert.deepEqual(notified, ['route']);
+});

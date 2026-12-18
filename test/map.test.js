@@ -42,6 +42,7 @@ function harness(client = {}) {
       images: { createImage: async () => image },
       app: {
         language: () => 'en',
+        distanceUnit: () => 'km',
         client: {
           mapCopyright: async () => {
             calls.copyright += 1; return '©TomTom';

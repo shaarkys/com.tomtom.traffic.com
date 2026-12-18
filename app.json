@@ -259,6 +259,26 @@
             }
           },
           {
+            "name": "distance_mi",
+            "type": "number",
+            "title": {
+              "en": "Estimated distance (mi)",
+              "nl": "Geschatte afstand (mijl)",
+              "de": "Geschätzte Strecke (Meilen)",
+              "fr": "Distance estimée (miles)",
+              "it": "Distanza stimata (miglia)",
+              "sv": "Beräknad sträcka (engelska mil)",
+              "no": "Anslått avstand (engelske mil)",
+              "es": "Distancia estimada (millas)",
+              "da": "Anslået afstand (engelske mil)",
+              "ru": "Расчётное расстояние (мили)",
+              "pl": "Szacowana odległość (mile)",
+              "ko": "예상 거리 (마일)",
+              "ar": "المسافة المقدّرة (ميل)",
+              "cs": "Odhad vzdálenosti (míle)"
+            }
+          },
+          {
             "name": "driving_time_minutes",
             "type": "number",
             "title": {
@@ -2157,6 +2177,25 @@
             }
           },
           {
+            "name": "distance_mi",
+            "type": "number",
+            "title": {
+              "en": "distance mi",
+              "nl": "Afstand (mijl)",
+              "de": "Entfernung (Meilen)",
+              "fr": "Distance (miles)",
+              "it": "Distanza (miglia)",
+              "sv": "Avstånd (engelska mil)",
+              "no": "Avstand (engelske mil)",
+              "es": "Distancia (millas)",
+              "da": "Afstand (engelske mil)",
+              "ru": "Расстояние (мили)",
+              "pl": "Odległość (mile)",
+              "ko": "거리 (마일)",
+              "ar": "المسافة (ميل)"
+            }
+          },
+          {
             "name": "estimated_arrival",
             "type": "string",
             "title": {
@@ -2638,6 +2677,25 @@
               "pl": "Odległość (km)",
               "ko": "거리 (km)",
               "ar": "المسافة (كم)"
+            }
+          },
+          {
+            "name": "distance_mi",
+            "type": "number",
+            "title": {
+              "en": "distance mi",
+              "nl": "Afstand (mijl)",
+              "de": "Entfernung (Meilen)",
+              "fr": "Distance (miles)",
+              "it": "Distanza (miglia)",
+              "sv": "Avstånd (engelska mil)",
+              "no": "Avstand (engelske mil)",
+              "es": "Distancia (millas)",
+              "da": "Afstand (engelske mil)",
+              "ru": "Расстояние (мили)",
+              "pl": "Odległość (mile)",
+              "ko": "거리 (마일)",
+              "ar": "المسافة (ميل)"
             }
           },
           {
@@ -4307,6 +4365,25 @@
             }
           },
           {
+            "name": "distance_mi",
+            "type": "number",
+            "title": {
+              "en": "distance mi",
+              "nl": "Afstand (mijl)",
+              "de": "Entfernung (Meilen)",
+              "fr": "Distance (miles)",
+              "it": "Distanza (miglia)",
+              "sv": "Avstånd (engelska mil)",
+              "no": "Avstand (engelske mil)",
+              "es": "Distancia (millas)",
+              "da": "Afstand (engelske mil)",
+              "ru": "Расстояние (мили)",
+              "pl": "Odległość (mile)",
+              "ko": "거리 (마일)",
+              "ar": "المسافة (ميل)"
+            }
+          },
+          {
             "name": "estimated_arrival",
             "type": "string",
             "title": {
@@ -4991,6 +5068,25 @@
             }
           },
           {
+            "name": "distance_mi",
+            "type": "number",
+            "title": {
+              "en": "distance mi",
+              "nl": "Afstand (mijl)",
+              "de": "Entfernung (Meilen)",
+              "fr": "Distance (miles)",
+              "it": "Distanza (miglia)",
+              "sv": "Avstånd (engelska mil)",
+              "no": "Avstand (engelske mil)",
+              "es": "Distancia (millas)",
+              "da": "Afstand (engelske mil)",
+              "ru": "Расстояние (мили)",
+              "pl": "Odległość (mile)",
+              "ko": "거리 (마일)",
+              "ar": "المسافة (ميل)"
+            }
+          },
+          {
             "name": "estimated_arrival",
             "type": "string",
             "title": {
@@ -5234,6 +5330,26 @@
               "ko": "예상 거리 (km)",
               "ar": "المسافة المقدّرة (km)",
               "cs": "Odhad vzdálenosti (km)"
+            }
+          },
+          {
+            "name": "distance_mi",
+            "type": "number",
+            "title": {
+              "en": "Estimated distance (mi)",
+              "nl": "Geschatte afstand (mijl)",
+              "de": "Geschätzte Strecke (Meilen)",
+              "fr": "Distance estimée (miles)",
+              "it": "Distanza stimata (miglia)",
+              "sv": "Beräknad sträcka (engelska mil)",
+              "no": "Anslått avstand (engelske mil)",
+              "es": "Distancia estimada (millas)",
+              "da": "Anslået afstand (engelske mil)",
+              "ru": "Расчётное расстояние (мили)",
+              "pl": "Szacowana odległość (mile)",
+              "ko": "예상 거리 (마일)",
+              "ar": "المسافة المقدّرة (ميل)",
+              "cs": "Odhad vzdálenosti (míle)"
             }
           },
           {
@@ -5723,6 +5839,26 @@
               "ko": "예상 거리 (km)",
               "ar": "المسافة المقدّرة (km)",
               "cs": "Odhad vzdálenosti (km)"
+            }
+          },
+          {
+            "name": "distance_mi",
+            "type": "number",
+            "title": {
+              "en": "Estimated distance (mi)",
+              "nl": "Geschatte afstand (mijl)",
+              "de": "Geschätzte Strecke (Meilen)",
+              "fr": "Distance estimée (miles)",
+              "it": "Distanza stimata (miglia)",
+              "sv": "Beräknad sträcka (engelska mil)",
+              "no": "Anslått avstand (engelske mil)",
+              "es": "Distancia estimada (millas)",
+              "da": "Anslået afstand (engelske mil)",
+              "ru": "Расчётное расстояние (мили)",
+              "pl": "Szacowana odległość (mile)",
+              "ko": "예상 거리 (마일)",
+              "ar": "المسافة المقدّرة (ميل)",
+              "cs": "Odhad vzdálenosti (míle)"
             }
           },
           {
@@ -7259,6 +7395,25 @@
             }
           },
           {
+            "name": "distance_mi",
+            "type": "number",
+            "title": {
+              "en": "distance mi",
+              "nl": "Afstand (mijl)",
+              "de": "Entfernung (Meilen)",
+              "fr": "Distance (miles)",
+              "it": "Distanza (miglia)",
+              "sv": "Avstånd (engelska mil)",
+              "no": "Avstand (engelske mil)",
+              "es": "Distancia (millas)",
+              "da": "Afstand (engelske mil)",
+              "ru": "Расстояние (мили)",
+              "pl": "Odległość (mile)",
+              "ko": "거리 (마일)",
+              "ar": "المسافة (ميل)"
+            }
+          },
+          {
             "name": "estimated_arrival",
             "type": "string",
             "title": {
@@ -7707,6 +7862,97 @@
             "ko": "전기차 경로와 충전 정차 지점을 표시합니다. 배경 지도는 Map Display API로 불러옵니다.",
             "ar": "يعرض مسار السيارة الكهربائية ومحطات الشحن. تُحمَّل خريطة الخلفية عبر Map Display API."
           }
+        },
+        {
+          "id": "distance_unit",
+          "type": "dropdown",
+          "value": "inherit",
+          "label": {
+            "en": "Distance unit",
+            "nl": "Afstandseenheid",
+            "de": "Entfernungseinheit",
+            "fr": "Unité de distance",
+            "it": "Unità di distanza",
+            "sv": "Avståndsenhet",
+            "no": "Avstandsenhet",
+            "es": "Unidad de distancia",
+            "da": "Afstandsenhed",
+            "ru": "Единица расстояния",
+            "pl": "Jednostka odległości",
+            "ko": "거리 단위",
+            "ar": "وحدة المسافة"
+          },
+          "hint": {
+            "en": "App default uses the distance units from the app settings. Choosing miles adds a separate miles value; kilometre values and history are kept.",
+            "nl": "App-standaard gebruikt de afstandseenheid uit de app-instellingen. Bij mijlen wordt een aparte mijlwaarde toegevoegd; kilometerwaarden en geschiedenis blijven behouden.",
+            "de": "App-Standard verwendet die Entfernungseinheit aus den App-Einstellungen. Bei Meilen wird ein separater Meilenwert hinzugefügt; Kilometerwerte und Verlauf bleiben erhalten.",
+            "fr": "Valeur de l’app utilise l’unité de distance des réglages de l’app. Le choix des miles ajoute une valeur distincte en miles ; les valeurs et l’historique en kilomètres sont conservés.",
+            "it": "Predefinito dell’app usa l’unità di distanza delle impostazioni dell’app. Scegliendo le miglia viene aggiunto un valore separato in miglia; i valori e lo storico in chilometri restano disponibili.",
+            "sv": "Appens standard använder avståndsenheten från appinställningarna. Väljer du engelska mil läggs ett separat värde i engelska mil till; kilometervärden och historik behålls.",
+            "no": "Appens standard bruker avstandsenheten fra appinnstillingene. Velger du engelske mil, legges det til en egen verdi i engelske mil; kilometerverdier og historikk beholdes.",
+            "es": "Predeterminado de la app usa la unidad de distancia de los ajustes de la app. Al elegir millas se añade un valor aparte en millas; los valores y el historial en kilómetros se conservan.",
+            "da": "Appens standard bruger afstandsenheden fra appindstillingerne. Vælger du engelske mil, tilføjes en separat værdi i engelske mil; kilometerværdier og historik bevares.",
+            "ru": "«По умолчанию приложения» использует единицу расстояния из настроек приложения. При выборе миль добавляется отдельное значение в милях; значения и история в километрах сохраняются.",
+            "pl": "Domyślna aplikacji używa jednostki odległości z ustawień aplikacji. Wybranie mil dodaje osobną wartość w milach; wartości i historia w kilometrach zostają zachowane.",
+            "ko": "앱 기본값은 앱 설정의 거리 단위를 사용합니다. 마일을 선택하면 별도의 마일 값이 추가되며, 킬로미터 값과 기록은 유지됩니다.",
+            "ar": "يستخدم الإعداد الافتراضي للتطبيق وحدة المسافة من إعدادات التطبيق. يؤدي اختيار الأميال إلى إضافة قيمة منفصلة بالأميال، مع الاحتفاظ بقيم الكيلومترات وسجلها."
+          },
+          "values": [
+            {
+              "id": "inherit",
+              "label": {
+                "en": "App default",
+                "nl": "App-standaard",
+                "de": "App-Standard",
+                "fr": "Valeur de l’app",
+                "it": "Predefinito dell’app",
+                "sv": "Appens standard",
+                "no": "Appens standard",
+                "es": "Predeterminado de la app",
+                "da": "Appens standard",
+                "ru": "По умолчанию приложения",
+                "pl": "Domyślna aplikacji",
+                "ko": "앱 기본값",
+                "ar": "افتراضي التطبيق"
+              }
+            },
+            {
+              "id": "km",
+              "label": {
+                "en": "Kilometres",
+                "nl": "Kilometers",
+                "de": "Kilometer",
+                "fr": "Kilomètres",
+                "it": "Chilometri",
+                "sv": "Kilometer",
+                "no": "Kilometer",
+                "es": "Kilómetros",
+                "da": "Kilometer",
+                "ru": "Километры",
+                "pl": "Kilometry",
+                "ko": "킬로미터",
+                "ar": "كيلومترات"
+              }
+            },
+            {
+              "id": "mi",
+              "label": {
+                "en": "Miles",
+                "nl": "Mijlen",
+                "de": "Meilen",
+                "fr": "Miles",
+                "it": "Miglia",
+                "sv": "Engelska mil",
+                "no": "Engelske mil",
+                "es": "Millas",
+                "da": "Engelske mil",
+                "ru": "Мили",
+                "pl": "Mile",
+                "ko": "마일",
+                "ar": "أميال"
+              }
+            }
+          ]
         }
       ]
     },
@@ -8233,6 +8479,97 @@
                 "pl": "szczegółowy",
                 "ko": "자세히",
                 "ar": "مفصّل"
+              }
+            }
+          ]
+        },
+        {
+          "id": "distance_unit",
+          "type": "dropdown",
+          "value": "inherit",
+          "label": {
+            "en": "Distance unit",
+            "nl": "Afstandseenheid",
+            "de": "Entfernungseinheit",
+            "fr": "Unité de distance",
+            "it": "Unità di distanza",
+            "sv": "Avståndsenhet",
+            "no": "Avstandsenhet",
+            "es": "Unidad de distancia",
+            "da": "Afstandsenhed",
+            "ru": "Единица расстояния",
+            "pl": "Jednostka odległości",
+            "ko": "거리 단위",
+            "ar": "وحدة المسافة"
+          },
+          "hint": {
+            "en": "App default uses the distance units from the app settings. Choosing miles adds a separate miles value; kilometre values and history are kept.",
+            "nl": "App-standaard gebruikt de afstandseenheid uit de app-instellingen. Bij mijlen wordt een aparte mijlwaarde toegevoegd; kilometerwaarden en geschiedenis blijven behouden.",
+            "de": "App-Standard verwendet die Entfernungseinheit aus den App-Einstellungen. Bei Meilen wird ein separater Meilenwert hinzugefügt; Kilometerwerte und Verlauf bleiben erhalten.",
+            "fr": "Valeur de l’app utilise l’unité de distance des réglages de l’app. Le choix des miles ajoute une valeur distincte en miles ; les valeurs et l’historique en kilomètres sont conservés.",
+            "it": "Predefinito dell’app usa l’unità di distanza delle impostazioni dell’app. Scegliendo le miglia viene aggiunto un valore separato in miglia; i valori e lo storico in chilometri restano disponibili.",
+            "sv": "Appens standard använder avståndsenheten från appinställningarna. Väljer du engelska mil läggs ett separat värde i engelska mil till; kilometervärden och historik behålls.",
+            "no": "Appens standard bruker avstandsenheten fra appinnstillingene. Velger du engelske mil, legges det til en egen verdi i engelske mil; kilometerverdier og historikk beholdes.",
+            "es": "Predeterminado de la app usa la unidad de distancia de los ajustes de la app. Al elegir millas se añade un valor aparte en millas; los valores y el historial en kilómetros se conservan.",
+            "da": "Appens standard bruger afstandsenheden fra appindstillingerne. Vælger du engelske mil, tilføjes en separat værdi i engelske mil; kilometerværdier og historik bevares.",
+            "ru": "«По умолчанию приложения» использует единицу расстояния из настроек приложения. При выборе миль добавляется отдельное значение в милях; значения и история в километрах сохраняются.",
+            "pl": "Domyślna aplikacji używa jednostki odległości z ustawień aplikacji. Wybranie mil dodaje osobną wartość w milach; wartości i historia w kilometrach zostają zachowane.",
+            "ko": "앱 기본값은 앱 설정의 거리 단위를 사용합니다. 마일을 선택하면 별도의 마일 값이 추가되며, 킬로미터 값과 기록은 유지됩니다.",
+            "ar": "يستخدم الإعداد الافتراضي للتطبيق وحدة المسافة من إعدادات التطبيق. يؤدي اختيار الأميال إلى إضافة قيمة منفصلة بالأميال، مع الاحتفاظ بقيم الكيلومترات وسجلها."
+          },
+          "values": [
+            {
+              "id": "inherit",
+              "label": {
+                "en": "App default",
+                "nl": "App-standaard",
+                "de": "App-Standard",
+                "fr": "Valeur de l’app",
+                "it": "Predefinito dell’app",
+                "sv": "Appens standard",
+                "no": "Appens standard",
+                "es": "Predeterminado de la app",
+                "da": "Appens standard",
+                "ru": "По умолчанию приложения",
+                "pl": "Domyślna aplikacji",
+                "ko": "앱 기본값",
+                "ar": "افتراضي التطبيق"
+              }
+            },
+            {
+              "id": "km",
+              "label": {
+                "en": "Kilometres",
+                "nl": "Kilometers",
+                "de": "Kilometer",
+                "fr": "Kilomètres",
+                "it": "Chilometri",
+                "sv": "Kilometer",
+                "no": "Kilometer",
+                "es": "Kilómetros",
+                "da": "Kilometer",
+                "ru": "Километры",
+                "pl": "Kilometry",
+                "ko": "킬로미터",
+                "ar": "كيلومترات"
+              }
+            },
+            {
+              "id": "mi",
+              "label": {
+                "en": "Miles",
+                "nl": "Mijlen",
+                "de": "Meilen",
+                "fr": "Miles",
+                "it": "Miglia",
+                "sv": "Engelska mil",
+                "no": "Engelske mil",
+                "es": "Millas",
+                "da": "Engelske mil",
+                "ru": "Мили",
+                "pl": "Mile",
+                "ko": "마일",
+                "ar": "أميال"
               }
             }
           ]
@@ -9144,6 +9481,48 @@
       "insights": true,
       "icon": "/assets/capabilities/measure_distance_km.svg"
     },
+    "ev_distance_mi": {
+      "type": "number",
+      "title": {
+        "en": "Estimated distance (miles)",
+        "nl": "Geschatte afstand (mijl)",
+        "de": "Geschätzte Strecke (Meilen)",
+        "fr": "Distance estimée (miles)",
+        "it": "Distanza stimata (miglia)",
+        "sv": "Beräknad sträcka (engelska mil)",
+        "no": "Anslått avstand (engelske mil)",
+        "es": "Distancia estimada (millas)",
+        "da": "Anslået afstand (engelske mil)",
+        "ru": "Расчётное расстояние (мили)",
+        "pl": "Szacowana odległość (mile)",
+        "ko": "예상 거리 (마일)",
+        "ar": "المسافة المقدّرة (ميل)",
+        "cs": "Odhad vzdálenosti (míle)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "mi",
+        "nl": "mi",
+        "de": "mi",
+        "fr": "mi",
+        "it": "mi",
+        "sv": "mi",
+        "no": "mi",
+        "es": "mi",
+        "da": "mi",
+        "ru": "mi",
+        "pl": "mi",
+        "ko": "mi",
+        "ar": "mi",
+        "cs": "mi"
+      },
+      "decimals": 1,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_distance_km.svg"
+    },
     "ev_driving_time": {
       "type": "number",
       "title": {
@@ -9984,6 +10363,46 @@
         "pl": "km",
         "ko": "km",
         "ar": "كم"
+      },
+      "decimals": 2,
+      "min": 0,
+      "insights": true,
+      "icon": "/assets/capabilities/measure_distance_km.svg"
+    },
+    "measure_distance_mi": {
+      "type": "number",
+      "title": {
+        "en": "Distance (miles)",
+        "nl": "Afstand (mijl)",
+        "de": "Entfernung (Meilen)",
+        "fr": "Distance (miles)",
+        "it": "Distanza (miglia)",
+        "sv": "Avstånd (engelska mil)",
+        "no": "Avstand (engelske mil)",
+        "es": "Distancia (millas)",
+        "da": "Afstand (engelske mil)",
+        "ru": "Расстояние (мили)",
+        "pl": "Odległość (mile)",
+        "ko": "거리 (마일)",
+        "ar": "المسافة (ميل)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "mi",
+        "nl": "mi",
+        "de": "mi",
+        "fr": "mi",
+        "it": "mi",
+        "sv": "mi",
+        "no": "mi",
+        "es": "mi",
+        "da": "mi",
+        "ru": "mi",
+        "pl": "mi",
+        "ko": "mi",
+        "ar": "mi"
       },
       "decimals": 2,
       "min": 0,

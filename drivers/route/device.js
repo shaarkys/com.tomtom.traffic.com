@@ -9,12 +9,14 @@ const TrafficError = require('../../lib/errors');
 const { catalog } = require('../../lib/language');
 const preferences = require('../../lib/preferences');
 const RouteImage = require('../../lib/route-image');
+const { metersToMiles } = require('../../lib/units');
 
 module.exports = class RouteDevice extends Homey.Device {
   async onInit() {
     this.deleted = false;
     // Keep the legacy meter capability/history intact; add a distinct kilometer series.
     if (!this.hasCapability('measure_distance_km')) await this.addCapability('measure_distance_km');
+    await this.ensureDistanceCapability(this.distanceUnit());
     // Units/decimals come from the capability definition. Reading optional device
     // overrides here can throw on Homey even when the capability is present.
     if (!this.hasCapability('button.refresh')) {
@@ -38,6 +40,43 @@ module.exports = class RouteDevice extends Homey.Device {
     this.mapEnabled = this.getSetting('route_map_enabled') !== false;
     if (!this.mapEnabled) this.routeImage.message = 'ROUTE MAP DISABLED';
     await this.routeImage.init().catch(() => this.error('Could not register route map image'));
+  }
+
+  distanceUnit(setting = this.getSetting('distance_unit')) {
+    return this.homey.app.distanceUnit(setting);
+  }
+
+  // Miles get their own capability and Insights series. It is added once and never
+  // removed automatically, so km history and existing Flows stay intact.
+  async ensureDistanceCapability(unit) {
+    if (unit !== 'mi' || this.hasCapability('measure_distance_mi')) return;
+    try {
+      this.log('Adding miles distance capability');
+      await this.addCapability('measure_distance_mi');
+      this.log('Miles distance capability added');
+    } catch (error) {
+      this.error('Could not add miles distance capability', error?.message || error);
+    }
+  }
+
+  async applyDistanceUnit(unit, style = this.getSetting('summary_style')) {
+    this.log('Route distance unit', unit);
+    await this.ensureDistanceCapability(unit);
+    // An in-flight update may still write the previous unit; rewrite after it.
+    if (this.pending) await this.pending.catch(() => {});
+    const { generation } = this;
+    const current = () => !this.deleted && generation === this.generation && this.snapshot && !this.failed;
+    if (!current()) return;
+    const result = this.snapshot;
+    if (this.hasCapability('measure_distance_mi') && result.distanceMeters !== null) {
+      await this.setCapabilityValue('measure_distance_mi', metersToMiles(result.distanceMeters));
+    }
+    if (!current() || result !== this.snapshot) return;
+    await this.setCapabilityValue('traffic_summary', summary(result, this.homey.app.language(), style, unit));
+  }
+
+  distanceUnitChanged() {
+    return this.applyDistanceUnit(this.distanceUnit());
   }
 
   resetState() {
@@ -174,16 +213,19 @@ module.exports = class RouteDevice extends Homey.Device {
       this.snapshot = result;
       this.failed = false;
       if (details) this.nextDetails = Date.now() + settings.details_interval_minutes * 60000;
+      // Read after the network wait so a unit change made meanwhile is honoured.
+      const unit = this.distanceUnit();
       const values = {
         measure_travel_time: result.travelSeconds === null ? null : result.travelSeconds / 60,
         measure_traffic_delay: result.trafficDelaySeconds === null ? null : result.trafficDelaySeconds / 60,
         measure_distance_km: result.distanceMeters === null ? null : result.distanceMeters / 1000,
         measure_route_incidents: result.incidentComplete ? result.incidents.length : null,
-        traffic_summary: summary(result, this.homey.app.language(), settings.summary_style),
+        traffic_summary: summary(result, this.homey.app.language(), settings.summary_style, unit),
         traffic_last_update: new Date(result.observedAt).toISOString(),
       };
       // Existing tags/Insights retain their original meter semantics.
       if (this.hasCapability('measure_distance')) values.measure_distance = result.distanceMeters;
+      if (this.hasCapability('measure_distance_mi')) values.measure_distance_mi = metersToMiles(result.distanceMeters);
       for (const [id, value] of Object.entries(values)) if (value !== null) await this.setCapabilityValue(id, value);
       if (this.deleted || generation !== this.generation) throw new TrafficError('ROUTE_CHANGED');
       await this.setAvailable();
@@ -209,7 +251,7 @@ module.exports = class RouteDevice extends Homey.Device {
       }
       if (complete && result.arrivalAt) {
         if (this.deleted || generation !== this.generation) throw new TrafficError('ROUTE_CHANGED');
-        const tokens = routeTokens(result, this.homey.app.language(), settings.summary_style);
+        const tokens = routeTokens(result, this.homey.app.language(), settings.summary_style, { unit });
         await this.homey.flow.getDeviceTriggerCard('route_updated').trigger(this, tokens);
         const card = this.homey.flow.getDeviceTriggerCard('route_value_crossed');
         const args = await card.getArgumentValues(this);
@@ -256,11 +298,17 @@ module.exports = class RouteDevice extends Homey.Device {
     if (changedKeys.some((key) => key.startsWith('avoid_') || ['route_type', 'vehicle_engine', 'alternative_routes'].includes(key))) {
       await this.invalidate();
     }
+    // newSettings is not committed yet, so resolve from the submitted value.
+    // Not awaited: it may wait for an in-flight update, and must not delay saving settings.
+    if (changedKeys.includes('distance_unit')) {
+      this.distanceJob = this.applyDistanceUnit(this.distanceUnit(newSettings.distance_unit), newSettings.summary_style)
+        .catch((error) => this.error('Could not apply distance unit', error?.message || error));
+    }
     this.nextDue = Date.now() + 1000;
   }
 
   async clearValues() {
-    for (const id of ['measure_travel_time', 'measure_traffic_delay', 'measure_distance', 'measure_distance_km', 'measure_route_incidents']) {
+    for (const id of ['measure_travel_time', 'measure_traffic_delay', 'measure_distance', 'measure_distance_km', 'measure_distance_mi', 'measure_route_incidents']) {
       if (this.hasCapability(id)) await this.setCapabilityValue(id, null);
     }
     await this.setCapabilityValue('traffic_last_update', '');

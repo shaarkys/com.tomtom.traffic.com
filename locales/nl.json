@@ -27,6 +27,11 @@
   "settings": {
     "auto": "Taal van Homey gebruiken",
     "language": "Taal voor eigen schermen en overzichten",
+    "distanceUnits": "Afstandseenheden",
+    "distanceAuto": "Automatisch (op basis van locatie en eenheden van Homey)",
+    "distanceKm": "Kilometers",
+    "distanceMi": "Mijlen",
+    "distanceHelp": "Apparaten kunnen dit in hun eigen instellingen aanpassen. Kilometerwaarden en geschiedenis blijven altijd behouden; mijlen voegen aparte waarden toe.",
     "key": "API-sleutel vervangen",
     "help": "Vul je eigen TomTom API-sleutel in. Laat het veld leeg om de huidige sleutel te behouden. Insights registreert reistijd en vertraging.",
     "limits": "De limieten gelden voor de laatste 31 dagen. Achtergrondverzoeken stoppen bij 90%. Met nul schakel je een product uit. Alleen verzoeken van deze app tellen mee.",

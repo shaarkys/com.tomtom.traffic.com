@@ -457,6 +457,97 @@
     ]
   },
   {
+    "id": "distance_unit",
+    "type": "dropdown",
+    "value": "inherit",
+    "label": {
+      "en": "Distance unit",
+      "nl": "Afstandseenheid",
+      "de": "Entfernungseinheit",
+      "fr": "Unité de distance",
+      "it": "Unità di distanza",
+      "sv": "Avståndsenhet",
+      "no": "Avstandsenhet",
+      "es": "Unidad de distancia",
+      "da": "Afstandsenhed",
+      "ru": "Единица расстояния",
+      "pl": "Jednostka odległości",
+      "ko": "거리 단위",
+      "ar": "وحدة المسافة"
+    },
+    "hint": {
+      "en": "App default uses the distance units from the app settings. Choosing miles adds a separate miles value; kilometre values and history are kept.",
+      "nl": "App-standaard gebruikt de afstandseenheid uit de app-instellingen. Bij mijlen wordt een aparte mijlwaarde toegevoegd; kilometerwaarden en geschiedenis blijven behouden.",
+      "de": "App-Standard verwendet die Entfernungseinheit aus den App-Einstellungen. Bei Meilen wird ein separater Meilenwert hinzugefügt; Kilometerwerte und Verlauf bleiben erhalten.",
+      "fr": "Valeur de l’app utilise l’unité de distance des réglages de l’app. Le choix des miles ajoute une valeur distincte en miles ; les valeurs et l’historique en kilomètres sont conservés.",
+      "it": "Predefinito dell’app usa l’unità di distanza delle impostazioni dell’app. Scegliendo le miglia viene aggiunto un valore separato in miglia; i valori e lo storico in chilometri restano disponibili.",
+      "sv": "Appens standard använder avståndsenheten från appinställningarna. Väljer du engelska mil läggs ett separat värde i engelska mil till; kilometervärden och historik behålls.",
+      "no": "Appens standard bruker avstandsenheten fra appinnstillingene. Velger du engelske mil, legges det til en egen verdi i engelske mil; kilometerverdier og historikk beholdes.",
+      "es": "Predeterminado de la app usa la unidad de distancia de los ajustes de la app. Al elegir millas se añade un valor aparte en millas; los valores y el historial en kilómetros se conservan.",
+      "da": "Appens standard bruger afstandsenheden fra appindstillingerne. Vælger du engelske mil, tilføjes en separat værdi i engelske mil; kilometerværdier og historik bevares.",
+      "ru": "«По умолчанию приложения» использует единицу расстояния из настроек приложения. При выборе миль добавляется отдельное значение в милях; значения и история в километрах сохраняются.",
+      "pl": "Domyślna aplikacji używa jednostki odległości z ustawień aplikacji. Wybranie mil dodaje osobną wartość w milach; wartości i historia w kilometrach zostają zachowane.",
+      "ko": "앱 기본값은 앱 설정의 거리 단위를 사용합니다. 마일을 선택하면 별도의 마일 값이 추가되며, 킬로미터 값과 기록은 유지됩니다.",
+      "ar": "يستخدم الإعداد الافتراضي للتطبيق وحدة المسافة من إعدادات التطبيق. يؤدي اختيار الأميال إلى إضافة قيمة منفصلة بالأميال، مع الاحتفاظ بقيم الكيلومترات وسجلها."
+    },
+    "values": [
+      {
+        "id": "inherit",
+        "label": {
+          "en": "App default",
+          "nl": "App-standaard",
+          "de": "App-Standard",
+          "fr": "Valeur de l’app",
+          "it": "Predefinito dell’app",
+          "sv": "Appens standard",
+          "no": "Appens standard",
+          "es": "Predeterminado de la app",
+          "da": "Appens standard",
+          "ru": "По умолчанию приложения",
+          "pl": "Domyślna aplikacji",
+          "ko": "앱 기본값",
+          "ar": "افتراضي التطبيق"
+        }
+      },
+      {
+        "id": "km",
+        "label": {
+          "en": "Kilometres",
+          "nl": "Kilometers",
+          "de": "Kilometer",
+          "fr": "Kilomètres",
+          "it": "Chilometri",
+          "sv": "Kilometer",
+          "no": "Kilometer",
+          "es": "Kilómetros",
+          "da": "Kilometer",
+          "ru": "Километры",
+          "pl": "Kilometry",
+          "ko": "킬로미터",
+          "ar": "كيلومترات"
+        }
+      },
+      {
+        "id": "mi",
+        "label": {
+          "en": "Miles",
+          "nl": "Mijlen",
+          "de": "Meilen",
+          "fr": "Miles",
+          "it": "Miglia",
+          "sv": "Engelska mil",
+          "no": "Engelske mil",
+          "es": "Millas",
+          "da": "Engelske mil",
+          "ru": "Мили",
+          "pl": "Mile",
+          "ko": "마일",
+          "ar": "أميال"
+        }
+      }
+    ]
+  },
+  {
     "id": "alternative_routes",
     "type": "number",
     "value": 0,

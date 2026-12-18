@@ -27,6 +27,7 @@ function harness() {
       geometry: [[[1, 2]]],
     },
     getName: () => 'Commute',
+    distanceUnit: () => 'km',
     getSetting: () => true,
     fresh: () => true,
     mapEnabled: true,
@@ -36,7 +37,7 @@ function harness() {
     },
   };
   const homey = {
-    app: { language: () => 'en' },
+    app: { language: () => 'en', distanceUnit: () => 'km' },
     settings: { get: () => null },
     clock: { getTimezone: () => 'Europe/Prague' },
     drivers: {

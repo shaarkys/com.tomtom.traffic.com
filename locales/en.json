@@ -27,6 +27,11 @@
   "settings": {
     "auto": "Use Homey language",
     "language": "Language for custom screens and summaries",
+    "distanceUnits": "Distance units",
+    "distanceAuto": "Automatic (based on Homey’s location and units)",
+    "distanceKm": "Kilometres",
+    "distanceMi": "Miles",
+    "distanceHelp": "Devices can override this in their own settings. Kilometre values and history are always kept; miles add separate values.",
     "key": "Replace API key",
     "help": "Enter your own TomTom API key. Leave it blank to keep the current key. Insights records travel time and delay.",
     "limits": "Request limits cover the last 31 days. Background polling stops at 90%. Set a limit to zero to disable that product. Only this app’s requests count.",

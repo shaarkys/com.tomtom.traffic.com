@@ -27,6 +27,11 @@
   "settings": {
     "auto": "Usa la lingua di Homey",
     "language": "Lingua delle schermate e dei riepiloghi",
+    "distanceUnits": "Unità di distanza",
+    "distanceAuto": "Automatico (in base a posizione e unità di Homey)",
+    "distanceKm": "Chilometri",
+    "distanceMi": "Miglia",
+    "distanceHelp": "I dispositivi possono modificarlo nelle proprie impostazioni. Valori e storico in chilometri restano sempre disponibili; le miglia aggiungono valori separati.",
     "key": "Sostituisci chiave API",
     "help": "Inserisci la tua chiave API TomTom. Lascia vuoto per conservare quella attuale. Insights registra tempo di percorrenza e ritardo.",
     "limits": "I limiti coprono gli ultimi 31 giorni. Le richieste in background si fermano al 90%. Zero disattiva il prodotto. Contano solo le richieste dell’app.",

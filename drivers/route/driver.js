@@ -42,7 +42,8 @@ module.exports = class RouteDriver extends Homey.Driver {
       const to = candidates.get('destination')?.[destination];
       if (!from || !to) throw new TrafficError('CONFIRM_LOCATIONS');
       const result = await this.homey.app.routes.calculate(from, to, [], { language: this.homey.app.language() });
-      const tokens = routeTokens(result, this.homey.app.language(), 'standard');
+      const unit = device ? device.distanceUnit() : this.homey.app.distanceUnit();
+      const tokens = routeTokens(result, this.homey.app.language(), 'standard', { unit });
       tested = { origin: coordinates(from.latitude, from.longitude, from.label), destination: coordinates(to.latitude, to.longitude, to.label) };
       return tokens;
     });

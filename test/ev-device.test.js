@@ -44,7 +44,9 @@ const config = {
 function harness(calculate, clock = Date.now) {
   const settings = new Map();
   const pendingTimers = new Set();
-  const app = { evDevices: new Set(), evAccount: 'first-account', language: () => 'en' };
+  const app = {
+    evDevices: new Set(), evAccount: 'first-account', language: () => 'en', distanceUnit: () => 'km',
+  };
   app.evProfiles = new EvProfiles(settings, (id) => {
     for (const device of app.evDevices) if (device.config.profileId === id) device.inputsChanged();
   }, clock);
@@ -71,6 +73,8 @@ function harness(calculate, clock = Date.now) {
       setStoreValue: async (id, value) => store.set(id, value),
       unsetStoreValue: async (id) => store.delete(id),
       getCapabilityValue: (id) => values.get(id),
+      hasCapability: (id) => values.has(id),
+      addCapability: async (id) => values.set(id, null),
       setCapabilityValue: async (id, value) => values.set(id, value),
       setWarning: async () => {},
       unsetWarning: async () => {},
@@ -254,4 +258,31 @@ test('failed refresh reports an error, keeps historical result and can recover o
   fail = false;
   await device.calculate();
   assert.equal(device.fresh(), true);
+});
+
+test('EV journey in miles adds its miles capability once and keeps km values and tokens', async () => {
+  const { app, newDevice } = harness(async (journey, profile) => sample(profile));
+  const device = newDevice();
+  let setting = 'mi';
+  device.getSetting = (key) => (key === 'distance_unit' ? setting : undefined);
+  app.distanceUnit = (value) => (value === 'mi' ? 'mi' : 'km');
+  const added = [];
+  const addCapability = device.addCapability.bind(device);
+  device.addCapability = async (id) => {
+    added.push(id); await addCapability(id);
+  };
+  await device.onInit();
+  const result = await device.calculate();
+  assert.deepEqual(added, ['ev_distance_mi']);
+  assert.equal(device.getCapabilityValue('ev_distance_km'), 100);
+  assert.ok(Math.abs(device.getCapabilityValue('ev_distance_mi') - 62.137119) < 1e-6);
+  assert.equal(result.distance_km, 100);
+  assert.equal('distance_mi' in device.getStoreValue('ev_result').result, false);
+  setting = 'km';
+  await device.onSettings({ newSettings: { distance_unit: 'km' }, changedKeys: ['distance_unit'] });
+  await device.onUninit();
+  await device.onInit();
+  assert.deepEqual(added, ['ev_distance_mi']);
+  assert.equal(device.hasCapability('ev_distance_mi'), true);
+  await device.onUninit();
 });

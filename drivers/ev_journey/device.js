@@ -8,6 +8,7 @@ const {
 } = require('../../lib/ev-state');
 const { emitEvTransitions, emitEvStatus } = require('../../lib/ev-flow');
 const { validateConfig } = require('../../lib/ev-model');
+const { kilometersToMiles } = require('../../lib/units');
 
 const outputFields = {
   ev_required_departure_soc: 'required_departure_soc_percent',
@@ -46,7 +47,36 @@ module.exports = class EvJourneyDevice extends Homey.Device {
         throw TrafficError.forUser(this.homey, error);
       }
     });
+    await this.ensureDistanceCapability(this.distanceUnit());
     await this.serialize(() => this.showInputs(false));
+  }
+
+  distanceUnit(setting = this.getSetting('distance_unit')) {
+    return this.homey.app.distanceUnit(setting);
+  }
+
+  // Miles get their own capability and Insights series. It is added once and never
+  // removed automatically, so km history and existing Flows stay intact.
+  async ensureDistanceCapability(unit) {
+    if (unit !== 'mi' || this.stopped || this.hasCapability('ev_distance_mi')) return;
+    try {
+      this.log('Adding miles distance capability');
+      await this.addCapability('ev_distance_mi');
+      this.log('Miles distance capability added');
+    } catch (error) {
+      this.error('Could not add miles distance capability', error?.message || error);
+    }
+  }
+
+  async applyDistanceUnit(unit) {
+    this.log('EV distance unit', unit);
+    await this.ensureDistanceCapability(unit);
+    // Rewrites the current values without emitting Flow transitions.
+    await this.serialize(() => this.showInputs(false));
+  }
+
+  distanceUnitChanged() {
+    return this.applyDistanceUnit(this.distanceUnit());
   }
 
   serialize(operation) {
@@ -125,6 +155,7 @@ module.exports = class EvJourneyDevice extends Homey.Device {
     const rate = result?.distance_km > 0 && Number.isFinite(result.energy_consumption_kwh)
       ? (result.energy_consumption_kwh * 100) / result.distance_km : null;
     await this.write('ev_consumption_kwh_100km', rate);
+    if (this.hasCapability('ev_distance_mi')) await this.write('ev_distance_mi', kilometersToMiles(result?.distance_km));
   }
 
   resetMap(message) {
@@ -150,6 +181,11 @@ module.exports = class EvJourneyDevice extends Homey.Device {
     if (changedKeys.includes('route_map_enabled')) {
       this.mapEnabled = newSettings.route_map_enabled !== false;
       this.showMap();
+    }
+    // newSettings is not committed yet, so resolve from the submitted value.
+    if (changedKeys.includes('distance_unit')) {
+      await this.applyDistanceUnit(this.distanceUnit(newSettings.distance_unit))
+        .catch((error) => this.error('Could not apply distance unit', error?.message || error));
     }
   }
 

@@ -37,6 +37,26 @@
       }
     },
     {
+      "name": "distance_mi",
+      "type": "number",
+      "title": {
+        "en": "Estimated distance (mi)",
+        "nl": "Geschatte afstand (mijl)",
+        "de": "Geschätzte Strecke (Meilen)",
+        "fr": "Distance estimée (miles)",
+        "it": "Distanza stimata (miglia)",
+        "sv": "Beräknad sträcka (engelska mil)",
+        "no": "Anslått avstand (engelske mil)",
+        "es": "Distancia estimada (millas)",
+        "da": "Anslået afstand (engelske mil)",
+        "ru": "Расчётное расстояние (мили)",
+        "pl": "Szacowana odległość (mile)",
+        "ko": "예상 거리 (마일)",
+        "ar": "المسافة المقدّرة (ميل)",
+        "cs": "Odhad vzdálenosti (míle)"
+      }
+    },
+    {
       "name": "driving_time_minutes",
       "type": "number",
       "title": {

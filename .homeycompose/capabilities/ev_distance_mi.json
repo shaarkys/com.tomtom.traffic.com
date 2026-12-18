@@ -1,0 +1,42 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Estimated distance (miles)",
+    "nl": "Geschatte afstand (mijl)",
+    "de": "Geschätzte Strecke (Meilen)",
+    "fr": "Distance estimée (miles)",
+    "it": "Distanza stimata (miglia)",
+    "sv": "Beräknad sträcka (engelska mil)",
+    "no": "Anslått avstand (engelske mil)",
+    "es": "Distancia estimada (millas)",
+    "da": "Anslået afstand (engelske mil)",
+    "ru": "Расчётное расстояние (мили)",
+    "pl": "Szacowana odległość (mile)",
+    "ko": "예상 거리 (마일)",
+    "ar": "المسافة المقدّرة (ميل)",
+    "cs": "Odhad vzdálenosti (míle)"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": {
+    "en": "mi",
+    "nl": "mi",
+    "de": "mi",
+    "fr": "mi",
+    "it": "mi",
+    "sv": "mi",
+    "no": "mi",
+    "es": "mi",
+    "da": "mi",
+    "ru": "mi",
+    "pl": "mi",
+    "ko": "mi",
+    "ar": "mi",
+    "cs": "mi"
+  },
+  "decimals": 1,
+  "min": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/measure_distance_km.svg"
+}

@@ -2,6 +2,11 @@
   "en": {
     "auto": "Use Homey language",
     "language": "Language for custom screens and summaries",
+    "distanceUnits": "Distance units",
+    "distanceAuto": "Automatic (based on Homey’s location and units)",
+    "distanceKm": "Kilometres",
+    "distanceMi": "Miles",
+    "distanceHelp": "Devices can override this in their own settings. Kilometre values and history are always kept; miles add separate values.",
     "key": "Replace API key",
     "help": "Enter your own TomTom API key. Leave it blank to keep the current key. Insights records travel time and delay.",
     "limits": "Request limits cover the last 31 days. Background polling stops at 90%. Set a limit to zero to disable that product. Only this app’s requests count.",
@@ -27,6 +32,11 @@
   "cs": {
     "auto": "Použít jazyk Homey",
     "language": "Jazyk vlastních obrazovek a souhrnů",
+    "distanceUnits": "Jednotky vzdálenosti",
+    "distanceAuto": "Automaticky (podle polohy a jednotek Homey)",
+    "distanceKm": "Kilometry",
+    "distanceMi": "Míle",
+    "distanceHelp": "Zařízení to mohou změnit ve vlastním nastavení. Hodnoty a historie v kilometrech zůstávají vždy zachovány; míle přidávají samostatné hodnoty.",
     "key": "Nahradit klíč API",
     "help": "Zadejte vlastní klíč TomTom API. Prázdné pole zachová současný klíč. Insights zaznamenává dobu cesty a zdržení.",
     "limits": "Limity platí pro posledních 31 dní. Dotazování na pozadí se zastaví při 90 %. Nula produkt vypne. Počítají se pouze požadavky této aplikace.",

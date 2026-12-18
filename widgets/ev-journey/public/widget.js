@@ -87,14 +87,15 @@ function startWidget(Homey) {
     setStatus(data.status, data.fresh);
     const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 });
     const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-    const distance = new Intl.NumberFormat(locale, { style: 'unit', unit: 'kilometer', maximumFractionDigits: 1 });
+    const miles = data.distanceUnit === 'mi';
+    const distance = new Intl.NumberFormat(locale, { style: 'unit', unit: miles ? 'mile' : 'kilometer', maximumFractionDigits: 1 });
     const formats = {
       currentSoc: (value) => percent.format(value / 100),
       requiredDepartureSoc: (value) => percent.format(value / 100),
       arrivalSoc: (value) => percent.format(value / 100),
       chargingStops: (value) => number.format(value),
       journeyMinutes: (value) => duration(value, locale),
-      distanceKm: (value) => distance.format(value),
+      distanceKm: (value) => distance.format(miles ? value / 1.609344 : value),
     };
     for (const key of metricKeys) {
       el(key).textContent = Number.isFinite(data[key]) ? formats[key](data[key]) : '—';

@@ -346,7 +346,8 @@
     resultRow(summary, 'targetSoc', result.target_arrival_soc_percent, formatNumber);
     resultRow(summary, 'requiredSoc', result.required_departure_soc_percent, formatNumber);
     resultRow(summary, 'arrivalSoc', result.arrival_soc_percent, formatNumber);
-    resultRow(summary, 'distance', result.distance_km, formatNumber);
+    const distance = state.distanceUnit === 'mi' && Number.isFinite(result.distance_km) ? result.distance_km / 1.609344 : result.distance_km;
+    resultRow(summary, 'distance', distance, formatNumber);
     resultRow(summary, 'drivingTime', result.driving_time_minutes, formatNumber);
     resultRow(summary, 'chargingTime', result.charging_time_minutes, formatNumber);
     resultRow(summary, 'totalTime', result.total_time_minutes, formatNumber);

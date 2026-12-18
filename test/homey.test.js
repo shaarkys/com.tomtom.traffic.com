@@ -11,6 +11,7 @@ const { registerEvFlows } = require('../lib/ev-flow');
 const { localSlot, forecast } = require('../lib/schedule');
 const { incidentTokens } = require('../lib/summary');
 const TrafficError = require('../lib/errors');
+const { resolveDistanceUnit } = require('../lib/units');
 
 const english = require('../locales/en.json');
 
@@ -51,7 +52,7 @@ function harness(calculate = async () => snapshot()) {
     homey: {
       __: translate,
       app: {
-        routeDevices: new Set(), language: () => 'en', routes: { calculate }, checkSchedule: () => {},
+        routeDevices: new Set(), language: () => 'en', distanceUnit: () => 'km', routes: { calculate }, checkSchedule: () => {},
       },
       flow: {
         getDeviceTriggerCard: (id) => ({
@@ -165,6 +166,7 @@ test('all Flow registrations match Compose cards and dynamic results stay execut
   const app = {
     homey: { __: translate, flow: { getDeviceTriggerCard: get, getConditionCard: get, getActionCard: get } },
     language: () => 'en',
+    distanceUnit: () => 'km',
     locations: { resolve: async (input) => ({ label: input }), saved: () => [] },
     routes: { calculate: async (from, to) => ({ ...snapshot(), origin: from.label, destination: to.label }) },
   };
@@ -396,5 +398,75 @@ test('map generation follows successful routes and disabling it preserves traffi
   assert.equal(updates, 1);
   assert.equal(device.routeImage.buffer, null);
   assert.equal(device.routeImage.message, 'ROUTE MAP DISABLED');
+  await device.onUninit();
+});
+
+test('distance unit adds the miles capability once, rewrites the summary and never removes km', async () => {
+  const { device, values, config } = harness();
+  let appDefault = 'km';
+  device.homey.app.distanceUnit = (setting) => resolveDistanceUnit({ device: setting, app: appDefault });
+  const caps = new Set(['measure_distance_km', 'button.refresh', 'measure_distance']);
+  const added = [];
+  device.hasCapability = (id) => caps.has(id);
+  device.addCapability = async (id) => {
+    caps.add(id); added.push(id);
+  };
+  await device.onInit();
+  await device.refresh();
+  assert.deepEqual(added, []);
+  assert.equal('measure_distance_mi' in values, false);
+  assert.match(values.traffic_summary, /16\.12 km/);
+  // Settings are not committed yet when onSettings runs.
+  await device.onSettings({ newSettings: { ...config, distance_unit: 'mi' }, changedKeys: ['distance_unit'] });
+  await device.distanceJob;
+  await device.onSettings({ newSettings: { ...config, distance_unit: 'mi' }, changedKeys: ['distance_unit'] });
+  await device.distanceJob;
+  assert.deepEqual(added, ['measure_distance_mi']);
+  assert.ok(Math.abs(values.measure_distance_mi - 16123 / 1609.344) < 1e-9);
+  assert.match(values.traffic_summary, /10\.02 mi/);
+  assert.equal(values.measure_distance_km, 16.123);
+  await device.onSettings({ newSettings: { ...config, distance_unit: 'km' }, changedKeys: ['distance_unit'] });
+  await device.distanceJob;
+  assert.equal(caps.has('measure_distance_mi'), true);
+  assert.match(values.traffic_summary, /16\.12 km/);
+  // An inheriting device follows a later app-level change.
+  config.distance_unit = 'inherit';
+  appDefault = 'mi';
+  await device.distanceUnitChanged();
+  assert.match(values.traffic_summary, /10\.02 mi/);
+  assert.deepEqual(added, ['measure_distance_mi']);
+  await device.refresh();
+  assert.ok(Math.abs(values.measure_distance_mi - 16123 / 1609.344) < 1e-9);
+  await device.invalidate();
+  assert.equal(values.measure_distance_mi, null);
+  await device.onUninit();
+});
+
+test('a unit change during an in-flight route update ends with the new unit and skips replaced routes', async () => {
+  let release;
+  const { device, values, config } = harness(() => new Promise((resolve) => {
+    release = resolve;
+  }));
+  device.homey.app.distanceUnit = (setting) => resolveDistanceUnit({ device: setting, app: 'km' });
+  await device.onInit();
+  const update = device.refresh();
+  await device.onSettings({ newSettings: { ...config, distance_unit: 'mi' }, changedKeys: ['distance_unit'] });
+  // Homey commits the settings after onSettings resolves, before the response arrives.
+  config.distance_unit = 'mi';
+  release(snapshot());
+  await update;
+  await device.distanceJob;
+  assert.match(values.traffic_summary, /10\.02 mi/);
+  // A route replaced while the change waits is never overwritten with stale values.
+  const pending = device.refresh();
+  await device.onSettings({ newSettings: { ...config, distance_unit: 'km' }, changedKeys: ['distance_unit'] });
+  config.distance_unit = 'km';
+  const invalidated = device.invalidate();
+  release(snapshot());
+  await pending.catch(() => {});
+  await invalidated;
+  await device.distanceJob;
+  assert.equal(values.measure_distance_mi, null);
+  assert.equal(values.traffic_summary, english.device.waiting);
   await device.onUninit();
 });

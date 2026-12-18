@@ -27,6 +27,11 @@
   "settings": {
     "auto": "Homey 언어 사용",
     "language": "앱 화면 및 요약 언어",
+    "distanceUnits": "거리 단위",
+    "distanceAuto": "자동 (Homey 위치 및 단위 기준)",
+    "distanceKm": "킬로미터",
+    "distanceMi": "마일",
+    "distanceHelp": "기기별 설정에서 변경할 수 있습니다. 킬로미터 값과 기록은 항상 유지되며, 마일은 별도의 값으로 추가됩니다.",
     "key": "API 키 교체",
     "help": "본인의 TomTom API 키를 입력하세요. 비워 두면 기존 키가 유지됩니다. Insights는 소요 시간과 지연을 기록합니다.",
     "limits": "요청 한도는 최근 31일 기준입니다. 90%에 도달하면 백그라운드 조회를 중지합니다. 한도를 0으로 설정하면 해당 제품을 끕니다. 이 앱의 요청만 집계합니다.",

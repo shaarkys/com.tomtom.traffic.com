@@ -51,6 +51,8 @@ module.exports = class EvJourneyDriver extends Homey.Driver {
 
     session.setHandler('initialize', async () => {
       const language = app.language();
+      // A new device has no settings yet, so pairing follows the app default.
+      const distanceUnit = device ? device.distanceUnit() : app.distanceUnit();
       const {
         pair, evPair, widget, errors,
       } = catalog(language);
@@ -59,7 +61,9 @@ module.exports = class EvJourneyDriver extends Homey.Driver {
       };
       const { capabilities } = this.homey.manifest;
       for (const [key, id] of Object.entries(capabilityLabels)) {
-        const { title, units, values } = capabilities[`ev_${id}`];
+        const { title, units: ownUnits, values } = capabilities[`ev_${id}`];
+        // Keep the km title; only the unit suffix changes for miles.
+        const units = key === 'distance' && distanceUnit === 'mi' ? capabilities.ev_distance_mi.units : ownUnits;
         const label = title[language] || title.en;
         text[key] = units ? `${label} (${units[language] || units.en})` : label;
         for (const choice of values || []) text[`${key}_${choice.id}`] = choice.title[language] || choice.title.en;
@@ -77,6 +81,7 @@ module.exports = class EvJourneyDriver extends Homey.Driver {
       return {
         language,
         locale: tags[language],
+        distanceUnit,
         text,
         repair: !!device,
         name: device?.getName(),

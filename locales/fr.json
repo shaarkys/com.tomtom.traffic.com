@@ -27,6 +27,11 @@
   "settings": {
     "auto": "Utiliser la langue de Homey",
     "language": "Langue des écrans de l’app et des résumés",
+    "distanceUnits": "Unités de distance",
+    "distanceAuto": "Automatique (selon l’emplacement et les unités de Homey)",
+    "distanceKm": "Kilomètres",
+    "distanceMi": "Miles",
+    "distanceHelp": "Les appareils peuvent modifier ce choix dans leurs propres réglages. Les valeurs et l’historique en kilomètres sont toujours conservés ; les miles ajoutent des valeurs distinctes.",
     "key": "Remplacer la clé API",
     "help": "Saisissez votre clé API TomTom. Laissez le champ vide pour conserver la clé actuelle. Insights enregistre le temps de trajet et le retard.",
     "limits": "Les limites couvrent les 31 derniers jours. Les requêtes en arrière-plan s’arrêtent à 90 %. Zéro désactive le produit. Seules les requêtes de cette app sont comptées.",

@@ -13,6 +13,7 @@ const { EvPlanner } = require('./lib/ev-planner');
 const EvCalculations = require('./lib/ev-cache');
 const { EvProfiles, fingerprint } = require('./lib/ev-state');
 const { registerEvFlows } = require('./lib/ev-flow');
+const { resolveDistanceUnit } = require('./lib/units');
 
 module.exports = class TrafficApp extends Homey.App {
 
@@ -38,6 +39,7 @@ module.exports = class TrafficApp extends Homey.App {
         for (const device of this.evDevices) device.inputsChanged().catch(() => this.error('Could not clear EV result after key change'));
         this.log('API client replaced after key change');
       }
+      if (key === 'distance_units') this.distanceUnitsChanged();
     };
     this.homey.settings.on('set', this.settingsListener);
     this.homey.settings.on('unset', this.settingsListener);
@@ -69,6 +71,33 @@ module.exports = class TrafficApp extends Homey.App {
   language() {
     const preference = this.homey.settings.get('summary_language');
     return language(['cs', 'en'].includes(preference) ? preference : this.homey.i18n.getLanguage());
+  }
+
+  /**
+   * The effective distance unit ('km' or 'mi'). Pass the device's raw
+   * `distance_unit` setting; omit it for cards that are not tied to a device.
+   */
+  distanceUnit(deviceSetting) {
+    const read = (getter) => {
+      try {
+        return getter();
+      } catch {
+        return undefined;
+      }
+    };
+    return resolveDistanceUnit({
+      device: deviceSetting,
+      app: this.homey.settings.get('distance_units'),
+      timezone: read(() => this.homey.clock.getTimezone()),
+      units: read(() => this.homey.i18n.getUnits()),
+    });
+  }
+
+  distanceUnitsChanged() {
+    this.log('Distance units setting changed; app default is now', this.distanceUnit());
+    for (const device of [...this.routeDevices, ...this.evDevices]) {
+      device.distanceUnitChanged().catch((error) => this.error('Could not apply distance unit', error?.message || error));
+    }
   }
 
   scheduleTick() {

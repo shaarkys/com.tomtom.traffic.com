@@ -27,6 +27,11 @@
   "settings": {
     "auto": "Homey-Sprache verwenden",
     "language": "Sprache für App-Ansichten und Zusammenfassungen",
+    "distanceUnits": "Entfernungseinheiten",
+    "distanceAuto": "Automatisch (nach Standort und Einheiten von Homey)",
+    "distanceKm": "Kilometer",
+    "distanceMi": "Meilen",
+    "distanceHelp": "Geräte können dies in ihren eigenen Einstellungen ändern. Kilometerwerte und Verlauf bleiben immer erhalten; Meilen fügen separate Werte hinzu.",
     "key": "API-Schlüssel ersetzen",
     "help": "Gib deinen TomTom-API-Schlüssel ein. Ein leeres Feld behält den aktuellen Schlüssel bei. Insights zeichnet Fahrzeit und Verzögerung auf.",
     "limits": "Die Limits gelten für die letzten 31 Tage. Hintergrundabfragen stoppen bei 90 %. Null deaktiviert das Produkt. Nur Anfragen dieser App zählen.",

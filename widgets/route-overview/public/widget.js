@@ -99,8 +99,9 @@ function startWidget(Homey) {
     el('distance-label').textContent = t('distance');
     el('delay-label').textContent = t('delay');
     el('incidents-label').textContent = t('incidents');
-    const distanceFormat = new Intl.NumberFormat(locale, { style: 'unit', unit: 'kilometer', maximumFractionDigits: 2 });
-    el('distance').textContent = Number.isFinite(data.distanceMeters) ? distanceFormat.format(data.distanceMeters / 1000) : '—';
+    const miles = data.distanceUnit === 'mi';
+    const distanceFormat = new Intl.NumberFormat(locale, { style: 'unit', unit: miles ? 'mile' : 'kilometer', maximumFractionDigits: 2 });
+    el('distance').textContent = Number.isFinite(data.distanceMeters) ? distanceFormat.format(data.distanceMeters / (miles ? 1609.344 : 1000)) : '—';
     el('delay').textContent = `${data.delaySeconds > 0 ? '+' : ''}${duration(data.delaySeconds, locale)}`;
     el('delay').className = data.delaySeconds > 0 ? 'delayed' : '';
     el('incident-count').textContent = data.incidentCount === null ? '—' : new Intl.NumberFormat(locale).format(data.incidentCount);

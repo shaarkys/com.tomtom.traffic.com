@@ -290,6 +290,25 @@
       }
     },
     {
+      "name": "distance_mi",
+      "type": "number",
+      "title": {
+        "en": "distance mi",
+        "nl": "Afstand (mijl)",
+        "de": "Entfernung (Meilen)",
+        "fr": "Distance (miles)",
+        "it": "Distanza (miglia)",
+        "sv": "Avstånd (engelska mil)",
+        "no": "Avstand (engelske mil)",
+        "es": "Distancia (millas)",
+        "da": "Afstand (engelske mil)",
+        "ru": "Расстояние (мили)",
+        "pl": "Odległość (mile)",
+        "ko": "거리 (마일)",
+        "ar": "المسافة (ميل)"
+      }
+    },
+    {
       "name": "estimated_arrival",
       "type": "string",
       "title": {

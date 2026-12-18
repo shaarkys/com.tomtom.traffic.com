@@ -46,6 +46,7 @@ function pairingSession(device, language = 'cs') {
   homey.app = {
     evAccount: 'account',
     language: () => language,
+    distanceUnit: () => 'km',
     locations: new Locations({
       async geocode(input) {
         geocoded.push(input);
@@ -117,6 +118,7 @@ test('EV repair shows cached stops and keeps shared current SoC and newer Flow w
   const result = { stops: [{ name: 'East station' }, { name: 'West station' }] };
   const device = {
     getName: () => 'Home to work',
+    distanceUnit: () => 'km',
     getStoreValue: (key) => (key === 'ev_config' ? config : { account: 'account', result }),
     fresh: () => false,
     replaceConfig: async (next) => {

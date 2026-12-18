@@ -27,6 +27,11 @@
   "settings": {
     "auto": "Użyj języka Homey",
     "language": "Język ekranów aplikacji i podsumowań",
+    "distanceUnits": "Jednostki odległości",
+    "distanceAuto": "Automatycznie (na podstawie lokalizacji i jednostek Homey)",
+    "distanceKm": "Kilometry",
+    "distanceMi": "Mile",
+    "distanceHelp": "Urządzenia mogą to zmienić we własnych ustawieniach. Wartości i historia w kilometrach są zawsze zachowywane; mile dodają osobne wartości.",
     "key": "Zastąp klucz API",
     "help": "Wpisz własny klucz API TomTom. Pozostaw puste pole, aby zachować obecny klucz. Insights rejestruje czas przejazdu i opóźnienie.",
     "limits": "Limity obejmują ostatnie 31 dni. Odpytywanie w tle zatrzymuje się przy 90%. Zero wyłącza produkt. Liczą się tylko żądania tej aplikacji.",

@@ -19,6 +19,7 @@ function harness() {
     status: 'charging_planned',
     mapEnabled: true,
     getName: () => 'EV commute',
+    distanceUnit: () => 'km',
     getCapabilityValue: (id) => capabilities.get(id),
     fresh: () => true,
     calculate: async () => {
@@ -44,7 +45,7 @@ function harness() {
     routeImage: { revision: 'charge-starts', buffer: Buffer.from([137, 80, 78, 71]) },
   };
   const homey = {
-    app: { language: () => 'en', evAccount: 'account' },
+    app: { language: () => 'en', distanceUnit: () => 'km', evAccount: 'account' },
     settings: { get: () => null },
     clock: { getTimezone: () => 'Europe/Prague' },
     drivers: {
@@ -81,6 +82,7 @@ test('EV widget reads only display values for a selected Homey EV Journey', asyn
     chargingStops: 1,
     journeyMinutes: 160.4,
     distanceKm: 259,
+    distanceUnit: 'km',
     map: { state: 'ready', revision: 'charge-starts' },
   });
   assert.deepEqual(h.calls, []);
